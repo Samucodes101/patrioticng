@@ -1,40 +1,11 @@
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Sphere } from "@react-three/drei";
-import { useRef } from "react";
-import { useFrame } from "@react-three/fiber";
-import * as THREE from "three";
-
-const AnimatedSphere = () => {
-  const meshRef = useRef<THREE.Mesh>(null);
-  
-  useFrame((state) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.x = state.clock.getElapsedTime() * 0.2;
-      meshRef.current.rotation.y = state.clock.getElapsedTime() * 0.3;
-    }
-  });
-
-  return (
-    <Sphere ref={meshRef} args={[1, 64, 64]} position={[2, 0, 0]}>
-      <meshStandardMaterial
-        color="#008751"
-        wireframe
-        transparent
-        opacity={0.3}
-      />
-    </Sphere>
-  );
-};
-
+// Simplified CSS-only background animation to avoid React Three Fiber conflicts
 const ThreeBackground = () => {
   return (
-    <div className="absolute inset-0 z-0">
-      <Canvas camera={{ position: [0, 0, 5], fov: 50 }}>
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[10, 10, 5]} intensity={1} />
-        <AnimatedSphere />
-        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} />
-      </Canvas>
+    <div className="absolute inset-0 z-0 overflow-hidden">
+      {/* Animated geometric shapes using CSS */}
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 border-4 border-primary/20 animate-spin-slow origin-center"></div>
+      <div className="absolute bottom-1/3 left-1/4 w-64 h-64 border-4 border-accent/20 animate-pulse"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-primary/10 rounded-full animate-ping-slow"></div>
     </div>
   );
 };

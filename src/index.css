@@ -17,44 +17,41 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 18%;
 
-    /* Nigerian green as primary */
+    /* #008751 - Nigerian green as primary */
     --primary: 151 100% 26.5%;
     --primary-foreground: 0 0% 100%;
 
-    /* Light green for secondary */
-    --secondary: 151 45% 92%;
-    --secondary-foreground: 151 100% 26.5%;
+    /* Light version for secondary */
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 18%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 0 0% 98%;
+    --muted-foreground: 0 0% 50%;
 
-    /* Gold accent */
+    /* #F4C430 - Gold accent */
     --accent: 45 92% 58%;
     --accent-foreground: 0 0% 18%;
 
-    /* Red for destructive */
+    /* #D60000 - Red for highlights */
     --destructive: 0 100% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
+    --border: 0 0% 92%;
+    --input: 0 0% 95%;
     --ring: 151 100% 26.5%;
 
-    --radius: 0.5rem;
+    --radius: 0rem;
     
-    /* Custom design tokens */
-    --nigeria-green: 151 100% 26.5%;
-    --nigeria-red: 0 100% 42%;
-    --nigeria-gold: 45 92% 58%;
-    --dark-gray: 0 0% 18%;
+    /* Custom design tokens - exact color codes */
+    --nigeria-green: 151 100% 26.5%; /* #008751 */
+    --nigeria-red: 0 100% 42%; /* #D60000 */
+    --gold: 45 92% 58%; /* #F4C430 */
+    --dark: 0 0% 18%; /* #2D2D2D */
+    --white: 0 0% 100%; /* #FFFFFF */
     
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(151 100% 26.5%) 0%, hsl(151 80% 35%) 100%);
-    --gradient-accent: linear-gradient(90deg, hsl(151 100% 26.5%) 0%, hsl(45 92% 58%) 100%);
-    
-    /* Shadows */
-    --shadow-elegant: 0 10px 40px -10px hsl(151 100% 26.5% / 0.2);
-    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.1);
+    /* Minimal shadows */
+    --shadow-subtle: 0 2px 20px -4px hsl(0 0% 0% / 0.08);
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.05);
     
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -79,32 +76,32 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 0 0% 12%;
+    --background: 0 0% 10%;
     --foreground: 0 0% 98%;
 
-    --card: 0 0% 15%;
+    --card: 0 0% 12%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 12%;
+    --popover: 0 0% 10%;
     --popover-foreground: 0 0% 98%;
 
     --primary: 151 100% 35%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 20%;
+    --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 20%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
 
     --accent: 45 92% 58%;
-    --accent-foreground: 0 0% 12%;
+    --accent-foreground: 0 0% 10%;
 
     --destructive: 0 100% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
     --ring: 151 100% 35%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -127,11 +124,15 @@ All colors MUST be HSL.
     font-feature-settings: "kern" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.02em;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-weight: 700;
-    line-height: 1.2;
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
 }
 

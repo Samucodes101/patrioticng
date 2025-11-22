@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import heroImage from "@/assets/hero-nigeria.jpg";
+import { ArrowRight } from "lucide-react";
+import ThreeBackground from "./ThreeBackground";
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   const [ref, inView] = useInView({
@@ -13,94 +14,92 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background"
     >
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={heroImage}
-          alt="Modern Nigerian Development"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/60"></div>
-      </div>
+      <ThreeBackground />
+      
+      {/* Minimal grid pattern overlay */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:64px_64px]"></div>
 
       {/* Content */}
       <motion.div
         ref={ref}
-        initial={{ opacity: 0, y: 50 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative z-10 container mx-auto px-4"
+        initial={{ opacity: 0 }}
+        animate={inView ? { opacity: 1 } : {}}
+        transition={{ duration: 1.2, ease: "easeOut" }}
+        className="relative z-10 container mx-auto px-4 py-32"
       >
-        <div className="max-w-4xl">
+        <div className="max-w-7xl mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mb-6"
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mb-8"
           >
-            <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold border border-primary/20">
-              Building A Better Nigeria
+            <span className="text-accent font-medium tracking-wider text-sm">
+              ADVOCACY • TRUTH • PROGRESS
             </span>
           </motion.div>
 
+          {/* MASSIVE Typography */}
           <motion.h1
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-display font-bold mb-6 leading-tight"
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-[12vw] md:text-[10vw] lg:text-[9rem] font-display leading-none mb-6"
           >
-            See Where We Are{" "}
-            <span className="text-gradient">Getting It Right</span>
+            SEE WHERE
+            <br />
+            <span className="text-primary">WE ARE</span>
+            <br />
+            GETTING IT
+            <br />
+            <span className="text-accent">RIGHT</span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl"
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 font-light"
           >
-            Spotlighting Nigeria's progress, development, and the positive changes
-            that often go unnoticed. Join us in celebrating our nation's journey forward.
+            Highlighting Nigeria's progress and celebrating the positive developments
+            often overlooked in mainstream narratives.
           </motion.p>
+
+          {/* [IMAGE PLACEHOLDER: Full-width hero image showing modern Nigerian infrastructure, cityscape, or progress - should be 1920x800px, high quality] */}
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4"
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Button
-              size="lg"
-              className="bg-primary hover:bg-primary/90 text-lg px-8 h-14 group"
-            >
-              Explore Our Impact
-              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-lg px-8 h-14 border-2 hover:bg-primary hover:text-primary-foreground"
-            >
-              Read Our Research
-            </Button>
+            <Link to="/about">
+              <Button
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-white px-12 h-14 text-base font-medium group border-0"
+              >
+                EXPLORE OUR WORK
+                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+            <Link to="/blog">
+              <Button
+                size="lg"
+                variant="outline"
+                className="px-12 h-14 text-base font-medium border-2 border-foreground hover:bg-foreground hover:text-background"
+              >
+                READ INSIGHTS
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.5 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10"
-      >
-        <a href="#about" className="flex flex-col items-center text-muted-foreground hover:text-primary transition-colors">
-          <span className="text-sm mb-2">Scroll to explore</span>
-          <ChevronDown className="animate-bounce" />
-        </a>
-      </motion.div>
+      {/* Decorative element */}
+      <div className="absolute bottom-0 left-0 w-32 h-32 border-l-4 border-b-4 border-accent"></div>
+      <div className="absolute top-0 right-0 w-32 h-32 border-r-4 border-t-4 border-primary"></div>
     </section>
   );
 };

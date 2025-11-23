@@ -48,13 +48,13 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-[12vw] md:text-[10vw] lg:text-[9rem] font-display leading-none mb-6"
           >
-            SEE WHERE
+            BRIDGING
             <br />
-            <span className="text-primary">WE ARE</span>
+            <span className="text-primary">BORDERS</span>
             <br />
-            GETTING IT
+            BUILDING
             <br />
-            <span className="text-accent">RIGHT</span>
+            <span className="text-accent">NIGERIA</span>
           </motion.h1>
 
           <motion.p
@@ -63,8 +63,7 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 font-light"
           >
-            Highlighting Nigeria's progress and celebrating the positive developments
-            often overlooked in mainstream narratives.
+            Linking Nigerians at home with the Diaspora to promote Shared Prosperity and Good Governance for national development.
           </motion.p>
 
           {/* [IMAGE PLACEHOLDER: Full-width hero image showing modern Nigerian infrastructure, cityscape, or progress - should be 1920x800px, high quality] */}

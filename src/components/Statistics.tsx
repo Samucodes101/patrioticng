@@ -1,6 +1,33 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { TrendingUp, Users, Building2, Lightbulb } from "lucide-react";
+import { useEffect } from "react";
+
+interface AnimatedCounterProps {
+  value: string;
+  inView: boolean;
+}
+
+const AnimatedCounter = ({ value, inView }: AnimatedCounterProps) => {
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, Math.round);
+
+  useEffect(() => {
+    if (inView) {
+      if (value === "∞" || value === "100%") {
+        return; // These don't need animation
+      }
+      const numValue = parseInt(value);
+      const animation = animate(count, numValue, { duration: 2 });
+      return animation.stop;
+    }
+  }, [inView, value, count]);
+
+  if (value === "∞") return <span>∞</span>;
+  if (value === "100%") return <span>100%</span>;
+  
+  return <motion.span>{rounded}</motion.span>;
+};
 
 const Statistics = () => {
   const [ref, inView] = useInView({
@@ -12,25 +39,25 @@ const Statistics = () => {
     {
       icon: Users,
       value: "2",
-      label: "Continents United",
-      color: "text-primary",
-    },
-    {
-      icon: Building2,
-      value: "∞",
-      label: "Potential Networks",
-      color: "text-accent",
-    },
-    {
-      icon: TrendingUp,
-      value: "100%",
-      label: "Commitment to Nigeria",
+      label: "Continents Connected",
       color: "text-primary",
     },
     {
       icon: Lightbulb,
       value: "1",
       label: "Unified Mission",
+      color: "text-accent",
+    },
+    {
+      icon: Building2,
+      value: "∞",
+      label: "Impact Potential",
+      color: "text-primary",
+    },
+    {
+      icon: TrendingUp,
+      value: "100%",
+      label: "Commitment to Nigeria",
       color: "text-accent",
     },
   ];
@@ -74,7 +101,7 @@ const Statistics = () => {
                   <Icon className={`w-10 h-10 ${stat.color === "text-accent" ? "text-accent" : "text-primary-foreground"}`} />
                 </div>
                 <div className="text-5xl md:text-6xl font-display font-bold mb-2">
-                  {stat.value}
+                  <AnimatedCounter value={stat.value} inView={inView} />
                 </div>
                 <div className="text-lg text-primary-foreground/80">
                   {stat.label}

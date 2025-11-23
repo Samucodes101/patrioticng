@@ -22,23 +22,27 @@ const Contact = () => {
     setIsSubmitting(true);
 
     const formData = new FormData(e.currentTarget);
-    const data = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      subject: formData.get("subject"),
-      message: formData.get("message"),
-    };
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const subject = formData.get("subject") as string;
+    const message = formData.get("message") as string;
 
-    // Simulate form submission
+    // Create mailto link with form data
+    const mailtoLink = `mailto:info@patroiticng.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    )}`;
+
+    // Open email client
+    window.location.href = mailtoLink;
+
     setTimeout(() => {
-      console.log("Form data:", data);
       toast({
-        title: "Message sent!",
-        description: "We'll get back to you as soon as possible.",
+        title: "Opening email client",
+        description: "Your default email application should open shortly.",
       });
       setIsSubmitting(false);
       (e.target as HTMLFormElement).reset();
-    }, 1000);
+    }, 500);
   };
 
   const socialLinks = [
@@ -87,8 +91,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-medium mb-1">Email</h3>
-                    <a href="mailto:info@patrioticnigeria.org" className="text-muted-foreground hover:text-primary transition-colors">
-                      info@patrioticnigeria.org
+                    <a href="mailto:info@patroiticng.org" className="text-muted-foreground hover:text-primary transition-colors">
+                      info@patroiticng.org
                     </a>
                   </div>
                 </div>
@@ -112,8 +116,8 @@ const Contact = () => {
                   <div>
                     <h3 className="font-medium mb-1">Location</h3>
                     <p className="text-muted-foreground">
-                      Victoria Island,<br />
-                      Lagos, Nigeria
+                      Abuja,<br />
+                      Nigeria
                     </p>
                   </div>
                 </div>

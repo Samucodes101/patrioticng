@@ -13,19 +13,19 @@ const About = () => {
       icon: Target,
       title: "Our Mission",
       description:
-        "To highlight and amplify Nigeria's positive developments, creating awareness of progress that inspires national pride and continued growth.",
+        "To build and create a network of Nigerians committed to creating a dynamic ecosystem that links the expertise, capital, and influence of the Diaspora with the resilience and innovation of Nigerians at home.",
     },
     {
       icon: Eye,
       title: "Our Vision",
       description:
-        "A Nigeria where citizens recognize, celebrate, and build upon the nation's achievements while working together for sustainable development.",
+        "To build and steer Nigeria towards a firm foundation of equity, transparent governance, and global competitiveness, powered by the united strength of its citizens worldwide.",
     },
     {
       icon: Heart,
-      title: "Our Values",
+      title: "The Bridge",
       description:
-        "Truth, optimism, and constructive engagement. We believe in balanced narratives that acknowledge progress while inspiring continued improvement.",
+        "We are the bridge that converts 'Brain Drain' into 'Brain Circulation,' facilitating mentorship, cultural exchange, and professional networking between Nigerians around the world.",
     },
   ];
 
@@ -40,12 +40,10 @@ const About = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Not Everything Is <span className="text-gradient">Bad</span>
+            Bridging <span className="text-gradient">Borders</span> for National Growth
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            We're an advocacy group dedicated to showing Nigerians the positive
-            changes happening across our nation. While challenges exist, remarkable
-            progress is being made every day.
+            PNN is dedicated to bridging the gap between Nigerians at home and in the Diaspora. We are the bridge that turns individual success into collective national growth through Shared Prosperity and Good Governance.
           </p>
         </motion.div>
 

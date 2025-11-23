@@ -14,22 +14,22 @@ const About = () => {
     {
       icon: Target,
       title: "OUR MISSION",
-      description: "To reframe Nigeria's narrative by showcasing verifiable progress, development, and success stories that inspire national pride and global confidence."
+      description: "To build and create a network of Nigerians who are committed to creating a dynamic digital and physical ecosystem that links the expertise, capital, and influence of the Diaspora with the resilience, innovation and potential of Nigerians at home, promoting the ideals of shared prosperity, equity and a progressive society."
     },
     {
       icon: TrendingUp,
       title: "OUR VISION",
-      description: "A Nigeria where citizens are informed advocates of progress, celebrating achievements while constructively addressing challenges."
+      description: "To build and steer Nigeria in the direction of a firm foundation of equity, transparent governance, and global competitiveness, powered by the united strength of its citizens worldwide."
     },
     {
       icon: Users,
-      title: "OUR APPROACH",
-      description: "Research-driven content, data-backed narratives, and community engagement to highlight real development across all sectors."
+      title: "SHARED PROSPERITY",
+      description: "Leading the conversation that promotes a Nigeria that works for all, whether at home or in diaspora, creating avenues for ethical investment, job creation, and economic empowerment."
     },
     {
       icon: Award,
-      title: "OUR IMPACT",
-      description: "Building a movement of informed patriots who contribute to national development through positive action and balanced perspective."
+      title: "GOOD GOVERNANCE",
+      description: "Advocating for accountability, civic engagement, and policy reform through a united voice."
     }
   ];
 
@@ -53,10 +53,13 @@ const About = () => {
             </h1>
             <div className="max-w-3xl">
               <p className="text-xl md:text-2xl text-foreground font-light leading-relaxed mb-6">
-                Patriotic Nigeria Network is an advocacy organization dedicated to changing the narrative about Nigeria by highlighting the nation's progress, achievements, and development.
+                Patriotic Nigerians Network (PNN) is a non-profit organization dedicated to a single, transformative truth: Nigeria's greatest asset is not only in its soil, but its people.
+              </p>
+              <p className="text-lg text-muted-foreground font-light leading-relaxed mb-6">
+                For too long, a gap has existed between the millions of resilient Nigerians building the nation at home and the millions of successful Nigerians excelling in the Diaspora. PNN was born to close that gap. We are the bridge that converts "Brain Drain" into "Brain Circulation."
               </p>
               <p className="text-lg text-muted-foreground font-light leading-relaxed">
-                We believe in balanced storytelling—acknowledging challenges while celebrating the remarkable progress happening across our nation. Through research, data, and compelling narratives, we inspire pride and drive positive action.
+                We are a community of patriots united across borders to promote Shared Prosperity and Good Governance through bridging the gap between Nigerians at home and Nigerians in the Diaspora for National development.
               </p>
             </div>
           </motion.div>
@@ -103,10 +106,10 @@ const About = () => {
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { number: "50+", label: "RESEARCH PAPERS" },
-              { number: "100K+", label: "COMMUNITY MEMBERS" },
-              { number: "200+", label: "SUCCESS STORIES" },
-              { number: "5", label: "YEARS OF IMPACT" }
+              { number: "2", label: "CONTINENTS CONNECTED" },
+              { number: "1", label: "UNIFIED MISSION" },
+              { number: "∞", label: "IMPACT POTENTIAL" },
+              { number: "100%", label: "COMMITMENT TO NIGERIA" }
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}

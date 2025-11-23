@@ -10,27 +10,27 @@ const Statistics = () => {
 
   const stats = [
     {
-      icon: TrendingUp,
-      value: "15+",
-      label: "Growth Sectors Identified",
+      icon: Users,
+      value: "2",
+      label: "Continents United",
       color: "text-primary",
     },
     {
       icon: Building2,
-      value: "200+",
-      label: "Infrastructure Projects Tracked",
+      value: "∞",
+      label: "Potential Networks",
       color: "text-accent",
     },
     {
-      icon: Users,
-      value: "50K+",
-      label: "Community Members Engaged",
+      icon: TrendingUp,
+      value: "100%",
+      label: "Commitment to Nigeria",
       color: "text-primary",
     },
     {
       icon: Lightbulb,
-      value: "100+",
-      label: "Success Stories Shared",
+      value: "1",
+      label: "Unified Mission",
       color: "text-accent",
     },
   ];
@@ -52,11 +52,10 @@ const Statistics = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Our Impact In Numbers
+            Our Impact
           </h2>
           <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
-            Real data, real progress. Here's how we're making a difference in
-            showcasing Nigeria's positive development.
+            Connecting Nigerians at home and abroad to build a stronger, more prosperous nation together.
           </p>
         </motion.div>
 

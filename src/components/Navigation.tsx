@@ -38,12 +38,13 @@ const Navigation = () => {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 bg-primary flex items-center justify-center">
-                <span className="text-xl font-display text-white">PN</span>
-              </div>
-              <span className="text-lg font-display hidden md:block">
-                PATRIOTIC NIGERIA
-              </span>
+              <img
+                src="/nccLogo.png"
+                alt="Nigerian Hope Hub Logo"
+                loading="lazy"
+                className="object-contain transition-all"
+                style={{ width: "clamp(56px, 12vw, 160px)", height: "auto" }}
+              />
             </Link>
 
             {/* Desktop Navigation */}

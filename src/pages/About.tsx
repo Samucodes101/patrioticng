@@ -38,14 +38,20 @@ const About = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4">
-        <div className="container mx-auto max-w-7xl">
+      <section className="pt-32 pb-20 px-4 relative overflow-hidden">
+        {/* Background image on the right */}
+        <div className="absolute right-60 top-20 w-1/2 h-full z-0">
+          <img src="src/assets/aboutPnnn.png" alt="" className="absolute right-0 top-0 h-full w-auto object-cover opacity-20" />
+        </div>
+        
+        <div className="container mx-auto max-w-7xl relative z-10">
           <motion.div
             ref={ref}
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
+            
             <h1 className="text-[15vw] md:text-[12vw] lg:text-[10rem] font-display leading-none mb-8">
               WHO WE
               <br />
@@ -65,8 +71,6 @@ const About = () => {
           </motion.div>
         </div>
       </section>
-
-      {/* [IMAGE PLACEHOLDER: Team photo or office workspace - 1200x600px] */}
 
       {/* Values Grid */}
       <section className="py-20 px-4 bg-muted">
@@ -104,9 +108,8 @@ const About = () => {
       {/* Stats Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto max-w-7xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-3 gap-8">
             {[
-              { number: "2", label: "CONTINENTS CONNECTED" },
               { number: "1", label: "UNIFIED MISSION" },
               { number: "∞", label: "IMPACT POTENTIAL" },
               { number: "100%", label: "COMMITMENT TO NIGERIA" }

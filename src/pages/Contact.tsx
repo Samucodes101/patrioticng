@@ -28,7 +28,7 @@ const Contact = () => {
     const message = formData.get("message") as string;
 
     // Create mailto link with form data
-    const mailtoLink = `mailto:info@patroiticng.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    const mailtoLink = `mailto:info@patrioticng.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
     )}`;
 
@@ -91,8 +91,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-medium mb-1">Email</h3>
-                    <a href="mailto:info@patroiticng.org" className="text-muted-foreground hover:text-primary transition-colors">
-                      info@patroiticng.org
+                    <a href="mailto:info@patrioticng.org" className="text-muted-foreground hover:text-primary transition-colors">
+                      info@patrioticng.org
                     </a>
                   </div>
                 </div>

@@ -16,6 +16,12 @@ const Hero = () => {
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background"
     >
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img src="src/assets/advocacy1.png" alt="" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/45"></div>
+      </div>
+      
       <ThreeBackground />
       
       {/* Minimal grid pattern overlay */}
@@ -41,12 +47,11 @@ const Hero = () => {
             </span>
           </motion.div>
 
-          {/* MASSIVE Typography */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-[12vw] md:text-[10vw] lg:text-[9rem] font-display leading-none mb-6"
+            className="text-gray-200 text-[12vw] md:text-[10vw] lg:text-[9rem] font-display leading-none mb-6"
           >
             BRIDGING
             <br />

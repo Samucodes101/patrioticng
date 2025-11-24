@@ -47,12 +47,12 @@ const Footer = () => {
             <div className="space-y-3 text-background/70 text-sm">
               <div className="flex items-center gap-3">
                 <MapPin className="w-5 h-5 flex-shrink-0" />
-                <span>Victoria Island, Lagos, Nigeria</span>
+                <span>Abuja, Nigeria</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 flex-shrink-0" />
                 <a href="mailto:info@patrioticnigeria.org" className="hover:text-accent transition-colors">
-                  info@patrioticnigeria.org
+                  info@patrioticng.org
                 </a>
               </div>
               <div className="flex items-center gap-3">

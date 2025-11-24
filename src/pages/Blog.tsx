@@ -74,6 +74,7 @@ const Blog = () => {
       <Navigation />
       
       <section className="pt-32 pb-20 px-4">
+        <img src="src/assets." alt="" />
         <div className="container mx-auto max-w-7xl">
           <motion.div
             ref={ref}

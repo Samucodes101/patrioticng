@@ -37,12 +37,6 @@ const Statistics = () => {
 
   const stats = [
     {
-      icon: Users,
-      value: "2",
-      label: "Continents Connected",
-      color: "text-primary",
-    },
-    {
       icon: Lightbulb,
       value: "1",
       label: "Unified Mission",
@@ -86,7 +80,8 @@ const Statistics = () => {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (

@@ -32,14 +32,14 @@ const Hero = () => {
         ref={ref}
         initial={{ opacity: 0 }}
         animate={inView ? { opacity: 1 } : {}}
-        transition={{ duration: 1.2, ease: "easeOut" }}
+        transition={{ duration: 2, ease: "easeOut" }}
         className="relative z-10 container mx-auto px-4 py-32"
       >
         <div className="max-w-7xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 1.2, delay: 0.4 }}
             className="mb-8"
           >
             <span className="text-accent font-medium tracking-wider text-sm">
@@ -50,7 +50,7 @@ const Hero = () => {
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 1.2, delay: 0.6 }}
             className="text-gray-200 text-[12vw] md:text-[10vw] lg:text-[9rem] font-display leading-none mb-6"
           >
             BRIDGING
@@ -65,7 +65,7 @@ const Hero = () => {
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 1.2, delay: 0.8 }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 font-light"
           >
             Linking Nigerians at home with the Diaspora to promote Shared Prosperity and Good Governance for national development.
@@ -76,7 +76,7 @@ const Hero = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            transition={{ duration: 1.2, delay: 1 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Link to="/about">

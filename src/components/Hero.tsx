@@ -47,25 +47,45 @@ const Hero = () => {
             </span>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.2, delay: 0.6 }}
-            className="text-gray-200 text-[12vw] md:text-[10vw] lg:text-[9rem] font-display leading-none mb-6"
-          >
-            BRIDGING
-            <br />
-            <span className="text-primary">BORDERS</span>
-            <br />
-            BUILDING
-            <br />
-            <span className="text-accent">NIGERIA</span>
-          </motion.h1>
+          <h1 className="text-gray-200 text-[12vw] md:text-[10vw] lg:text-[9rem] font-display leading-none mb-6">
+            <motion.span
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.6 }}
+              className="block"
+            >
+              BRIDGING
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 1.1 }}
+              className="block text-primary"
+            >
+              BORDERS
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 1.6 }}
+              className="block"
+            >
+              BUILDING
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 2.1 }}
+              className="block text-accent"
+            >
+              NIGERIA
+            </motion.span>
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.2, delay: 0.8 }}
+            transition={{ duration: 1.5, delay: 2.6 }}
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 font-light"
           >
             Linking Nigerians at home with the Diaspora to promote Shared Prosperity and Good Governance for national development.
@@ -76,7 +96,7 @@ const Hero = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.2, delay: 1 }}
+            transition={{ duration: 1.5, delay: 3.1 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Link to="/about">

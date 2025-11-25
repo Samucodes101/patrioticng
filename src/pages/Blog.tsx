@@ -83,9 +83,30 @@ const Blog = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-[15vw] md:text-[12vw] lg:text-[10rem] font-display leading-none mb-8">
-              INSIGHTS
-              <br />
-              <span className="text-primary">&</span> STORIES
+              <motion.span
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 1.5, delay: 0.3 }}
+                className="block"
+              >
+                INSIGHTS
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 1.5, delay: 0.7 }}
+                className="text-primary inline-block"
+              >
+                &{" "}
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 1.5, delay: 1.1 }}
+                className="inline-block"
+              >
+                STORIES
+              </motion.span>
             </h1>
             <p className="text-xl text-muted-foreground font-light max-w-2xl mb-16">
               Research-driven analysis and compelling stories about Nigeria's development journey.

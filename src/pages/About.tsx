@@ -53,9 +53,31 @@ const About = () => {
           >
             
             <h1 className="text-[15vw] md:text-[12vw] lg:text-[10rem] font-display leading-none mb-8">
-              WHO WE
+              <motion.span
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 1.5, delay: 0.3 }}
+                className="inline-block"
+              >
+                WHO{" "}
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 1.5, delay: 0.7 }}
+                className="inline-block"
+              >
+                WE
+              </motion.span>
               <br />
-              <span className="text-primary">ARE</span>
+              <motion.span
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 1.5, delay: 1.1 }}
+                className="text-primary inline-block"
+              >
+                ARE
+              </motion.span>
             </h1>
             <div className="max-w-3xl">
               <p className="text-xl md:text-2xl text-foreground font-light leading-relaxed mb-6">

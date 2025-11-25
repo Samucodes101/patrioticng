@@ -50,33 +50,33 @@ const Newsletter = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1.5, delay: 0.3 }}
-              className="inline-block"
+              className="inline-block mr-2"
             >
-              Stay{" "}
+              Stay
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1.5, delay: 0.6 }}
-              className="inline-block"
+              className="inline-block mr-2"
             >
-              Updated{" "}
+              Updated
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1.5, delay: 0.9 }}
-              className="inline-block"
+              className="inline-block mr-2"
             >
-              On{" "}
+              On
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1.5, delay: 1.2 }}
-              className="inline-block"
+              className="inline-block mr-2"
             >
-              Nigeria's{" "}
+              Nigeria's
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}

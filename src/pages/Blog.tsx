@@ -95,9 +95,9 @@ const Blog = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 1.5, delay: 0.7 }}
-                className="text-primary inline-block"
+                className="text-primary inline-block mr-4"
               >
-                &{" "}
+                &
               </motion.span>
               <motion.span
                 initial={{ opacity: 0, y: 30 }}

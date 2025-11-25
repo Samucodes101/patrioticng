@@ -81,7 +81,30 @@ const FocusAreas = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Our <span className="text-gradient">Strategic Focus</span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.3 }}
+              className="inline-block"
+            >
+              Our{" "}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.6 }}
+              className="text-gradient inline-block"
+            >
+              Strategic{" "}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.9 }}
+              className="text-gradient inline-block"
+            >
+              Focus
+            </motion.span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Key pillars driving our mission to bridge the gap between Nigerians at home and in the Diaspora for national development.

@@ -40,7 +40,46 @@ const About = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Bridging <span className="text-gradient">Borders</span> for National Growth
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.3 }}
+              className="inline-block"
+            >
+              Bridging{" "}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.6 }}
+              className="text-gradient inline-block"
+            >
+              Borders{" "}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.9 }}
+              className="inline-block"
+            >
+              for{" "}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 1.2 }}
+              className="inline-block"
+            >
+              National{" "}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 1.5 }}
+              className="inline-block"
+            >
+              Growth
+            </motion.span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             PNN is dedicated to bridging the gap between Nigerians at home and in the Diaspora. We are the bridge that turns individual success into collective national growth through Shared Prosperity and Good Governance.

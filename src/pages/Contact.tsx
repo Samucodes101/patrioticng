@@ -65,9 +65,31 @@ const Contact = () => {
             transition={{ duration: 0.8 }}
           >
             <h1 className="text-[15vw] md:text-[12vw] lg:text-[10rem] font-display leading-none mb-12">
-              GET IN
+              <motion.span
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 1.5, delay: 0.3 }}
+                className="inline-block"
+              >
+                GET{" "}
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 1.5, delay: 0.7 }}
+                className="inline-block"
+              >
+                IN
+              </motion.span>
               <br />
-              <span className="text-primary">TOUCH</span>
+              <motion.span
+                initial={{ opacity: 0, y: 30 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 1.5, delay: 1.1 }}
+                className="text-primary inline-block"
+              >
+                TOUCH
+              </motion.span>
             </h1>
           </motion.div>
 

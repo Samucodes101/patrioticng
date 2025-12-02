@@ -18,8 +18,8 @@ const Hero = () => {
     >
       {/* Background image */}
       <div className="absolute inset-0">
-        <img src="src/assets/advocacy1.png" alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-black/45"></div>
+        <img src="src/assets/advocacy1.jpg" alt="" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/20"></div>
       </div>
       
       <ThreeBackground />
@@ -36,16 +36,7 @@ const Hero = () => {
         className="relative z-10 container mx-auto px-4 py-32"
       >
         <div className="max-w-7xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.2, delay: 0.4 }}
-            className="mb-8"
-          >
-            <span className="text-accent font-medium tracking-wider text-sm">
-              ADVOCACY • TRUTH • PROGRESS
-            </span>
-          </motion.div>
+
 
           <h1 className="text-gray-200 text-[12vw] md:text-[10vw] lg:text-[9rem] font-display leading-none mb-6">
             <motion.span
@@ -86,7 +77,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.5, delay: 2.6 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 font-light"
+            className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto mb-12 font-light"
           >
             Linking Nigerians at home with the Diaspora to promote Shared Prosperity and Good Governance for national development.
           </motion.p>

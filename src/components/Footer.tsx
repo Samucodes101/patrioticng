@@ -33,34 +33,36 @@ const Footer = () => {
           {/* Brand Section */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-primary flex items-center justify-center">
-                <span className="text-xl font-display text-white">PN</span>
-              </div>
-              <span className="text-xl font-display">
-                PATRIOTIC NIGERIA
-              </span>
+            <Link to="/" className="flex items-center gap-3 group">
+              <img
+                src="/pnnFootLogo.png" alt="Nigerian Hope Hub Logo"
+                loading="lazy"
+                className="object-contain transition-all"
+                style={{ width: "clamp(56px, 28vw, 160px)", height: "auto" }}
+              />
+            </Link>
             </div>
             <p className="text-background/70 mb-8 leading-relaxed font-light">
               Advocating for balanced narratives about Nigeria's progress and development.
               Join us in celebrating achievements while working towards continuous improvement.
             </p>
             <div className="space-y-3 text-background/70 text-sm">
-              <div className="flex items-center gap-3">
+              {/* <div className="flex items-center gap-3">
                 <MapPin className="w-5 h-5 flex-shrink-0" />
                 <span>Abuja, Nigeria</span>
-              </div>
+              </div> */}
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 flex-shrink-0" />
                 <a href="mailto:info@patrioticnigeria.org" className="hover:text-accent transition-colors">
                   info@patrioticng.org
                 </a>
               </div>
-              <div className="flex items-center gap-3">
+              {/* <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 flex-shrink-0" />
                 <a href="tel:+2341234567890" className="hover:text-accent transition-colors">
                   +234 123 456 7890
                 </a>
-              </div>
+              </div> */}
             </div>
           </div>
 

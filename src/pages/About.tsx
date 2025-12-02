@@ -11,15 +11,15 @@ const About = () => {
   });
 
   const values = [
+        {
+      icon: TrendingUp,
+      title: "OUR VISION",
+      description: "To become the foremost global community of Nigerians united by purpose, pride, and participation in the nation’s renewal."
+    },
     {
       icon: Target,
       title: "OUR MISSION",
-      description: "To build and create a network of Nigerians who are committed to creating a dynamic digital and physical ecosystem that links the expertise, capital, and influence of the Diaspora with the resilience, innovation and potential of Nigerians at home, promoting the ideals of shared prosperity, equity and a progressive society."
-    },
-    {
-      icon: TrendingUp,
-      title: "OUR VISION",
-      description: "To build and steer Nigeria in the direction of a firm foundation of equity, transparent governance, and global competitiveness, powered by the united strength of its citizens worldwide."
+      description: "To bridge the gap between policy and people through citizen engagement and diaspora participation, shaping a stronger, more inclusive Nigeria."
     },
     {
       icon: Users,
@@ -40,11 +40,10 @@ const About = () => {
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 relative overflow-hidden">
         {/* Background image on the right */}
-        <div className="absolute right-60 top-20 w-1/2 h-full z-0">
-          <img src="src/assets/aboutPnnn.png" alt="" className="absolute right-0 top-0 h-full w-auto object-cover opacity-20" />
-        </div>
+
         
         <div className="container mx-auto max-w-7xl relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center mb-12">
           <motion.div
             ref={ref}
             initial={{ opacity: 0, y: 30 }}
@@ -91,6 +90,14 @@ const About = () => {
               </p>
             </div>
           </motion.div>
+                          <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            >
+              <img src="src/assets/aboutPnn.png" alt="Contact us" className="lg:ml-56 lg:mb-72 w-96 h-auto" />
+            </motion.div>
+            </div>
         </div>
       </section>
 

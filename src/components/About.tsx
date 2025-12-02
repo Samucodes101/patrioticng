@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { Target, Eye, Heart } from "lucide-react";
+import { Target, Eye, GitBranch } from "lucide-react";
 
 const About = () => {
   const [ref, inView] = useInView({
@@ -9,20 +9,21 @@ const About = () => {
   });
 
   const values = [
+        {
+      icon: Eye,
+      title: "Our Vision",
+      description:
+        "To become the foremost global community of Nigerians united by purpose, pride, and participation in the nation's renewal.",
+    },
     {
       icon: Target,
       title: "Our Mission",
       description:
-        "To build and create a network of Nigerians committed to creating a dynamic ecosystem that links the expertise, capital, and influence of the Diaspora with the resilience and innovation of Nigerians at home.",
+        "To bridge the gap between policy and people through citizen engagement and diaspora participation, shaping a stronger, more inclusive Nigeria.",
     },
+
     {
-      icon: Eye,
-      title: "Our Vision",
-      description:
-        "To build and steer Nigeria towards a firm foundation of equity, transparent governance, and global competitiveness, powered by the united strength of its citizens worldwide.",
-    },
-    {
-      icon: Heart,
+      icon: GitBranch,
       title: "The Bridge",
       description:
         "We are the bridge that converts 'Brain Drain' into 'Brain Circulation,' facilitating mentorship, cultural exchange, and professional networking between Nigerians around the world.",
@@ -39,50 +40,51 @@ const About = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 0.3 }}
-              className="inline-block"
-            >
-              Bridging{" "}
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 0.6 }}
-              className="text-gradient inline-block"
-            >
-              Borders{" "}
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 0.9 }}
-              className="inline-block"
-            >
-              for{" "}
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 1.2 }}
-              className="inline-block"
-            >
-              National{" "}
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 1.5 }}
-              className="inline-block"
-            >
-              Growth
-            </motion.span>
-          </h2>
+<h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 0.3 }}
+    className="inline-block mr-1"
+  >
+    Bridging
+  </motion.span>
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 0.6 }}
+    className="text-gradient inline-block mr-1"
+  >
+    Borders
+  </motion.span>
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 0.9 }}
+    className="inline-block mr-1"
+  >
+    for
+  </motion.span>
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 1.2 }}
+    className="inline-block mr-1"
+  >
+    National
+  </motion.span>
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 1.5 }}
+    className="inline-block"
+  >
+    Growth
+  </motion.span>
+</h2>
+
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            PNN is dedicated to bridging the gap between Nigerians at home and in the Diaspora. We are the bridge that turns individual success into collective national growth through Shared Prosperity and Good Governance.
+            Patriotic Nigeria Network is dedicated to bridging the gap between Nigerians at home and in the Diaspora. We are the bridge that turns individual success into collective national growth through Shared Prosperity and Good Governance.
           </p>
         </motion.div>
 

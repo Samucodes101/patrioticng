@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
@@ -6,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
 import { Mail, MapPin, Phone, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 
 const Contact = () => {
@@ -16,6 +16,8 @@ const Contact = () => {
   });
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const API_URL = "http://localhost:5000/api";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,22 +29,63 @@ const Contact = () => {
     const subject = formData.get("subject") as string;
     const message = formData.get("message") as string;
 
-    // Create mailto link with form data
-    const mailtoLink = `mailto:info@patrioticng.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-    )}`;
+    console.log('🔄 Submitting form data:', { name, email, subject, message });
 
-    // Open email client
-    window.location.href = mailtoLink;
-
-    setTimeout(() => {
-      toast({
-        title: "Opening email client",
-        description: "Your default email application should open shortly.",
+    try {
+      const response = await fetch(`${API_URL}/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          subject: subject.trim(),
+          message: message.trim(),
+        }),
       });
+
+      console.log('📡 Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('❌ HTTP error:', response.status, errorText);
+        throw new Error(`Server error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log('✅ Response data:', data);
+
+      if (data.success) {
+        toast({
+          title: "Success!",
+          description: data.message || "Message sent successfully!",
+          variant: "default",
+        });
+        (e.target as HTMLFormElement).reset();
+      } else {
+        throw new Error(data.message || 'Failed to send message');
+      }
+
+    } catch (error) {
+      console.error('❌ Contact form error:', error);
+      
+      // Fallback to mailto
+      const mailtoLink = `mailto:info@patrioticng.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+      )}`;
+      
+      toast({
+        title: "Using email fallback",
+        description: "Opening your email client to send the message.",
+        variant: "default",
+      });
+      
+      // Open email client as fallback
+      window.open(mailtoLink, '_blank');
+    } finally {
       setIsSubmitting(false);
-      (e.target as HTMLFormElement).reset();
-    }, 500);
+    }
   };
 
   const socialLinks = [
@@ -58,42 +101,52 @@ const Contact = () => {
       
       <section className="pt-32 pb-20 px-4">
         <div className="container mx-auto max-w-7xl">
-          <motion.div
-            ref={ref}
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-[15vw] md:text-[12vw] lg:text-[10rem] font-display leading-none mb-12">
-              <motion.span
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 1.5, delay: 0.3 }}
-                className="inline-block mr-4"
-              >
-                GET
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 1.5, delay: 0.7 }}
-                className="inline-block"
-              >
-                IN
-              </motion.span>
-              <br />
-              <motion.span
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 1.5, delay: 1.1 }}
-                className="text-primary inline-block"
-              >
-                TOUCH
-              </motion.span>
-            </h1>
-          </motion.div>
+<div className="grid lg:grid-cols-2 gap-12 items-center mb-12">
+            <motion.div
+              ref={ref}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8 }}
+            >
+              <h1 className="text-[15vw] md:text-[12vw] lg:text-[8rem] font-display leading-none">
+                <motion.span
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 1.5, delay: 0.3 }}
+                  className="inline-block mr-4"
+                >
+                  GET
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 1.5, delay: 0.7 }}
+                  className="inline-block"
+                >
+                  IN
+                </motion.span>
+                <br />
+                <motion.span
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 1.5, delay: 1.1 }}
+                  className="text-primary inline-block"
+                >
+                  TOUCH
+                </motion.span>
+              </h1>
+            </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-16">
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            >
+              <img src="src/assets/contactPnnn.png" alt="Contact us" className="w-full h-auto" />
+            </motion.div>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-16 mt-36">
             {/* Contact Information */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -119,7 +172,7 @@ const Contact = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
+                {/* <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-accent flex items-center justify-center flex-shrink-0">
                     <Phone className="w-6 h-6 text-background" />
                   </div>
@@ -129,9 +182,9 @@ const Contact = () => {
                       +234 123 456 7890
                     </a>
                   </div>
-                </div>
+                </div> */}
 
-                <div className="flex items-start gap-4">
+                {/* <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-foreground flex items-center justify-center flex-shrink-0">
                     <MapPin className="w-6 h-6 text-background" />
                   </div>
@@ -142,7 +195,7 @@ const Contact = () => {
                       Nigeria
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
 
               {/* Social Media */}
@@ -224,8 +277,6 @@ const Contact = () => {
           </div>
         </div>
       </section>
-
-      {/* [IMAGE PLACEHOLDER: Map or office location image - 1200x400px] */}
 
       <Footer />
     </div>

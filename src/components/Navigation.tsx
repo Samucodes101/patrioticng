@@ -27,6 +27,8 @@ const Navigation = () => {
     { name: "CONTACT", path: "/contact" },
   ];
 
+  const isHomePage = location.pathname === "/";
+
   return (
     <>
       <nav
@@ -39,28 +41,37 @@ const Navigation = () => {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
               <img
-                src="/nccLogo.png"
+                src={isHomePage && !isScrolled ? "/pnnFootLogo.png" : "/nccLogo.png"}
                 alt="Nigerian Hope Hub Logo"
                 loading="lazy"
                 className="object-contain transition-all"
-                style={{ width: "clamp(56px, 12vw, 160px)", height: "auto" }}
+                style={{ width: "clamp(56px, 28vw, 160px)", height: "auto" }}
               />
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`text-sm font-medium tracking-wider transition-colors hover:text-primary relative group ${
-                    location.pathname === link.path ? "text-primary" : "text-foreground"
-                  }`}
-                >
-                  {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
-                </Link>
-              ))}
+            <div className=" hidden md:flex items-center gap-8">
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.path;
+                
+                let textColor = "text-foreground";
+                if (isActive) {
+                  textColor = "text-primary";
+                } else if (isHomePage && !isScrolled) {
+                  textColor = "text-gray-200";
+                }
+                
+                return (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    className={`text-sm font-medium tracking-wider transition-colors hover:text-primary relative group ${textColor}`}
+                  >
+                    {link.name}
+                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Mobile Menu Button */}

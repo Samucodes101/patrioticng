@@ -21,7 +21,7 @@ const FocusAreas = () => {
       icon: Users,
       title: "Civic Advocacy",
       description:
-        "Creating a unified network of like-minded Nigerians to lobby for good governance and promote better accountability for leaders at home.",
+        "Creating a unified network of like-minded Nigerians to advocate for good governance and promote better accountability for leaders at home.",
       achievements: ["Policy advocacy", "Civic engagement", "Leadership accountability"],
     },
     {

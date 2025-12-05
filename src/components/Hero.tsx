@@ -18,7 +18,7 @@ const Hero = () => {
     >
       {/* Background image */}
       <div className="absolute inset-0">
-        <img src="src/assets/advocacy1.jpg" alt="" className="w-full h-full object-cover" />
+        <img src="/advocacy1.jpg" alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/20"></div>
       </div>
       
@@ -82,7 +82,6 @@ const Hero = () => {
             Linking Nigerians at home with the Diaspora to promote Shared Prosperity and Good Governance for national development.
           </motion.p>
 
-          {/* [IMAGE PLACEHOLDER: Full-width hero image showing modern Nigerian infrastructure, cityscape, or progress - should be 1920x800px, high quality] */}
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

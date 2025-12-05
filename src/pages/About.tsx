@@ -14,7 +14,7 @@ const About = () => {
         {
       icon: TrendingUp,
       title: "OUR VISION",
-      description: "To become the foremost global community of Nigerians united by purpose, pride, and participation in the nation’s renewal."
+      description: "To become the foremost global community of Nigerians united by purpose, pride, and participation in nation building."
     },
     {
       icon: Target,
@@ -95,7 +95,7 @@ const About = () => {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.5 }}
             >
-              <img src="src/assets/aboutPnn.png" alt="Contact us" className="lg:ml-56 lg:mb-72 w-96 h-auto" />
+              <img src="/aboutPnn.png" alt="Contact us" className="lg:ml-56 lg:mb-72 w-96 h-auto" />
             </motion.div>
             </div>
         </div>

@@ -142,7 +142,7 @@ const Contact = () => {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.5 }}
             >
-              <img src="src/assets/contactPnnn.png" alt="Contact us" className="w-full h-auto" />
+              <img src="/contactPnnn.png" alt="Contact us" className="w-full h-auto" />
             </motion.div>
           </div>
 

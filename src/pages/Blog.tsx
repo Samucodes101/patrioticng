@@ -68,7 +68,7 @@ const BlogHero = memo(() => {
               transition={{ duration: 0.8, delay: 0.5 }}
             >
 <img 
-  src="src/assets/blogPnnn.png" 
+  src="/blogPnnn.png" 
   alt="Contact us" 
   className="w-96 h-auto lg:mb-24 lg:ml-28" 
 />
@@ -83,7 +83,7 @@ BlogHero.displayName = 'BlogHero';
 const BlogContent = ({ posts, loading }: { posts: BlogPost[], loading: boolean }) => {
   if (loading) {
     return (
-      <div className="text-center py-20">
+      <div className="text-center py-20 mt-56">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
         <p className="mt-4 text-muted-foreground">Loading posts...</p>
       </div>

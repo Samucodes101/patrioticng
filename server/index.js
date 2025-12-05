@@ -214,9 +214,9 @@ app.get('/api/test', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Backend server running on http://localhost:${PORT}`);
-  console.log(`📧 Using email: ${process.env.EMAIL_USER || 'info@patrioticng.org'}`);
-  console.log(`📝 Blog API: http://localhost:${PORT}/api/posts`);
-  console.log(`📨 Contact API: http://localhost:${PORT}/api/contact`);
-  console.log(`❤️ Health check: http://localhost:${PORT}/api/health`);
+  console.log(`Backend server running on http://localhost:${PORT}`);
+  console.log(`Using email: ${process.env.EMAIL_USER || 'info@patrioticng.org'}`);
+  console.log(`Blog API: http://localhost:${PORT}/api/posts`);
+  console.log(`Contact API: http://localhost:${PORT}/api/contact`);
+  console.log(`Health check: http://localhost:${PORT}/api/health`);
 });

@@ -13,13 +13,13 @@ const About = () => {
       icon: Eye,
       title: "Our Vision",
       description:
-        "To become the foremost global community of Nigerians united by purpose, pride, and participation in the nation's renewal.",
+        "To become the foremost global community of Nigerians united by purpose, pride, and participation in nation building.",
     },
     {
       icon: Target,
       title: "Our Mission",
       description:
-        "To bridge the gap between policy and people through citizen engagement and diaspora participation, shaping a stronger, more inclusive Nigeria.",
+        "To bridge the gap between policy and people through citizen engagement and diaspora participation, shaping a stronger, more inclusive Nigeria.",
     },
 
     {

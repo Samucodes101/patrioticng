@@ -84,7 +84,7 @@ const About = () => {
 </h2>
 
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Patriotic Nigeria Network is dedicated to bridging the gap between Nigerians at home and in the Diaspora. We are the bridge that turns individual success into collective national growth through Shared Prosperity and Good Governance.
+            Patriotic Nigerian Network is dedicated to bridging the gap between Nigerians at home and in the Diaspora. We are the bridge that turns individual success into collective national growth through Shared Prosperity and Good Governance.
           </p>
         </motion.div>
 

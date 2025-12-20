@@ -36,7 +36,7 @@ const Navigation = () => {
           isScrolled ? "bg-background/95 backdrop-blur-sm shadow-sm" : "bg-transparent"
         }`}
       >
-        <div className="container mx-auto px-4">
+        <div className="max-w-full mx-9 mx-auto px-4">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">

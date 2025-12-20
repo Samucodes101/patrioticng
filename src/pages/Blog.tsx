@@ -221,13 +221,13 @@ const Blog = () => {
       setPosts([
         {
           id: 1,
-          title: "NIGERIA'S TECH ECOSYSTEM: A SILENT REVOLUTION",
-          excerpt: "How Nigeria became Africa's leading tech hub, attracting billions in investment and creating thousands of jobs.",
+          title: "BRIDGING THE GAP: FROM BRAIN DRAIN TO BRAIN CIRCULATION",
+          excerpt: "How Patriotic Nigerian Network is transforming the narrative by connecting Nigerians at home with those in the Diaspora to build shared prosperity and drive national development.",
           date: "March 15, 2024",
           readTime: "8 min read",
-          category: "TECHNOLOGY",
+          category: "COMMUNITY",
           image: "tech-hub",
-          slug: "nigeria-tech-ecosystem"
+          slug: "bridging-the-gap-brain-circulation"
         },
         {
           id: 2,

@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const WhatsAppButton = () => {
   const [isOpen, setIsOpen] = useState(false);
   const whatsappNumber = "+2341234567890"; // Replace with actual WhatsApp number
-  const message = "Hello! I'd like to learn more about Patriotic Nigeria Network.";
+  const message = "Hello! I'd like to learn more about Patriotic Nigerian Network.";
 
   const handleWhatsAppClick = () => {
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;

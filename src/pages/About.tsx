@@ -80,7 +80,7 @@ const About = () => {
             </h1>
             <div className="max-w-3xl">
               <p className="text-xl md:text-2xl text-foreground font-light leading-relaxed mb-6">
-                Patriotic Nigerians Network (PNN) is a non-profit organization dedicated to a single, transformative truth: Nigeria's greatest asset is not only in its soil, but its people.
+                Patriotic Nigerian Network (PNN) is a non-profit organization dedicated to a single, transformative truth: Nigeria's greatest asset is not only in its soil, but its people.
               </p>
               <p className="text-lg text-muted-foreground font-light leading-relaxed mb-6">
                 For too long, a gap has existed between the millions of resilient Nigerians building the nation at home and the millions of successful Nigerians excelling in the Diaspora. PNN was born to close that gap. We are the bridge that converts "Brain Drain" into "Brain Circulation."

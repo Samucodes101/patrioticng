@@ -28,7 +28,7 @@ const Footer = () => {
 
   return (
     <footer className="bg-foreground text-background py-16 border-t-4 border-accent">
-      <div className="container mx-auto px-4 max-w-7xl">
+      <div className="max-w-full mx-9 justify-center px-4">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand Section */}
           <div className="lg:col-span-2">
@@ -43,7 +43,7 @@ const Footer = () => {
             </Link>
             </div>
             <p className="text-background/70 mb-8 leading-relaxed font-light">
-              Advocating for balanced narratives about Nigeria's progress and development.
+              Advocating for balanced narratives about Nigeria's progress and development. <br />
               Join us in celebrating achievements while working towards continuous improvement.
             </p>
             <div className="space-y-3 text-background/70 text-sm">

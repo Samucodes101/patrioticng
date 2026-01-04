@@ -19,7 +19,7 @@ const Hero = () => {
       {/* Background image */}
       <div className="absolute inset-0">
         <img src="/advocacy1.jpg" alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="absolute inset-0 bg-black/40"></div>
       </div>
       
       <ThreeBackground />

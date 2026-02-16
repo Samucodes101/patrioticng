@@ -1,6 +1,33 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { TrendingUp, Users, Building2, Lightbulb } from "lucide-react";
+import { useEffect } from "react";
+
+interface AnimatedCounterProps {
+  value: string;
+  inView: boolean;
+}
+
+const AnimatedCounter = ({ value, inView }: AnimatedCounterProps) => {
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, Math.round);
+
+  useEffect(() => {
+    if (inView) {
+      if (value === "∞" || value === "100%") {
+        return; // These don't need animation
+      }
+      const numValue = parseInt(value);
+      const animation = animate(count, numValue, { duration: 2 });
+      return animation.stop;
+    }
+  }, [inView, value, count]);
+
+  if (value === "∞") return <span>∞</span>;
+  if (value === "100%") return <span>100%</span>;
+  
+  return <motion.span>{rounded}</motion.span>;
+};
 
 const Statistics = () => {
   const [ref, inView] = useInView({
@@ -10,27 +37,21 @@ const Statistics = () => {
 
   const stats = [
     {
-      icon: TrendingUp,
-      value: "15+",
-      label: "Growth Sectors Identified",
-      color: "text-primary",
-    },
-    {
-      icon: Building2,
-      value: "200+",
-      label: "Infrastructure Projects Tracked",
+      icon: Lightbulb,
+      value: "1",
+      label: "Unified Mission",
       color: "text-accent",
     },
     {
-      icon: Users,
-      value: "50K+",
-      label: "Community Members Engaged",
+      icon: Building2,
+      value: "∞",
+      label: "Impact Potential",
       color: "text-primary",
     },
     {
-      icon: Lightbulb,
-      value: "100+",
-      label: "Success Stories Shared",
+      icon: TrendingUp,
+      value: "100%",
+      label: "Commitment to Nigeria",
       color: "text-accent",
     },
   ];
@@ -52,15 +73,15 @@ const Statistics = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Our Impact In Numbers
+            Our Impact
           </h2>
           <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
-            Real data, real progress. Here's how we're making a difference in
-            showcasing Nigeria's positive development.
+            Connecting Nigerians at home and abroad to build a stronger, more prosperous nation together.
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
@@ -75,7 +96,7 @@ const Statistics = () => {
                   <Icon className={`w-10 h-10 ${stat.color === "text-accent" ? "text-accent" : "text-primary-foreground"}`} />
                 </div>
                 <div className="text-5xl md:text-6xl font-display font-bold mb-2">
-                  {stat.value}
+                  <AnimatedCounter value={stat.value} inView={inView} />
                 </div>
                 <div className="text-lg text-primary-foreground/80">
                   {stat.label}

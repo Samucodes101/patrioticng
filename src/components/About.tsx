@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { Target, Eye, Heart } from "lucide-react";
+import { Target, Eye, GitBranch } from "lucide-react";
 
 const About = () => {
   const [ref, inView] = useInView({
@@ -9,23 +9,24 @@ const About = () => {
   });
 
   const values = [
+        {
+      icon: Eye,
+      title: "Our Vision",
+      description:
+        "To become the foremost global community of Nigerians united by purpose, pride, and participation in nation building.",
+    },
     {
       icon: Target,
       title: "Our Mission",
       description:
-        "To highlight and amplify Nigeria's positive developments, creating awareness of progress that inspires national pride and continued growth.",
+        "To bridge the gap between policy and people through citizen engagement and diaspora participation, shaping a stronger, more inclusive Nigeria.",
     },
+
     {
-      icon: Eye,
-      title: "Our Vision",
+      icon: GitBranch,
+      title: "The Bridge",
       description:
-        "A Nigeria where citizens recognize, celebrate, and build upon the nation's achievements while working together for sustainable development.",
-    },
-    {
-      icon: Heart,
-      title: "Our Values",
-      description:
-        "Truth, optimism, and constructive engagement. We believe in balanced narratives that acknowledge progress while inspiring continued improvement.",
+        "We are the bridge that converts 'Brain Drain' into 'Brain Circulation,' facilitating mentorship, cultural exchange, and professional networking between Nigerians around the world.",
     },
   ];
 
@@ -39,13 +40,51 @@ const About = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Not Everything Is <span className="text-gradient">Bad</span>
-          </h2>
+<h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 0.3 }}
+    className="inline-block mr-1"
+  >
+    Bridging
+  </motion.span>
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 0.6 }}
+    className="text-gradient inline-block mr-1"
+  >
+    Borders
+  </motion.span>
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 0.9 }}
+    className="inline-block mr-1"
+  >
+    for
+  </motion.span>
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 1.2 }}
+    className="inline-block mr-1"
+  >
+    National
+  </motion.span>
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={inView ? { opacity: 1, y: 0 } : {}}
+    transition={{ duration: 1.5, delay: 1.5 }}
+    className="inline-block"
+  >
+    Growth
+  </motion.span>
+</h2>
+
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            We're an advocacy group dedicated to showing Nigerians the positive
-            changes happening across our nation. While challenges exist, remarkable
-            progress is being made every day.
+            Patriotic Nigerian Network is dedicated to bridging the gap between Nigerians at home and in the Diaspora. We are the bridge that turns individual success into collective national growth through Shared Prosperity and Good Governance.
           </p>
         </motion.div>
 

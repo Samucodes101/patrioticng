@@ -1,77 +1,84 @@
-import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = {
-    "Quick Links": [
-      { name: "About Us", href: "#about" },
-      { name: "Our Focus", href: "#focus" },
-      { name: "Impact", href: "#impact" },
-      { name: "Contact", href: "#newsletter" },
+    "QUICK LINKS": [
+      { name: "Home", path: "/" },
+      { name: "About", path: "/about" },
+      { name: "Blog", path: "/blog" },
+      { name: "Contact", path: "/contact" },
     ],
-    "Resources": [
-      { name: "Research Papers", href: "#" },
-      { name: "Blog", href: "#" },
-      { name: "Success Stories", href: "#" },
-      { name: "Media Kit", href: "#" },
-    ],
-    "Get Involved": [
-      { name: "Join Us", href: "#newsletter" },
-      { name: "Volunteer", href: "#" },
-      { name: "Partner With Us", href: "#" },
-      { name: "Donate", href: "#" },
+    "RESOURCES": [
+      { name: "Research", path: "#" },
+      { name: "Publications", path: "#" },
+      { name: "Media Kit", path: "#" },
+      { name: "Partners", path: "#" },
     ],
   };
 
   const socialLinks = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Instagram, href: "#", label: "Instagram" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
+    { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
+    { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
+    { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
   ];
 
   return (
-    <footer className="bg-foreground text-background py-16">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+    <footer className="bg-foreground text-background py-16 border-t-4 border-accent">
+      <div className="max-w-full mx-9 justify-center px-4">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand Section */}
           <div className="lg:col-span-2">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <span className="text-xl font-bold text-primary-foreground">PN</span>
-              </div>
-              <span className="text-xl font-display font-bold">
-                Patriotic Nigeria Network
-              </span>
+            <div className="flex items-center gap-3 mb-6">
+            <Link to="/" className="flex items-center gap-3 group">
+              <img
+                src="/pnnFootLogo.png" alt="Nigerian Hope Hub Logo"
+                loading="lazy"
+                className="object-contain transition-all"
+                style={{ width: "clamp(56px, 28vw, 160px)", height: "auto" }}
+              />
+            </Link>
             </div>
-            <p className="text-background/70 mb-6 leading-relaxed">
-              An advocacy group dedicated to highlighting Nigeria's positive developments
-              and inspiring national pride through balanced narratives of progress.
+            <p className="text-background/70 mb-8 leading-relaxed font-light">
+              Advocating for balanced narratives about Nigeria's progress and development. <br />
+              Join us in celebrating achievements while working towards continuous improvement.
             </p>
-            <div className="flex items-center space-x-2 text-background/70 mb-2">
-              <MapPin className="w-5 h-5" />
-              <span>Lagos, Nigeria</span>
-            </div>
-            <div className="flex items-center space-x-2 text-background/70">
-              <Mail className="w-5 h-5" />
-              <span>info@patrioticnigeria.org</span>
+            <div className="space-y-3 text-background/70 text-sm">
+              {/* <div className="flex items-center gap-3">
+                <MapPin className="w-5 h-5 flex-shrink-0" />
+                <span>Abuja, Nigeria</span>
+              </div> */}
+              <div className="flex items-center gap-3">
+                <Mail className="w-5 h-5 flex-shrink-0" />
+                <a href="mailto:info@patrioticnigeria.org" className="hover:text-accent transition-colors">
+                  info@patrioticng.org
+                </a>
+              </div>
+              {/* <div className="flex items-center gap-3">
+                <Phone className="w-5 h-5 flex-shrink-0" />
+                <a href="tel:+2341234567890" className="hover:text-accent transition-colors">
+                  +234 123 456 7890
+                </a>
+              </div> */}
             </div>
           </div>
 
           {/* Links Sections */}
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <h4 className="font-display font-bold text-lg mb-4">{title}</h4>
-              <ul className="space-y-2">
+              <h4 className="font-display text-lg mb-6 tracking-wider">{title}</h4>
+              <ul className="space-y-3">
                 {links.map((link) => (
                   <li key={link.name}>
-                    <a
-                      href={link.href}
-                      className="text-background/70 hover:text-accent transition-colors duration-300"
+                    <Link
+                      to={link.path}
+                      className="text-background/70 hover:text-accent transition-colors duration-300 text-sm"
                     >
                       {link.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -81,19 +88,21 @@ const Footer = () => {
 
         {/* Bottom Section */}
         <div className="pt-8 border-t border-background/20">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-background/70 text-sm">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-background/60 text-sm">
               © {currentYear} Patriotic Nigeria Network. All rights reserved.
             </p>
-            <div className="flex items-center space-x-6">
+            <div className="flex items-center gap-4">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
                   <a
                     key={social.label}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-accent hover:text-background transition-all duration-300"
+                    className="w-10 h-10 border-2 border-background/20 flex items-center justify-center hover:border-accent hover:bg-accent hover:text-background transition-all duration-300"
                   >
                     <Icon className="w-5 h-5" />
                   </a>

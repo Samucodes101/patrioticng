@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import {
   GraduationCap,
-  Stethoscope,
+  Users,
   Zap,
   Hammer,
   Wifi,
@@ -18,46 +18,46 @@ const FocusAreas = () => {
 
   const areas = [
     {
-      icon: Hammer,
-      title: "Infrastructure Development",
+      icon: Users,
+      title: "Civic Advocacy",
       description:
-        "Highlighting new roads, bridges, airports, and urban development projects transforming Nigerian cities and connecting communities.",
-      achievements: ["New highway networks", "Airport expansions", "Urban renewal"],
+        "Creating a unified network of like-minded Nigerians to advocate for good governance and promote better accountability for leaders at home.",
+      achievements: ["Policy advocacy", "Civic engagement", "Leadership accountability"],
     },
     {
       icon: GraduationCap,
-      title: "Education Advancement",
+      title: "Knowledge Transfer",
       description:
-        "Showcasing improvements in educational infrastructure, digital learning initiatives, and increased access to quality education.",
-      achievements: ["Digital classrooms", "University upgrades", "Literacy programs"],
+        "Facilitating mentorship, professional networking, and skills exchange between Nigerians in the Diaspora and those at home.",
+      achievements: ["Mentorship programs", "Professional training", "Cultural exchange"],
     },
     {
-      icon: Stethoscope,
-      title: "Healthcare Progress",
+      icon: Hammer,
+      title: "Trust-Based Investment",
       description:
-        "Documenting new healthcare facilities, improved medical services, and successful public health initiatives across regions.",
-      achievements: ["New hospitals", "Medical training", "Health coverage"],
+        "Building a verified platform where Diaspora members can invest in Nigeria with confidence and transparency.",
+      achievements: ["Ethical investment", "Job creation", "Economic empowerment"],
     },
     {
       icon: Zap,
-      title: "Energy & Power",
+      title: "Narrative Rebranding",
       description:
-        "Tracking renewable energy projects, grid improvements, and initiatives bringing reliable power to more communities.",
-      achievements: ["Solar projects", "Grid expansion", "Power generation"],
+        "Promoting stories of Nigerian excellence and development to counter negative stereotypes globally.",
+      achievements: ["Success stories", "Media campaigns", "Global advocacy"],
     },
     {
       icon: Wifi,
-      title: "Technology & Innovation",
+      title: "Shared Prosperity",
       description:
-        "Celebrating Nigeria's growing tech ecosystem, digital innovation hubs, and the rise of homegrown tech solutions.",
-      achievements: ["Tech startups", "Innovation hubs", "Digital infrastructure"],
+        "Creating avenues for economic opportunities that benefit Nigerians at home and in the Diaspora through ethical partnerships.",
+      achievements: ["Business partnerships", "Entrepreneurship", "Wealth creation"],
     },
     {
       icon: Sprout,
-      title: "Agricultural Innovation",
+      title: "Good Governance",
       description:
-        "Spotlighting modern farming techniques, agri-tech solutions, and food security initiatives driving agricultural growth.",
-      achievements: ["Smart farming", "Export growth", "Food processing"],
+        "Advocating for accountability, transparent governance, and policy reform through a united voice of patriots.",
+      achievements: ["Accountability measures", "Policy reform", "Democratic values"],
     },
   ];
 
@@ -81,11 +81,33 @@ const FocusAreas = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Where We're <span className="text-gradient">Making Progress</span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.3 }}
+              className="inline-block"
+            >
+              Our{" "}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.6 }}
+              className="text-gradient inline-block"
+            >
+              Strategic{" "}
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1.5, delay: 0.9 }}
+              className="text-gradient inline-block"
+            >
+              Focus
+            </motion.span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Key sectors where Nigeria is experiencing significant positive development
-            and creating opportunities for sustainable growth.
+            Key pillars driving our mission to bridge the gap between Nigerians at home and in the Diaspora for national development.
           </p>
         </motion.div>
 

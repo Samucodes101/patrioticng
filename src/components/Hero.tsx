@@ -77,7 +77,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.5, delay: 2.6 }}
-            className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto mb-12 font-light"
+            className="text-lg md:text-xl text-white max-w-2xl mx-auto mb-12 font-light"
           >
             Linking Nigerians at home with the Diaspora to promote Shared Prosperity and Good Governance for national development.
           </motion.p>

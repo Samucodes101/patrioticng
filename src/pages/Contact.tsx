@@ -172,30 +172,53 @@ const API_URL = "https://patrioticng.org/backend";
                   </div>
                 </div>
 
-                {/* <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-accent flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-6 h-6 text-background" />
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-[#1877F2] flex items-center justify-center flex-shrink-0">
+                    <Facebook className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-medium mb-1">Phone</h3>
-                    <a href="tel:+2341234567890" className="text-muted-foreground hover:text-accent transition-colors">
-                      +234 123 456 7890
+                    <h3 className="font-medium mb-1">Facebook</h3>
+                    <a href="https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#1877F2] transition-colors">
+                      @ngpatriot
                     </a>
                   </div>
-                </div> */}
+                </div>
 
-                {/* <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-foreground flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-background" />
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-black flex items-center justify-center flex-shrink-0">
+                    <Twitter className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-medium mb-1">Location</h3>
-                    <p className="text-muted-foreground">
-                      Abuja,<br />
-                      Nigeria
-                    </p>
+                    <h3 className="font-medium mb-1">X (Twitter)</h3>
+                    <a href="https://twitter.com/pnnconnect" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-black transition-colors">
+                      @pnnconnect
+                    </a>
                   </div>
-                </div> */}
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-[#E4405F] flex items-center justify-center flex-shrink-0">
+                    <Instagram className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-medium mb-1">Instagram</h3>
+                    <a href="https://www.instagram.com/ngpatriot?igsh=MTNxZDRwY3djMzEwOQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#E4405F] transition-colors">
+                      @ngpatriot
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-[#0A66C2] flex items-center justify-center flex-shrink-0">
+                    <Linkedin className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-medium mb-1">LinkedIn</h3>
+                    <a href="https://linkedin.com/company/patriotic-nigeria-network" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#0A66C2] transition-colors">
+                      Patriotic Nigeria Network
+                    </a>
+                  </div>
+                </div>
               </div>
 
               {/* Social Media */}

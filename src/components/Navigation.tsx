@@ -36,18 +36,21 @@ const Navigation = () => {
           isScrolled ? "bg-background/95 backdrop-blur-sm shadow-sm" : "bg-transparent"
         }`}
       >
-        <div className="max-w-full mx-9 mx-auto px-4">
+        <div className="max-w-full mx-8 px-4">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3 group">
-              <img
-                src={isHomePage && !isScrolled ? "/pnnFootLogo.png" : "/nccLogo.png"}
-                alt="Nigerian Hope Hub Logo"
-                loading="lazy"
-                className="object-contain transition-all"
-                style={{ width: "clamp(56px, 28vw, 160px)", height: "auto" }}
-              />
-            </Link>
+
+<Link to="/" className="flex items-center gap-3 group">
+  <img
+    src={isHomePage && !isScrolled ? "/pnnFootLogo.png" : "/logoPNN.png"}
+    alt="Nigerian Hope Hub Logo"
+    loading="lazy"
+    className="object-contain transition-all"
+    style={{ width: "clamp(40px, 20vw, 100px)", height: "auto" }}
+  />
+</Link>
+
+
 
             {/* Desktop Navigation */}
             <div className=" hidden md:flex items-center gap-8">

@@ -2,22 +2,17 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Mail, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import AnimatedSection from "./AnimatedSection";
 
 const Newsletter = () => {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
   const [email, setEmail] = useState("");
   const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // This will be integrated with MailerLite in the future
     toast({
       title: "Thank you for subscribing!",
       description: "You'll receive our latest updates on Nigeria's progress.",
@@ -26,95 +21,45 @@ const Newsletter = () => {
   };
 
   return (
-    <section id="newsletter" className="py-24 bg-gradient-to-br from-primary via-primary/95 to-accent relative overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-primary-foreground rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-accent rounded-full blur-3xl"></div>
-      </div>
+    <section className="py-24 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10" />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={inView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mx-auto text-center"
-        >
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-foreground/10 backdrop-blur-sm mb-8 border border-primary-foreground/20">
-            <Mail className="w-10 h-10 text-primary-foreground" />
-          </div>
-
-          <h2 className="text-4xl md:text-6xl font-display font-bold mb-6 text-primary-foreground">
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 0.3 }}
-              className="inline-block mr-2"
-            >
-              Stay
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 0.6 }}
-              className="inline-block mr-2"
-            >
-              Updated
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 0.9 }}
-              className="inline-block mr-2"
-            >
-              On
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 1.2 }}
-              className="inline-block mr-2"
-            >
-              Nigeria's
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 1.5 }}
-              className="inline-block"
-            >
-              Progress
-            </motion.span>
+      <div className="container mx-auto px-6 relative z-10">
+        <AnimatedSection className="max-w-2xl mx-auto text-center">
+          <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
+            Stay Connected
+          </span>
+          <h2 className="text-3xl md:text-5xl font-display mb-4">
+            Join the
+            <span className="text-gradient-green"> Conversation</span>
           </h2>
-          <p className="text-xl text-primary-foreground/90 mb-8">
-            Join our newsletter to receive curated stories of development, success,
-            and positive change happening across Nigeria.
+          <p className="text-muted-foreground mb-8 leading-relaxed">
+            Get curated stories of development, success, and positive change happening across Nigeria.
           </p>
 
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
             <Input
               type="email"
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="h-14 text-lg bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/60 backdrop-blur-sm"
+              className="h-12 bg-secondary/50 border-border text-foreground placeholder:text-muted-foreground backdrop-blur-sm rounded-lg"
             />
             <Button
               type="submit"
-              size="lg"
-              className="h-14 px-8 bg-primary-foreground text-primary hover:bg-primary-foreground/90 group"
+              className="h-12 px-6 btn-primary rounded-lg group"
             >
               Subscribe
-              <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <Send className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Button>
           </form>
 
-          <p className="text-sm text-primary-foreground/70 mt-6">
+          <p className="text-xs text-muted-foreground mt-4">
             We respect your privacy. Unsubscribe at any time.
           </p>
-        </motion.div>
+        </AnimatedSection>
       </div>
     </section>
   );

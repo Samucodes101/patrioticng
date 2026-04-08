@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play, Globe } from "lucide-react";
 import ThreeBackground from "./ThreeBackground";
 import { Link } from "react-router-dom";
 
@@ -19,82 +19,102 @@ const Hero = () => {
       {/* Background image */}
       <div className="absolute inset-0">
         <img src="/advocacy1.jpg" alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-black/40"></div>
+        <div className="absolute inset-0 bg-black/65" />
       </div>
-      
+
       <ThreeBackground />
-      
-      {/* Minimal grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:64px_64px]"></div>
+
+      {/* Grid overlay */}
+      <div
+        className="absolute inset-0 z-0"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(226, 232, 240, 0.06) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(226, 232, 240, 0.06) 1px, transparent 1px)
+          `,
+          backgroundSize: "40px 40px",
+          WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%)",
+          maskImage: "radial-gradient(ellipse 80% 60% at 50% 50%, #000 40%, transparent 100%)",
+        }}
+      />
 
       {/* Content */}
       <motion.div
         ref={ref}
         initial={{ opacity: 0 }}
         animate={inView ? { opacity: 1 } : {}}
-        transition={{ duration: 2, ease: "easeOut" }}
-        className="relative z-10 container mx-auto px-4 py-32"
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        className="relative z-10 container mx-auto px-6 pt-20"
       >
-        <div className="max-w-7xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
+          {/* Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, delay: 0.3 }}
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-medium mb-8">
+              <Globe className="w-4 h-4" />
+              Patriotic Nigerian Network
+            </span>
+          </motion.div>
 
-
-          <h1 className="text-gray-200 text-[12vw] md:text-[10vw] lg:text-[9rem] font-display leading-none mb-6">
+          <h1 className="text-white text-5xl md:text-7xl lg:text-8xl font-display leading-[0.95] mb-8">
             <motion.span
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 0.6 }}
+              transition={{ duration: 1.2, delay: 0.6 }}
               className="block"
             >
-              BRIDGING
+              Beyond Headlines.
             </motion.span>
             <motion.span
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 1.1 }}
-              className="block text-primary"
+              transition={{ duration: 1.2, delay: 1.0 }}
+              className="block text-gradient-green"
             >
-              BORDERS
+              Real Stories.
             </motion.span>
             <motion.span
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 1.6 }}
+              transition={{ duration: 1.2, delay: 1.4 }}
               className="block"
             >
-              BUILDING
+              A Nation
             </motion.span>
             <motion.span
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.5, delay: 2.1 }}
-              className="block text-accent"
+              transition={{ duration: 1.2, delay: 1.8 }}
+              className="block text-gradient-gold"
             >
-              NIGERIA
+              In Motion.
             </motion.span>
           </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.5, delay: 2.6 }}
-            className="text-lg md:text-xl text-white max-w-2xl mx-auto mb-12 font-light"
+            transition={{ duration: 1.2, delay: 2.2 }}
+            className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-12 font-light leading-relaxed"
           >
-            Linking Nigerians at home with the Diaspora to promote Shared Prosperity and Good Governance for national development.
+            We document and amplify the real impact of reforms, innovation, and everyday Nigerians shaping the future at home and across the diaspora.
           </motion.p>
-
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1.5, delay: 3.1 }}
+            transition={{ duration: 1.2, delay: 2.6 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Link to="/about">
               <Button
                 size="lg"
-                className="bg-primary hover:bg-primary/90 text-white px-12 h-14 text-base font-medium group border-0"
+                className="btn-primary px-10 h-14 text-base rounded-xl font-medium group"
               >
-                EXPLORE OUR WORK
+                Explore Impact
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
@@ -102,18 +122,30 @@ const Hero = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="px-12 h-14 text-base font-medium border-2 border-foreground hover:bg-foreground hover:text-background"
+                className="btn-outline-gold px-10 h-14 text-base rounded-xl font-medium"
               >
-                READ INSIGHTS
+                <Play className="mr-2 w-4 h-4" />
+                Watch Stories
               </Button>
             </Link>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Decorative element */}
-      <div className="absolute bottom-0 left-0 w-32 h-32 border-l-4 border-b-4 border-accent"></div>
-      <div className="absolute top-0 right-0 w-32 h-32 border-r-4 border-t-4 border-primary"></div>
+      {/* Scroll Indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        animate={{ y: [0, 10, 0] }}
+        transition={{ duration: 1.5, repeat: Infinity }}
+      >
+        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
+          <motion.div
+            className="w-1.5 h-1.5 bg-white/60 rounded-full"
+            animate={{ y: [0, 12, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          />
+        </div>
+      </motion.div>
     </section>
   );
 };

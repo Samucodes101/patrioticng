@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { TrendingUp, Users, Building2, Lightbulb } from "lucide-react";
 import { useEffect } from "react";
+import AnimatedSection from "./AnimatedSection";
 
 interface AnimatedCounterProps {
   value: string;
@@ -14,96 +14,76 @@ const AnimatedCounter = ({ value, inView }: AnimatedCounterProps) => {
 
   useEffect(() => {
     if (inView) {
-      if (value === "∞" || value === "100%") {
-        return; // These don't need animation
-      }
+      if (value === "∞" || value === "100%") return;
       const numValue = parseInt(value);
-      const animation = animate(count, numValue, { duration: 2 });
+      const animation = animate(count, numValue, { duration: 2.5, ease: "easeOut" });
       return animation.stop;
     }
   }, [inView, value, count]);
 
   if (value === "∞") return <span>∞</span>;
   if (value === "100%") return <span>100%</span>;
-  
   return <motion.span>{rounded}</motion.span>;
 };
 
 const Statistics = () => {
   const [ref, inView] = useInView({
     triggerOnce: true,
-    threshold: 0.1,
+    threshold: 0.2,
   });
 
   const stats = [
-    {
-      icon: Lightbulb,
-      value: "1",
-      label: "Unified Mission",
-      color: "text-accent",
-    },
-    {
-      icon: Building2,
-      value: "∞",
-      label: "Impact Potential",
-      color: "text-primary",
-    },
-    {
-      icon: TrendingUp,
-      value: "100%",
-      label: "Commitment to Nigeria",
-      color: "text-accent",
-    },
+    { value: "1", label: "Unified Mission", description: "Erasing geographic borders to build a single, stronger nation." },
+    { value: "∞", label: "Impact Potential", description: "Creating scalable networks where one connection changes countless lives." },
+    { value: "100%", label: "Commitment to Nigeria", description: "An uncompromising, relentless focus on national progress." },
   ];
 
   return (
-    <section id="impact" className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-accent rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary-foreground rounded-full blur-3xl"></div>
-      </div>
+    <section className="py-28 relative overflow-hidden">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/5" />
+      
+      {/* Glow orbs */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/8 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/8 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">
-            Our Impact
-          </h2>
-          <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
-            Connecting Nigerians at home and abroad to build a stronger, more prosperous nation together.
-          </p>
-        </motion.div>
+      <div className="container mx-auto px-6 relative z-10" ref={ref}>
+        <AnimatedSection>
+          <div className="text-center mb-16">
+            <span className="text-accent text-sm font-semibold tracking-wider uppercase mb-4 block">
+              Our Impact
+            </span>
+            <h2 className="text-4xl md:text-6xl font-display mb-4">
+              Numbers That
+              <span className="text-gradient-gold block">Speak Volumes</span>
+            </h2>
+          </div>
+        </AnimatedSection>
 
-<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
+        <div className="grid md:grid-cols-3 gap-12 max-w-4xl mx-auto">
+          {stats.map((stat, index) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={inView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.6, delay: index * 0.2, type: "spring", stiffness: 100 }}
+              className="text-center group"
+            >
               <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={inView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="text-center"
+                className="text-6xl md:text-7xl font-display text-primary mb-3"
+                animate={inView ? { scale: [1, 1.05, 1] } : {}}
+                transition={{ duration: 0.8, delay: index * 0.2 + 0.5 }}
               >
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-primary-foreground/10 mb-6 backdrop-blur-sm border border-primary-foreground/20">
-                  <Icon className={`w-10 h-10 ${stat.color === "text-accent" ? "text-accent" : "text-primary-foreground"}`} />
-                </div>
-                <div className="text-5xl md:text-6xl font-display font-bold mb-2">
-                  <AnimatedCounter value={stat.value} inView={inView} />
-                </div>
-                <div className="text-lg text-primary-foreground/80">
-                  {stat.label}
-                </div>
+                <AnimatedCounter value={stat.value} inView={inView} />
               </motion.div>
-            );
-          })}
+              <div className="text-sm font-semibold text-foreground tracking-wider uppercase mb-2">
+                {stat.label}
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed max-w-[200px] mx-auto">
+                {stat.description}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

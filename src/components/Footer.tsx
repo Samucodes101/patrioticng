@@ -1,113 +1,150 @@
-import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Mail, Twitter, Instagram, Linkedin, Facebook, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const footerLinks = {
-    "QUICK LINKS": [
-      { name: "Home", path: "/" },
-      { name: "About", path: "/about" },
-      { name: "Blog", path: "/blog" },
-      { name: "Contact", path: "/contact" },
-    ],
-    "RESOURCES": [
-      { name: "Research", path: "#" },
-      { name: "Publications", path: "#" },
-      { name: "Media Kit", path: "#" },
-      { name: "Partners", path: "#" },
-    ],
-  };
-
   const socialLinks = [
-    { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-    { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-    { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+    { icon: Mail, href: "mailto:info@patrioticng.org", label: "Email" },
+    { icon: Facebook, href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", label: "Facebook" },
+    { icon: Twitter, href: "https://twitter.com/pnnconnect", label: "X (Twitter)" },
+    { icon: Instagram, href: "https://www.instagram.com/ngpatriot", label: "Instagram" },
+    { icon: Linkedin, href: "https://linkedin.com/company/patriotic-nigeria-network", label: "LinkedIn" },
+  ];
+
+  const quickLinks = [
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+    { name: "Blog", path: "/blog" },
+    { name: "Contact", path: "/contact" },
+  ];
+
+  const focusAreas = [
+    { name: "Civic Advocacy", path: "/about" },
+    { name: "Knowledge Transfer", path: "/about" },
+    { name: "Diaspora Engagement", path: "/about" },
+    { name: "Good Governance", path: "/about" },
   ];
 
   return (
-    <footer className="bg-foreground text-background py-16 border-t-4 border-accent">
-      <div className="max-w-full mx-9 justify-center px-4">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Brand Section */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-6">
-            <Link to="/" className="flex items-center gap-3 group">
+    <footer className="relative bg-gradient-to-b from-background to-card border-t border-border overflow-hidden">
+      {/* Subtle glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+
+      <div className="relative w-full px-6 lg:px-16 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Brand */}
+          <div className="lg:col-span-5">
+            <Link to="/" className="inline-block mb-6 group">
               <img
-                src="/pnnFootLogo.png" alt="Nigerian Hope Hub Logo"
+                src="/pnnFootLogo.png"
+                alt="PNN Logo"
                 loading="lazy"
                 className="object-contain transition-all"
-                style={{ width: "clamp(56px, 28vw, 160px)", height: "auto" }}
+                style={{ width: "clamp(56px, 24vw, 140px)", height: "auto" }}
               />
             </Link>
-            </div>
-            <p className="text-background/70 mb-8 leading-relaxed font-light">
-              Advocating for balanced narratives about Nigeria's progress and development. <br />
-              Join us in celebrating achievements while working towards continuous improvement.
+            <p className="text-muted-foreground text-base leading-relaxed max-w-lg mb-8">
+              Beyond headlines lies a more complete story — one of resilience, 
+              innovation, and opportunity. We document, validate, and amplify 
+              the real stories shaping Nigeria's future.
             </p>
-            <div className="space-y-3 text-background/70 text-sm">
-              {/* <div className="flex items-center gap-3">
-                <MapPin className="w-5 h-5 flex-shrink-0" />
-                <span>Abuja, Nigeria</span>
-              </div> */}
-              <div className="flex items-center gap-3">
-                <Mail className="w-5 h-5 flex-shrink-0" />
-                <a href="mailto:info@patrioticnigeria.org" className="hover:text-accent transition-colors">
-                  info@patrioticng.org
-                </a>
-              </div>
-              {/* <div className="flex items-center gap-3">
-                <Phone className="w-5 h-5 flex-shrink-0" />
-                <a href="tel:+2341234567890" className="hover:text-accent transition-colors">
-                  +234 123 456 7890
-                </a>
-              </div> */}
+
+            {/* Social Links */}
+            <div className="flex flex-wrap gap-3">
+              {socialLinks.map((social, index) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative w-11 h-11 rounded-xl bg-secondary/50 backdrop-blur-sm flex items-center justify-center text-muted-foreground hover:text-primary transition-all duration-300 hover:bg-secondary border border-border/50 hover:border-primary/30"
+                  aria-label={social.label}
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                >
+                  <social.icon size={17} className="relative z-10" />
+                </motion.a>
+              ))}
             </div>
           </div>
 
-          {/* Links Sections */}
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title}>
-              <h4 className="font-display text-lg mb-6 tracking-wider">{title}</h4>
-              <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      to={link.path}
-                      className="text-background/70 hover:text-accent transition-colors duration-300 text-sm"
-                    >
+          {/* Quick Links */}
+          <div className="lg:col-span-3 lg:col-start-7">
+            <h4 className="text-foreground font-semibold text-sm uppercase tracking-wider mb-6">Quick Links</h4>
+            <ul className="space-y-4">
+              {quickLinks.map((link, index) => (
+                <motion.li
+                  key={link.path}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                >
+                  <Link
+                    to={link.path}
+                    className="group flex items-center gap-2 text-muted-foreground hover:text-foreground transition-all duration-300 text-sm"
+                  >
+                    <span className="w-0 h-px bg-primary group-hover:w-4 transition-all duration-300" />
+                    <span className="group-hover:translate-x-1 transition-transform duration-300">
                       {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                    </span>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Focus Areas */}
+          <div className="lg:col-span-3 lg:col-start-10">
+            <h4 className="text-foreground font-semibold text-sm uppercase tracking-wider mb-6">Our Focus</h4>
+            <ul className="space-y-4">
+              {focusAreas.map((area, index) => (
+                <motion.li
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                >
+                  <Link
+                    to={area.path}
+                    className="group flex items-center justify-between text-muted-foreground hover:text-foreground transition-all duration-300 text-sm"
+                  >
+                    <span className="group-hover:translate-x-1 transition-transform duration-300">
+                      {area.name}
+                    </span>
+                    <ArrowUpRight
+                      size={14}
+                      className="opacity-0 group-hover:opacity-100 -translate-y-1 translate-x-1 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300"
+                    />
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Bottom Section */}
-        <div className="pt-8 border-t border-background/20">
+        {/* Bottom Bar */}
+        <div className="mt-16 pt-8 border-t border-border/50">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <p className="text-background/60 text-sm">
-              © {currentYear} Patriotic Nigeria Network. All rights reserved.
+            <p className="text-muted-foreground text-sm">
+              © {currentYear} Patriotic Nigerian Network. All rights reserved.
             </p>
-            <div className="flex items-center gap-4">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="w-10 h-10 border-2 border-background/20 flex items-center justify-center hover:border-accent hover:bg-accent hover:text-background transition-all duration-300"
-                  >
-                    <Icon className="w-5 h-5" />
-                  </a>
-                );
-              })}
+            <div className="flex items-center gap-8 text-sm">
+              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors duration-300 relative group">
+                Privacy Policy
+                <span className="absolute -bottom-1 left-0 w-0 h-px bg-foreground group-hover:w-full transition-all duration-300" />
+              </a>
+              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors duration-300 relative group">
+                Terms
+                <span className="absolute -bottom-1 left-0 w-0 h-px bg-foreground group-hover:w-full transition-all duration-300" />
+              </a>
             </div>
           </div>
         </div>

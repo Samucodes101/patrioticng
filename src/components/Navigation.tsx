@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 const navLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
-  { name: "Impact", path: "/impact" },
   { name: "Blog", path: "/blog" },
   { name: "Contact", path: "/contact" },
 ];
@@ -39,6 +38,7 @@ const Navigation = () => {
     >
       <div className="w-full px-6 lg:px-16">
         <div className="flex items-center justify-between h-20">
+          {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <img
               src={scrolled ? "/logoPNN.png" : "/pnnFootLogo.png"}
@@ -49,12 +49,19 @@ const Navigation = () => {
             />
           </Link>
 
+          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
-              <Link key={link.path} to={link.path} className="relative px-5 py-2 group">
+              <Link
+                key={link.path}
+                to={link.path}
+                className="relative px-5 py-2 group"
+              >
                 <span
                   className={`text-sm font-medium tracking-wide transition-colors duration-300 ${
-                    isActive(link.path) ? "text-primary" : "text-muted-foreground group-hover:text-foreground"
+                    isActive(link.path)
+                      ? "text-primary"
+                      : "text-muted-foreground group-hover:text-foreground"
                   }`}
                 >
                   {link.name}
@@ -64,7 +71,11 @@ const Navigation = () => {
                     layoutId="navbar-indicator"
                     className="absolute bottom-0 left-2 right-2 h-0.5 bg-primary"
                     initial={false}
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 30,
+                    }}
                   />
                 )}
                 {!isActive(link.path) && (
@@ -74,17 +85,22 @@ const Navigation = () => {
             ))}
           </div>
 
+          {/* CTA Button */}
           <div className="hidden md:block">
             <Link to="/contact">
               <Button className="relative overflow-hidden bg-primary hover:bg-primary/90 text-primary-foreground px-7 py-2.5 rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 group">
                 <span className="relative z-10 flex items-center gap-2 text-sm">
                   Join the Network
-                  <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
+                  <ChevronRight
+                    size={16}
+                    className="group-hover:translate-x-1 transition-transform duration-300"
+                  />
                 </span>
               </Button>
             </Link>
           </div>
 
+          {/* Mobile Menu Button */}
           <button
             className="md:hidden relative w-10 h-10 flex items-center justify-center text-foreground p-2 rounded-lg hover:bg-secondary transition-colors duration-300"
             onClick={() => setIsOpen(!isOpen)}
@@ -92,11 +108,23 @@ const Navigation = () => {
           >
             <AnimatePresence mode="wait">
               {isOpen ? (
-                <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                <motion.div
+                  key="close"
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
                   <X size={24} />
                 </motion.div>
               ) : (
-                <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                <motion.div
+                  key="menu"
+                  initial={{ rotate: 90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: -90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
                   <Menu size={24} />
                 </motion.div>
               )}
@@ -105,6 +133,7 @@ const Navigation = () => {
         </div>
       </div>
 
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -126,24 +155,40 @@ const Navigation = () => {
               <div className="w-full px-8 py-8">
                 <div className="flex flex-col gap-2">
                   {navLinks.map((link, index) => (
-                    <motion.div key={link.path} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.05 + 0.1 }}>
+                    <motion.div
+                      key={link.path}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 + 0.1 }}
+                    >
                       <Link
                         to={link.path}
                         onClick={() => setIsOpen(false)}
                         className={`block py-4 px-6 rounded-lg text-base font-medium transition-colors duration-300 ${
-                          isActive(link.path) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                          isActive(link.path)
+                            ? "bg-primary/10 text-primary"
+                            : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                         }`}
                       >
                         <span className="flex items-center justify-between">
                           {link.name}
                           {isActive(link.path) && (
-                            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="w-2 h-2 rounded-full bg-primary" />
+                            <motion.div
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              className="w-2 h-2 rounded-full bg-primary"
+                            />
                           )}
                         </span>
                       </Link>
                     </motion.div>
                   ))}
-                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-6 pt-6 border-t border-border/50">
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="mt-6 pt-6 border-t border-border/50"
+                  >
                     <Link to="/contact" onClick={() => setIsOpen(false)}>
                       <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 rounded-lg font-medium group">
                         <span className="flex items-center justify-center gap-2">

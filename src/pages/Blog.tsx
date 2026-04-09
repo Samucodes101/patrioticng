@@ -209,6 +209,7 @@ const Blog = () => {
         const data = await response.json();
         if (data.success) {
           setPosts(data.data);
+          setLoading(false);
           return;
         }
       }

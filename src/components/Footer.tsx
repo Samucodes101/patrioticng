@@ -1,22 +1,24 @@
 import { Link } from "react-router-dom";
-import { Mail, Twitter, Instagram, Linkedin, Facebook, ArrowUpRight } from "lucide-react";
+import { Mail, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { XIcon, InstagramIcon, FacebookIcon, LinkedInIcon } from "./icons/SocialIcons";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { icon: Mail, href: "mailto:info@patrioticng.org", label: "Email" },
-    { icon: Facebook, href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", label: "Facebook" },
-    { icon: Twitter, href: "https://twitter.com/pnnconnect", label: "X (Twitter)" },
-    { icon: Instagram, href: "https://www.instagram.com/ngpatriot", label: "Instagram" },
-    { icon: Linkedin, href: "https://linkedin.com/company/patriotic-nigeria-network", label: "LinkedIn" },
+    { icon: () => <Mail size={17} />, href: "mailto:info@patrioticng.org", label: "Email" },
+    { icon: () => <FacebookIcon size={17} />, href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", label: "Facebook" },
+    { icon: () => <XIcon size={17} />, href: "https://twitter.com/pnnconnect", label: "X (Twitter)" },
+    { icon: () => <InstagramIcon size={17} />, href: "https://www.instagram.com/ngpatriot", label: "Instagram" },
+    { icon: () => <LinkedInIcon size={17} />, href: "https://linkedin.com/company/patriotic-nigeria-network", label: "LinkedIn" },
   ];
 
   const quickLinks = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
     { name: "Blog", path: "/blog" },
+    { name: "Impact Stories", path: "/impact" },
     { name: "Contact", path: "/contact" },
   ];
 
@@ -29,7 +31,6 @@ const Footer = () => {
 
   return (
     <footer className="relative bg-gradient-to-b from-background to-card border-t border-border overflow-hidden">
-      {/* Subtle glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
       <div className="relative w-full px-6 lg:px-16 py-20">
@@ -51,7 +52,6 @@ const Footer = () => {
               the real stories shaping Nigeria's future.
             </p>
 
-            {/* Social Links */}
             <div className="flex flex-wrap gap-3">
               {socialLinks.map((social, index) => (
                 <motion.a
@@ -68,7 +68,7 @@ const Footer = () => {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
                 >
-                  <social.icon size={17} className="relative z-10" />
+                  <span className="relative z-10">{social.icon()}</span>
                 </motion.a>
               ))}
             </div>
@@ -80,7 +80,7 @@ const Footer = () => {
             <ul className="space-y-4">
               {quickLinks.map((link, index) => (
                 <motion.li
-                  key={link.path}
+                  key={link.path + link.name}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}

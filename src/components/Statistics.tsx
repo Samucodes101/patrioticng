@@ -16,6 +16,7 @@ const AnimatedCounter = ({ value, inView }: AnimatedCounterProps) => {
     if (inView) {
       if (value === "∞" || value === "100%") return;
       const numValue = parseInt(value);
+      if (isNaN(numValue)) return;
       const animation = animate(count, numValue, { duration: 2.5, ease: "easeOut" });
       return animation.stop;
     }
@@ -33,6 +34,7 @@ const Statistics = () => {
   });
 
   const stats = [
+    { value: "2", label: "Continents Connected", description: "Bridging Nigeria and its global Diaspora across continents." },
     { value: "1", label: "Unified Mission", description: "Erasing geographic borders to build a single, stronger nation." },
     { value: "∞", label: "Impact Potential", description: "Creating scalable networks where one connection changes countless lives." },
     { value: "100%", label: "Commitment to Nigeria", description: "An uncompromising, relentless focus on national progress." },
@@ -40,10 +42,7 @@ const Statistics = () => {
 
   return (
     <section className="py-28 relative overflow-hidden">
-      {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/5" />
-      
-      {/* Glow orbs */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/8 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/8 rounded-full blur-3xl pointer-events-none" />
 
@@ -60,7 +59,7 @@ const Statistics = () => {
           </div>
         </AnimatedSection>
 
-        <div className="grid md:grid-cols-3 gap-12 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
           {stats.map((stat, index) => (
             <motion.div
               key={stat.label}
@@ -70,7 +69,7 @@ const Statistics = () => {
               className="text-center group"
             >
               <motion.div
-                className="text-6xl md:text-7xl font-display text-primary mb-3"
+                className="text-5xl md:text-7xl font-display text-primary mb-3"
                 animate={inView ? { scale: [1, 1.05, 1] } : {}}
                 transition={{ duration: 0.8, delay: index * 0.2 + 0.5 }}
               >

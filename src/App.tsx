@@ -8,6 +8,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import Impact from "./pages/Impact";
 import NotFound from "./pages/NotFound";
 import WhatsAppButton from "./components/WhatsAppButton";
 import ScrollToTop from "./components/ScrollToTop";
@@ -28,8 +29,9 @@ const App = () => (
           <Route path="/contact" element={<Contact />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<BlogPost />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="/impact" element={<Impact />} />
           <Route path="/admin/blog" element={<BlogAdmin />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <WhatsAppButton />
       </BrowserRouter>

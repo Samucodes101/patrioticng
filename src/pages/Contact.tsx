@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, Send } from "lucide-react";
+import { Mail, MapPin, Facebook, Instagram, Linkedin, Send } from "lucide-react";
+import XIcon from "@/components/icons/XIcon";
 import AnimatedSection from "@/components/AnimatedSection";
 
 const Contact = () => {
@@ -53,7 +54,7 @@ const Contact = () => {
     { icon: Mail, label: "Email", value: "info@patrioticng.org", href: "mailto:info@patrioticng.org", color: "bg-primary" },
     { icon: MapPin, label: "Location", value: "Abuja, Nigeria", href: "#", color: "bg-accent" },
     { icon: Facebook, label: "Facebook", value: "@ngpatriot", href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", color: "bg-[hsl(221,62%,52%)]" },
-    { icon: Twitter, label: "X (Twitter)", value: "@pnnconnect", href: "https://twitter.com/pnnconnect", color: "bg-foreground" },
+    { icon: XIcon, label: "X", value: "@pnnconnect", href: "https://x.com/pnnconnect", color: "bg-foreground" },
     { icon: Instagram, label: "Instagram", value: "@ngpatriot", href: "https://www.instagram.com/ngpatriot", color: "bg-[hsl(340,75%,54%)]" },
     { icon: Linkedin, label: "LinkedIn", value: "PNN", href: "https://linkedin.com/company/patriotic-nigeria-network", color: "bg-[hsl(210,80%,40%)]" },
   ];

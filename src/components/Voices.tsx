@@ -29,7 +29,7 @@ const Voices = () => {
         <AnimatedSection>
           <div className="text-center mb-16">
             <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
-              Testimonials
+              {/* Testimonials */}
             </span>
             <h2 className="text-4xl md:text-6xl font-display mb-4">
               Voices of

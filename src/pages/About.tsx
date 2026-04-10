@@ -82,10 +82,10 @@ const About = () => {
               </h1>
               <div className="max-w-xl">
                 <p className="text-lg text-muted-foreground font-light leading-relaxed mb-6">
-                  Patriotic Nigerian Network is a platform that documents, validates, and amplifies the real stories shaping Nigeria's future. We believe that beyond headlines lies a more complete story — one of resilience, innovation, and opportunity.
+                  Patriotic Nigerian Network is a platform that documents, validates, and amplifies the real stories shaping Nigeria's future. We believe that beyond headlines lies a more complete story, one of resilience, innovation, and opportunity.
                 </p>
                 <p className="text-base text-muted-foreground/80 font-light leading-relaxed">
-                  Our work focuses on documenting real impact, connecting policy to people, and building a platform where Nigerians — at home and abroad — can see, share, and shape the nation's evolving narrative.
+                  Our work focuses on documenting real impact, connecting policy to people, and building a platform where Nigerians, at home and abroad, can see, share, and shape the nation's evolving narrative.
                 </p>
               </div>
             </motion.div>

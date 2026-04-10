@@ -82,7 +82,7 @@ const Hero = () => {
               transition={{ duration: 1.2, delay: 1.4 }}
               className="block"
             >
-              A Nation
+              A Nation <span className="text-gradient-gold">In Motion</span>.
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 40 }}
@@ -90,7 +90,7 @@ const Hero = () => {
               transition={{ duration: 1.2, delay: 1.8 }}
               className="block text-gradient-gold"
             >
-              In Motion.
+              
             </motion.span>
           </h1>
 

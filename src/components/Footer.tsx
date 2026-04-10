@@ -47,7 +47,7 @@ const Footer = () => {
               />
             </Link>
             <p className="text-muted-foreground text-base leading-relaxed max-w-lg mb-8">
-              Beyond headlines lies a more complete story — one of resilience, 
+              Beyond headlines lies a more complete story, one of resilience, 
               innovation, and opportunity. We document, validate, and amplify 
               the real stories shaping Nigeria's future.
             </p>

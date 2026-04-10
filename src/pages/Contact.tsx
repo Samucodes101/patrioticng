@@ -51,12 +51,12 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: Mail, label: "Email", value: "info@patrioticng.org", href: "mailto:info@patrioticng.org", color: "bg-primary" },
-    { icon: MapPin, label: "Location", value: "Abuja, Nigeria", href: "#", color: "bg-accent" },
-    { icon: Facebook, label: "Facebook", value: "@ngpatriot", href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", color: "bg-[hsl(221,62%,52%)]" },
-    { icon: XIcon, label: "X", value: "@pnnconnect", href: "https://x.com/pnnconnect", color: "bg-foreground" },
-    { icon: Instagram, label: "Instagram", value: "@ngpatriot", href: "https://www.instagram.com/ngpatriot", color: "bg-[hsl(340,75%,54%)]" },
-    { icon: Linkedin, label: "LinkedIn", value: "PNN", href: "https://linkedin.com/company/patriotic-nigeria-network", color: "bg-[hsl(210,80%,40%)]" },
+    { icon: Mail, label: "Email", value: "info@patrioticng.org", href: "mailto:info@patrioticng.org", color: "" },
+    { icon: MapPin, label: "Location", value: "Abuja, Nigeria", href: "#", color: "" },
+    { icon: Facebook, label: "Facebook", value: "@ngpatriot", href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", color: "" },
+    { icon: XIcon, label: "X", value: "@pnnconnect", href: "https://x.com/pnnconnect", color: "" },
+    { icon: Instagram, label: "Instagram", value: "@ngpatriot", href: "https://www.instagram.com/ngpatriot", color: ""},
+    { icon: Linkedin, label: "LinkedIn", value: "PNN", href: "https://linkedin.com/company/patriotic-nigeria-network", color: "" },
   ];
 
   return (
@@ -106,7 +106,7 @@ const Contact = () => {
               className="flex justify-center"
             >
               <div className="relative">
-                <img src="/contactPnnn.png" alt="Contact" className="w-full max-w-sm h-auto relative z-10" />
+                <img src="/" alt="Contact" className="w-full max-w-sm h-auto relative z-10" />
                 <div className="absolute -inset-8 bg-accent/10 rounded-3xl blur-2xl -z-0" />
               </div>
             </motion.div>

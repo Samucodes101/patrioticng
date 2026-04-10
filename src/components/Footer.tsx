@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Mail, Twitter, Instagram, Linkedin, Facebook, ArrowUpRight } from "lucide-react";
+import { Mail, Instagram, Linkedin, Facebook, ArrowUpRight } from "lucide-react";
+import XIcon from "./icons/XIcon";
 import { motion } from "framer-motion";
 
 const Footer = () => {
@@ -8,7 +9,7 @@ const Footer = () => {
   const socialLinks = [
     { icon: Mail, href: "mailto:info@patrioticng.org", label: "Email" },
     { icon: Facebook, href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", label: "Facebook" },
-    { icon: Twitter, href: "https://twitter.com/pnnconnect", label: "X (Twitter)" },
+    { icon: XIcon, href: "https://x.com/pnnconnect", label: "X" },
     { icon: Instagram, href: "https://www.instagram.com/ngpatriot", label: "Instagram" },
     { icon: Linkedin, href: "https://linkedin.com/company/patriotic-nigeria-network", label: "LinkedIn" },
   ];

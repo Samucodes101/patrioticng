@@ -14,6 +14,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import BlogAdmin from "./pages/BlogAdmin";
 import ImpactStories from "./pages/ImpactStories";
 import DiasporaGateway from "./pages/DiasporaGateway";
+import AdminImpactStories from "./pages/AdminImpactStories";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/impact-stories" element={<ImpactStories />} />
           <Route path="/diaspora-gateway" element={<DiasporaGateway />} />
           <Route path="/admin/blog" element={<BlogAdmin />} />
+          <Route path="/admin/impact-stories" element={<AdminImpactStories />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <WhatsAppButton />

@@ -7,11 +7,11 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { icon: Mail, href: "mailto:info@patrioticng.org", label: "Email" },
-    { icon: Facebook, href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", label: "Facebook" },
-    { icon: XIcon, href: "https://x.com/pnnconnect", label: "X" },
-    { icon: Instagram, href: "https://www.instagram.com/ngpatriot", label: "Instagram" },
-    { icon: Linkedin, href: "https://linkedin.com/company/patriotic-nigeria-network", label: "LinkedIn" },
+    { icon: Mail, href: "mailto:info@patrioticng.org", label: "Email", handle: "info@patrioticng.org" },
+    { icon: Facebook, href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", label: "Facebook", handle: "Patriotic Nigeria Network" },
+    { icon: XIcon, href: "https://x.com/pnnconnect", label: "X", handle: "@pnnconnect" },
+    { icon: Instagram, href: "https://www.instagram.com/ngpatriot", label: "Instagram", handle: "@ngpatriot" },
+    { icon: Linkedin, href: "https://linkedin.com/company/patriotic-nigeria-network", label: "LinkedIn", handle: "Patriotic Nigeria Network" },
   ];
 
   const quickLinks = [
@@ -19,13 +19,6 @@ const Footer = () => {
     { name: "About Us", path: "/about" },
     { name: "Blog", path: "/blog" },
     { name: "Contact", path: "/contact" },
-  ];
-
-  const focusAreas = [
-    { name: "Civic Advocacy", path: "/about" },
-    { name: "Knowledge Transfer", path: "/about" },
-    { name: "Diaspora Engagement", path: "/about" },
-    { name: "Good Governance", path: "/about" },
   ];
 
   return (
@@ -45,15 +38,16 @@ const Footer = () => {
                 className="object-contain transition-all"
                 style={{ width: "clamp(56px, 24vw, 140px)", height: "auto" }}
               />
+            <h1 className="text-3xl font-display text-white ">Patriotic Nigeria Network</h1>
             </Link>
-            <p className="text-muted-foreground text-base leading-relaxed max-w-lg mb-8">
-              Beyond headlines lies a more complete story, one of resilience, 
-              innovation, and opportunity. We document, validate, and amplify 
+            <p className="text-muted-foreground text-base leading-relaxed max-w-lg ">
+              Beyond headlines lies a more complete story, one of resilience,
+              innovation, and opportunity. We document, validate, and amplify
               the real stories shaping Nigeria's future.
             </p>
 
-            {/* Social Links */}
-            <div className="flex flex-wrap gap-3">
+            {/* Social icon row */}
+            {/* <div className="flex flex-wrap gap-3">
               {socialLinks.map((social, index) => (
                 <motion.a
                   key={social.label}
@@ -72,7 +66,7 @@ const Footer = () => {
                   <social.icon size={17} className="relative z-10" />
                 </motion.a>
               ))}
-            </div>
+            </div> */}
           </div>
 
           {/* Quick Links */}
@@ -101,30 +95,36 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Focus Areas */}
+          {/* Follow Us */}
           <div className="lg:col-span-3 lg:col-start-10">
-            <h4 className="text-foreground font-semibold text-sm uppercase tracking-wider mb-6">Our Focus</h4>
+            <h4 className="text-foreground font-semibold text-sm uppercase tracking-wider mb-6">Follow Us</h4>
             <ul className="space-y-4">
-              {focusAreas.map((area, index) => (
+              {socialLinks.map((social, index) => (
                 <motion.li
-                  key={index}
+                  key={social.label}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
                 >
-                  <Link
-                    to={area.path}
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group flex items-center justify-between text-muted-foreground hover:text-foreground transition-all duration-300 text-sm"
                   >
-                    <span className="group-hover:translate-x-1 transition-transform duration-300">
-                      {area.name}
+                    <span className="flex items-center gap-2">
+                      <social.icon size={14} className="flex-shrink-0" />
+                      <span className="flex flex-col leading-tight group-hover:translate-x-1 transition-transform duration-300">
+                        <span>{social.label}</span>
+                        <span className="text-xs text-muted-foreground/50">{social.handle}</span>
+                      </span>
                     </span>
                     <ArrowUpRight
                       size={14}
                       className="opacity-0 group-hover:opacity-100 -translate-y-1 translate-x-1 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300"
                     />
-                  </Link>
+                  </a>
                 </motion.li>
               ))}
             </ul>

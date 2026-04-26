@@ -75,6 +75,7 @@ const DiasporaForm = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [interest, setInterest] = useState<string>("");
+  const [dialCode, setDialCode] = useState<string>("234"); // Nigeria default
   const [submittedName, setSubmittedName] = useState<string>("");
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -84,6 +85,7 @@ const DiasporaForm = () => {
     const payload = {
       name: (fd.get("name") as string) ?? "",
       email: (fd.get("email") as string) ?? "",
+      dialCode,
       phone: (fd.get("phone") as string) ?? "",
       country: (fd.get("country") as string) ?? "",
       profession: (fd.get("profession") as string) ?? "",
@@ -101,6 +103,8 @@ const DiasporaForm = () => {
       return;
     }
 
+    const fullPhone = `+${parsed.data.dialCode}${parsed.data.phone}`;
+
     setIsSubmitting(true);
     try {
       // TODO: replace with dedicated /diaspora endpoint when backend ready
@@ -111,7 +115,7 @@ const DiasporaForm = () => {
           name: parsed.data.name,
           email: parsed.data.email,
           subject: `[Diaspora Gateway] ${parsed.data.interest}`,
-          message: `Phone: ${parsed.data.phone}\nCountry: ${parsed.data.country}\nProfession: ${
+          message: `Phone: ${fullPhone}\nCountry: ${parsed.data.country}\nProfession: ${
             parsed.data.profession || "—"
           }\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`,
         }),
@@ -124,8 +128,9 @@ const DiasporaForm = () => {
       setIsSuccess(true);
       (e.target as HTMLFormElement).reset();
       setInterest("");
+      setDialCode("234");
     } catch (error) {
-      const body = `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nPhone: ${parsed.data.phone}\nCountry: ${parsed.data.country}\nProfession: ${parsed.data.profession || "—"}\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`;
+      const body = `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nPhone: ${fullPhone}\nCountry: ${parsed.data.country}\nProfession: ${parsed.data.profession || "—"}\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`;
       const mailto = `mailto:diaspora@patrioticng.org?subject=${encodeURIComponent(
         `[Diaspora Gateway] ${parsed.data.interest}`
       )}&body=${encodeURIComponent(body)}`;

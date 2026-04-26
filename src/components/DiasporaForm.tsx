@@ -27,19 +27,43 @@ const interestOptions = [
   "Other",
 ];
 
-// E.164: optional +, 8–15 digits total. Allow spaces/dashes/parentheses in input, normalize before validation.
-const phoneRegex = /^\+?[1-9]\d{7,14}$/;
+// Common dial codes — alphabetised by country name. "+" prefix omitted in value for clean concatenation.
+const dialCodes: { country: string; code: string; flag: string }[] = [
+  { country: "Australia", code: "61", flag: "🇦🇺" },
+  { country: "Brazil", code: "55", flag: "🇧🇷" },
+  { country: "Canada", code: "1", flag: "🇨🇦" },
+  { country: "China", code: "86", flag: "🇨🇳" },
+  { country: "France", code: "33", flag: "🇫🇷" },
+  { country: "Germany", code: "49", flag: "🇩🇪" },
+  { country: "Ghana", code: "233", flag: "🇬🇭" },
+  { country: "India", code: "91", flag: "🇮🇳" },
+  { country: "Ireland", code: "353", flag: "🇮🇪" },
+  { country: "Italy", code: "39", flag: "🇮🇹" },
+  { country: "Japan", code: "81", flag: "🇯🇵" },
+  { country: "Kenya", code: "254", flag: "🇰🇪" },
+  { country: "Netherlands", code: "31", flag: "🇳🇱" },
+  { country: "Nigeria", code: "234", flag: "🇳🇬" },
+  { country: "Saudi Arabia", code: "966", flag: "🇸🇦" },
+  { country: "South Africa", code: "27", flag: "🇿🇦" },
+  { country: "Spain", code: "34", flag: "🇪🇸" },
+  { country: "UAE", code: "971", flag: "🇦🇪" },
+  { country: "United Kingdom", code: "44", flag: "🇬🇧" },
+  { country: "United States", code: "1", flag: "🇺🇸" },
+];
+
+// Local phone digits only (no leading 0). 6–14 digits to keep total within E.164's 15-digit limit.
+const localPhoneRegex = /^[1-9]\d{5,13}$/;
 
 const diasporaSchema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),
   email: z.string().trim().email("Invalid email address").max(255),
+  dialCode: z.string().min(1, "Select a country code"),
   phone: z
     .string()
     .trim()
-    .min(1, "Phone number is required")
-    .transform((v) => v.replace(/[\s\-()]/g, ""))
-    .refine((v) => phoneRegex.test(v), {
-      message: "Enter a valid international phone number (e.g. +44 20 1234 5678)",
+    .transform((v) => v.replace(/\D/g, "").replace(/^0+/, ""))
+    .refine((v) => localPhoneRegex.test(v), {
+      message: "Enter a valid phone number (digits only, no leading 0)",
     }),
   country: z.string().trim().min(2, "Country is required").max(100),
   profession: z.string().trim().max(150).optional().or(z.literal("")),

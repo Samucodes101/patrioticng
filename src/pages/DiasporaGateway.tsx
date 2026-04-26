@@ -17,6 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import AnimatedSection from "@/components/AnimatedSection";
+import DiasporaForm from "@/components/DiasporaForm";
 
 const opportunities = [
   {
@@ -151,12 +152,12 @@ const DiasporaGateway = () => {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1, delay: 1.8 }}
             >
-              <Link to="/contact">
+              <a href="#diaspora-form">
                 <Button className="btn-primary px-10 h-14 text-base rounded-xl font-medium group">
                   Join the Gateway
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
-              </Link>
+              </a>
             </motion.div>
           </motion.div>
         </div>
@@ -411,12 +412,12 @@ const DiasporaGateway = () => {
                 networks, and experience can drive national progress.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/contact">
+                <a href="#diaspora-form">
                   <Button className="btn-primary px-8 h-12 rounded-xl font-medium group">
                     Get Connected
                     <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
-                </Link>
+                </a>
                 <Link to="/impact-stories">
                   <Button
                     variant="outline"
@@ -430,6 +431,8 @@ const DiasporaGateway = () => {
           </div>
         </div>
       </section>
+
+      <DiasporaForm />
 
       <Footer />
     </div>

@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Send, Globe } from "lucide-react";
+import { Send, Globe, CheckCircle2 } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 
 const API_URL = "https://patrioticng.org/backend";
@@ -27,9 +27,20 @@ const interestOptions = [
   "Other",
 ];
 
+// E.164: optional +, 8–15 digits total. Allow spaces/dashes/parentheses in input, normalize before validation.
+const phoneRegex = /^\+?[1-9]\d{7,14}$/;
+
 const diasporaSchema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),
   email: z.string().trim().email("Invalid email address").max(255),
+  phone: z
+    .string()
+    .trim()
+    .min(1, "Phone number is required")
+    .transform((v) => v.replace(/[\s\-()]/g, ""))
+    .refine((v) => phoneRegex.test(v), {
+      message: "Enter a valid international phone number (e.g. +44 20 1234 5678)",
+    }),
   country: z.string().trim().min(2, "Country is required").max(100),
   profession: z.string().trim().max(150).optional().or(z.literal("")),
   interest: z.string().min(1, "Please select an area of interest"),
@@ -40,6 +51,8 @@ const DiasporaForm = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [interest, setInterest] = useState<string>("");
+  const [submittedName, setSubmittedName] = useState<string>("");
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -47,6 +60,7 @@ const DiasporaForm = () => {
     const payload = {
       name: (fd.get("name") as string) ?? "",
       email: (fd.get("email") as string) ?? "",
+      phone: (fd.get("phone") as string) ?? "",
       country: (fd.get("country") as string) ?? "",
       profession: (fd.get("profession") as string) ?? "",
       interest,
@@ -73,7 +87,7 @@ const DiasporaForm = () => {
           name: parsed.data.name,
           email: parsed.data.email,
           subject: `[Diaspora Gateway] ${parsed.data.interest}`,
-          message: `Country: ${parsed.data.country}\nProfession: ${
+          message: `Phone: ${parsed.data.phone}\nCountry: ${parsed.data.country}\nProfession: ${
             parsed.data.profession || "—"
           }\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`,
         }),
@@ -82,14 +96,12 @@ const DiasporaForm = () => {
       const data = await response.json();
       if (!data.success) throw new Error(data.message || "Failed to send");
 
-      toast({
-        title: "Welcome to the Gateway",
-        description: "We've received your details and will be in touch soon.",
-      });
+      setSubmittedName(parsed.data.name);
+      setIsSuccess(true);
       (e.target as HTMLFormElement).reset();
       setInterest("");
     } catch (error) {
-      const body = `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nCountry: ${parsed.data.country}\nProfession: ${parsed.data.profession || "—"}\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`;
+      const body = `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nPhone: ${parsed.data.phone}\nCountry: ${parsed.data.country}\nProfession: ${parsed.data.profession || "—"}\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`;
       const mailto = `mailto:diaspora@patrioticng.org?subject=${encodeURIComponent(
         `[Diaspora Gateway] ${parsed.data.interest}`
       )}&body=${encodeURIComponent(body)}`;

@@ -56,7 +56,7 @@ const Contact = () => {
     { icon: Facebook, label: "Facebook", value: "@ngpatriot", href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", color: "" },
     { icon: XIcon, label: "X", value: "@pnnconnect", href: "https://x.com/pnnconnect", color: "" },
     { icon: Instagram, label: "Instagram", value: "@ngpatriot", href: "https://www.instagram.com/ngpatriot", color: ""},
-    { icon: Linkedin, label: "LinkedIn", value: "PNN", href: "https://linkedin.com/company/patriotic-nigeria-network", color: "" },
+    { icon: Linkedin, label: "LinkedIn", value: "PNN", href: "https://www.linkedin.com/company/patriotic-nigerian-network/", color: "" },
   ];
 
   return (

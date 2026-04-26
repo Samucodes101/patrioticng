@@ -20,46 +20,40 @@ import AnimatedSection from "@/components/AnimatedSection";
 
 const opportunities = [
   {
-    icon: Home,
     title: "Diaspora Mortgage Scheme",
     description:
       "Access homeownership opportunities in Nigeria with tailored mortgage plans designed for Nigerians abroad.",
-    imageLabel: "Home Ownership Image",
+    image: "/one.jpg",
   },
   {
-    icon: TrendingUp,
     title: "Trust-Based Investment",
     description:
       "Invest in verified Nigerian ventures through a transparent, trust-driven platform.",
-    imageLabel: "Investment Image",
+    image: "/two.jpg",
   },
   {
-    icon: GraduationCap,
     title: "Knowledge Transfer",
     description:
       "Facilitate mentorship, professional networking, and skills exchange between diaspora and home-based Nigerians.",
-    imageLabel: "Mentorship Image",
+    image: "/three.jpg",
   },
   {
-    icon: Briefcase,
     title: "Business Development",
     description:
       "Launch or scale businesses in Nigeria with diaspora-focused support and market intelligence.",
-    imageLabel: "Business Image",
+    image: "/four.jpg",
   },
   {
-    icon: Building2,
     title: "Infrastructure Projects",
     description:
       "Participate in community infrastructure development and urban planning initiatives.",
-    imageLabel: "Infrastructure Image",
+    image: "/five.jpg",
   },
   {
-    icon: Landmark,
     title: "Civic Participation",
     description:
       "Engage in governance advocacy and policy reform from wherever you are in the world.",
-    imageLabel: "Civic Participation Image",
+    image: "/six.jpg",
   },
 ];
 
@@ -173,7 +167,11 @@ const DiasporaGateway = () => {
             transition={{ duration: 0.7 }}
             className="w-full aspect-[21/7] rounded-2xl bg-muted border border-border flex items-center justify-center text-sm text-muted-foreground mb-12 overflow-hidden"
           >
-            <span className="tracking-wide">Community &amp; Collaboration Image</span>
+                          <img
+                src="/dia.png"
+                alt="Diaspora Impact"
+                className="w-full rounded-2xl object-cover border border-border"
+              />
           </motion.div>
 
           <div className="grid grid-cols-3 gap-8">
@@ -217,8 +215,7 @@ const DiasporaGateway = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {opportunities.map((opp, index) => {
-              const Icon = opp.icon;
-              return (
+                return (
                 <motion.div
                   key={opp.title}
                   initial={{ opacity: 0, y: 30 }}
@@ -228,12 +225,15 @@ const DiasporaGateway = () => {
                   className="card-premium group flex flex-col"
                 >
                   {/* Image placeholder at top of card */}
-                  <div className="aspect-[16/10] w-full rounded-2xl bg-muted border border-border flex items-center justify-center text-sm text-muted-foreground mb-4 overflow-hidden flex-shrink-0">
-                    {opp.imageLabel}
-                  </div>
+<div className="w-full h-56 rounded-2xl overflow-hidden mb-5">
+  <img
+    src={opp.image}
+    alt={opp.title}
+    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+  />
+</div>
 
                   <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors flex-shrink-0">
-                    <Icon className="w-6 h-6 text-accent" />
                   </div>
                   <h3 className="text-lg font-display font-semibold mb-3 group-hover:text-accent transition-colors">
                     {opp.title}
@@ -259,8 +259,12 @@ const DiasporaGateway = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <div className="aspect-[4/3] rounded-2xl bg-muted border border-border flex items-center justify-center text-muted-foreground text-sm w-full overflow-hidden">
-                Community Impact Image
+              <div className="w-full aspect-[21/9] rounded-2xl bg-muted border border-border flex items-center justify-center text-sm text-muted-foreground overflow-hidden">
+                <img
+                  src="/people.jpg"
+                  alt="Diaspora Story"
+                  className="w-full rounded-2xl object-cover border border-border"
+                />
               </div>
             </motion.div>
 
@@ -289,7 +293,7 @@ const DiasporaGateway = () => {
               </p>
 
               <ul className="space-y-3 mb-8">
-                <li className="flex items-start gap-3">
+                {/* <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                   <span className="text-sm text-muted-foreground leading-relaxed">
                     Over 2,000 Nigerians have secured mortgages and investments
@@ -302,7 +306,7 @@ const DiasporaGateway = () => {
                     Diaspora mentors have trained 15,000+ young professionals
                     across Lagos, Abuja, and Port Harcourt.
                   </span>
-                </li>
+                </li> */}
               </ul>
 
               <Link to="/impact-stories">
@@ -317,47 +321,7 @@ const DiasporaGateway = () => {
       </section>
 
       {/* ── Testimonial Strip — ONLY section with circular photos ── */}
-      <section className="py-20 px-6">
-        <div className="container mx-auto max-w-5xl">
-          <AnimatedSection className="text-center mb-12">
-            <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-3 block">
-              Voices from the Diaspora
-            </span>
-            <h2 className="text-3xl md:text-4xl font-display">
-              Heard Around the World
-            </h2>
-          </AnimatedSection>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t, index) => (
-              <motion.div
-                key={t.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.12 }}
-                className="card-premium flex flex-col items-center text-center gap-4"
-              >
-                {/* Circular photo — ONLY in this section */}
-                <div className="w-16 h-16 rounded-full bg-muted border border-border flex items-center justify-center text-xs text-muted-foreground flex-shrink-0 overflow-hidden">
-                  Photo
-                </div>
-
-                <blockquote className="text-sm text-muted-foreground leading-relaxed italic">
-                  "{t.quote}"
-                </blockquote>
-
-                <div>
-                  <p className="text-sm font-semibold font-display">{t.name}</p>
-                  <p className="text-xs text-muted-foreground tracking-wide uppercase mt-0.5">
-                    {t.country}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+    
 
       {/* ── CTA (Enhanced visual richness) ── */}
       <section className="py-24 px-6 bg-gradient-to-br from-accent/10 via-background to-primary/5 relative overflow-hidden">

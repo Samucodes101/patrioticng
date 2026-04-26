@@ -60,9 +60,9 @@ const About = () => {
               transition={{ duration: 0.8 }}
             >
               <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
-                About PNN
+                {/* About PNN */}
               </span>
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-display leading-[0.95] mb-8">
+              <h1 className="text-5xl mt-10 md:text-7xl lg:text-8xl font-display leading-[0.95] mb-8">
                 <motion.span
                   initial={{ opacity: 0, y: 30 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -97,7 +97,7 @@ const About = () => {
               className="flex justify-center"
             >
               <div className="relative">
-                <img src="/aboutPnn.png" alt="About PNN" className="w-72 h-auto relative z-10" />
+                <img src="/ab.png" alt="About PNN" className="w-72 h-auto relative z-10" />
                 <div className="absolute -inset-8 bg-primary/10 rounded-3xl blur-2xl -z-0" />
               </div>
             </motion.div>

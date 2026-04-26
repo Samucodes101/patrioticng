@@ -22,38 +22,50 @@ const Voices = () => {
   //   },
   // ];
 
-  const icons = [
-    {
-      name: "Wole Soyinka",
-      title: "Nobel Laureate in Literature",
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Wole_Soyinka_2014.jpg/800px-Wole_Soyinka_2014.jpg",
-      quote: "The man dies in all who keep silent in the face of tyranny.",
-    },
-    {
-      name: "Chimamanda Ngozi Adichie",
-      title: "Author & Cultural Icon",
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Chimamanda_Ngozi_Adichie_2015.jpg/800px-Chimamanda_Ngozi_Adichie_2015.jpg",
-      quote: "The single story creates stereotypes, and the problem with stereotypes is not that they are untrue, but that they are incomplete.",
-    },
-    {
-      name: "Fela Kuti",
-      title: "Afrobeat Legend & Activist",
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Fela_Kuti_1977.jpg/800px-Fela_Kuti_1977.jpg",
-      quote: "Music is the weapon of the future.",
-    },
-    {
-      name: "Ngozi Okonjo-Iweala",
-      title: "WTO Director-General",
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Ngozi_Okonjo-Iweala_at_WEF_2013.jpg/800px-Ngozi_Okonjo-Iweala_at_WEF_2013.jpg",
-      quote: "Africa's time is now. We must seize it with both hands.",
-    },
-    {
-      name: "Philip Emeagwali",
-      title: "Computing Pioneer",
-      image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Philip_Emeagwali.jpg/800px-Philip_Emeagwali.jpg",
-      quote: "I was trying to solve a real-world problem — not win a prize. The prize found me.",
-    },
-  ];
+const icons = [
+  {
+    name: "Wole Soyinka",
+    title: "Nobel Laureate in Literature",
+    badge: "Literature",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Wole_Soyinka_2014.jpg/440px-Wole_Soyinka_2014.jpg",
+    quote: "The man dies in all who keep silent in the face of tyranny. Nigeria's story is not yet told — it is being written by each generation that refuses to be silenced."
+  },
+  {
+    name: "Ngozi Okonjo-Iweala",
+    title: "Director-General, World Trade Organization",
+    badge: "Global Leadership",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Ngozi_Okonjo-Iweala_%282021%29.jpg/440px-Ngozi_Okonjo-Iweala_%282021%29.jpg",
+    quote: "Africa is open for business, and Nigeria leads that charge. When we invest in our people and our institutions, there is no ceiling to what this continent can achieve."
+  },
+  {
+    name: "Chimamanda Ngozi Adichie",
+    title: "Author & Cultural Voice",
+    badge: "Literature & Culture",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Chimamanda_Ngozi_Adichie_2015.jpg/440px-Chimamanda_Ngozi_Adichie_2015.jpg",
+    quote: "The single story creates stereotypes. Our stories matter — and Nigeria has a thousand stories, each one worthy of being told with pride and nuance."
+  },
+  {
+    name: "Philip Emeagwali",
+    title: "Computer Scientist & Pioneer",
+    badge: "Science & Tech",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Philip_Emeagwali_2006.jpg/440px-Philip_Emeagwali_2006.jpg",
+    quote: "The Internet exists today partly because of contributions made by a Nigerian. Our engineers and scientists carry the capacity to reshape the digital world."
+  },
+  {
+    name: "Aliko Dangote",
+    title: "Africa's Foremost Industrialist",
+    badge: "Industry",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Aliko_Dangote_%28cropped%29.jpg/440px-Aliko_Dangote_%28cropped%29.jpg",
+    quote: "Africa has the resources and the people. What we need is the will to industrialize — to stop exporting raw materials and start exporting finished products."
+  },
+  {
+    name: "Fela Kuti",
+    title: "Afrobeat Pioneer & Activist",
+    badge: "Music & Justice",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Fela_Kuti_1977.jpg/440px-Fela_Kuti_1977.jpg",
+    quote: "Music is the weapon of the future. I used my music to fight — because art is not decoration, it is the most powerful mirror a society can hold up to itself."
+  }
+];
 
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState<"left" | "right">("right");
@@ -94,115 +106,114 @@ const Voices = () => {
     <section className="py-28 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-card/30 via-background to-card/30" />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <AnimatedSection>
-          <div className="text-center mb-16">
-            <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
-              {/* Testimonials */}
-            </span>
-            <h2 className="text-4xl md:text-6xl font-display mb-4">
-              Voices of
-              <span className="text-gradient-green block">Nigerians</span>
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Across communities, industries, and continents, Nigerians are building, adapting, and thriving.
-            </p>
-          </div>
-        </AnimatedSection>
+<div className="container mx-auto px-6 relative z-10">
+  <AnimatedSection>
+    <div className="text-center mb-16">
+      <span className="text-primary text-xs font-semibold tracking-widest uppercase mb-4 block">
+      </span>
+      <h2 className="text-4xl md:text-6xl font-display mb-4">
+        Voices of
+        <span className="text-gradient-green block">Nigerians</span>
+      </h2>
+      <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+        Across communities, industries, and continents, Nigerians are building, adapting, and thriving.
+      </p>
+    </div>
+  </AnimatedSection>
 
-        {/* Carousel */}
-        <div className="max-w-4xl mx-auto relative">
-          <div className="relative overflow-hidden rounded-2xl">
-            <AnimatePresence custom={direction} mode="wait">
-              <motion.div
-                key={current}
-                custom={direction}
-                variants={variants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.5, ease: "easeInOut" }}
-                className="flex flex-col md:flex-row items-center gap-8 md:gap-12 card-premium p-8 md:p-12"
-              >
-                {/* Image */}
-                <div className="flex-shrink-0">
-                  <div className="relative w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden ring-4 ring-primary/30 shadow-lg shadow-primary/10">
-                    <img
-                      src={icon.image}
-                      alt={icon.name}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        // Fallback to a gradient avatar if image fails
-                        const target = e.currentTarget;
-                        target.style.display = "none";
-                        const parent = target.parentElement;
-                        if (parent) {
-                          parent.style.background =
-                            "linear-gradient(135deg, var(--primary) 0%, #22c55e44 100%)";
-                          parent.innerHTML = `<span class="flex items-center justify-center w-full h-full text-5xl font-bold text-white">${icon.name[0]}</span>`;
-                        }
-                      }}
-                    />
-                    {/* Overlay shimmer ring */}
-                    <div className="absolute inset-0 rounded-full ring-2 ring-inset ring-white/10" />
-                  </div>
-                </div>
+  <div className="max-w-3xl mx-auto">
+    <div className="relative overflow-hidden rounded-2xl">
+      <AnimatePresence custom={direction} mode="wait">
+        <motion.div
+          key={current}
+          custom={direction}
+          variants={variants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.45, ease: "easeInOut" }}
+          className="relative flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12 card-premium p-8 md:p-12 overflow-hidden"
+        >
+          {/* Top accent line */}
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
 
-                {/* Quote & Info */}
-                <div className="flex-1 text-center md:text-left">
-                  {/* Big decorative quote mark */}
-                  <div className="text-7xl leading-none text-primary/20 font-serif select-none mb-2">"</div>
-                  <p className="text-lg md:text-xl text-foreground/90 leading-relaxed italic mb-6 -mt-4">
-                    {icon.quote}
-                  </p>
-                  <div className="border-t border-border/50 pt-4">
-                    <div className="font-display font-bold text-base text-foreground">{icon.name}</div>
-                    <div className="text-sm text-primary mt-1">{icon.title}</div>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Navigation */}
-          <div className="flex items-center justify-center gap-6 mt-8">
-            <button
-              onClick={prev}
-              className="p-2 rounded-full border border-border/50 hover:border-primary/50 hover:bg-primary/10 transition-all text-muted-foreground hover:text-primary"
-              aria-label="Previous"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            {/* Dots */}
-            <div className="flex gap-2">
-              {icons.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => {
-                    setDirection(i > current ? "right" : "left");
-                    setCurrent(i);
-                  }}
-                  className={`transition-all rounded-full ${
-                    i === current
-                      ? "w-6 h-2 bg-primary"
-                      : "w-2 h-2 bg-border hover:bg-primary/40"
-                  }`}
-                  aria-label={`Go to slide ${i + 1}`}
-                />
-              ))}
+          {/* Avatar */}
+          <div className="flex-shrink-0 relative">
+            <div className="w-36 h-36 md:w-48 md:h-48 rounded-full overflow-hidden ring-2 ring-primary/30 ring-offset-4 ring-offset-background">
+              <img
+                src={icons[current].image}
+                alt={icons[current].name}
+                className="w-full h-full object-cover object-top"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  target.style.display = "none";
+                  const parent = target.parentElement;
+                  if (parent) {
+                    parent.style.background = "linear-gradient(135deg, var(--primary) 0%, #22c55e44 100%)";
+                    parent.innerHTML = `<span class="flex items-center justify-center w-full h-full text-4xl font-bold text-white">${icons[current].name[0]}</span>`;
+                  }
+                }}
+              />
             </div>
-
-            <button
-              onClick={next}
-              className="p-2 rounded-full border border-border/50 hover:border-primary/50 hover:bg-primary/10 transition-all text-muted-foreground hover:text-primary"
-              aria-label="Next"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
+            {/* Domain badge */}
+            <span className="absolute -bottom-1 -right-2 bg-primary text-black text-[10px] font-bold tracking-wide uppercase px-2.5 py-1 rounded-full whitespace-nowrap shadow-md">
+              {icons[current].badge}
+            </span>
           </div>
-        </div>
+
+          {/* Quote & Info */}
+          <div className="flex-1 text-center md:text-left">
+            <div className="text-7xl leading-none text-primary/20 font-serif select-none mb-2">"</div>
+            <p className="text-base md:text-lg text-foreground/90 leading-relaxed italic mb-6 -mt-4">
+              {icons[current].quote}
+            </p>
+            <div className="border-t border-border/40 pt-4">
+              <div className="font-display font-bold text-sm text-foreground">{icons[current].name}</div>
+              <div className="text-xs text-primary mt-1">{icons[current].title}</div>
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+
+    {/* Navigation */}
+    <div className="flex items-center justify-center gap-6 mt-8">
+      <button
+        onClick={prev}
+        className="w-9 h-9 flex items-center justify-center rounded-full border border-border/50 hover:border-primary/50 hover:bg-primary/10 transition-all text-muted-foreground hover:text-primary"
+        aria-label="Previous"
+      >
+        <ChevronLeft className="w-4 h-4" />
+      </button>
+
+      <div className="flex gap-2 items-center">
+        {icons.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => {
+              setDirection(i > current ? 1 : -1);
+              setCurrent(i);
+            }}
+            className={`transition-all rounded-full ${
+              i === current
+                ? "w-6 h-2 bg-primary"
+                : "w-2 h-2 bg-border hover:bg-primary/40"
+            }`}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
       </div>
+
+      <button
+        onClick={next}
+        className="w-9 h-9 flex items-center justify-center rounded-full border border-border/50 hover:border-primary/50 hover:bg-primary/10 transition-all text-muted-foreground hover:text-primary"
+        aria-label="Next"
+      >
+        <ChevronRight className="w-4 h-4" />
+      </button>
+    </div>
+  </div>
+</div>
     </section>
   );
 };

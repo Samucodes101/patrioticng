@@ -179,6 +179,22 @@ const DiasporaForm = () => {
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
+                  Phone (international)
+                </label>
+                <Input
+                  type="tel"
+                  name="phone"
+                  required
+                  inputMode="tel"
+                  autoComplete="tel"
+                  maxLength={20}
+                  pattern="^\+?[0-9\s\-()]{8,20}$"
+                  placeholder="+44 20 1234 5678"
+                  className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
                   Country of residence
                 </label>
                 <Input
@@ -189,17 +205,18 @@ const DiasporaForm = () => {
                   className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
                 />
               </div>
-              <div>
-                <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
-                  Profession <span className="lowercase opacity-60">(optional)</span>
-                </label>
-                <Input
-                  name="profession"
-                  maxLength={150}
-                  placeholder="e.g. Software Engineer"
-                  className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
-                />
-              </div>
+            </div>
+
+            <div>
+              <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
+                Profession <span className="lowercase opacity-60">(optional)</span>
+              </label>
+              <Input
+                name="profession"
+                maxLength={150}
+                placeholder="e.g. Software Engineer"
+                className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
+              />
             </div>
 
             <div>

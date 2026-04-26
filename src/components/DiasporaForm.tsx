@@ -307,6 +307,7 @@ const DiasporaForm = () => {
               with relevant opportunities.
             </p>
           </motion.form>
+          )}
         </div>
       </div>
     </section>

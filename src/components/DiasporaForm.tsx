@@ -251,19 +251,37 @@ const DiasporaForm = () => {
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
-                  Phone (international)
+                  Phone number
                 </label>
-                <Input
-                  type="tel"
-                  name="phone"
-                  required
-                  inputMode="tel"
-                  autoComplete="tel"
-                  maxLength={20}
-                  pattern="^\+?[0-9\s\-()]{8,20}$"
-                  placeholder="+44 20 1234 5678"
-                  className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
-                />
+                <div className="flex gap-2">
+                  <Select value={dialCode} onValueChange={setDialCode}>
+                    <SelectTrigger className="h-12 w-[130px] shrink-0 bg-background/50 border-border focus:border-accent rounded-lg">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-72">
+                      {dialCodes.map((d) => (
+                        <SelectItem key={`${d.country}-${d.code}`} value={d.code}>
+                          <span className="mr-2">{d.flag}</span>
+                          +{d.code}
+                          <span className="text-muted-foreground ml-2 text-xs">
+                            {d.country}
+                          </span>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Input
+                    type="tel"
+                    name="phone"
+                    required
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    maxLength={15}
+                    pattern="[0-9]{6,14}"
+                    placeholder="8012345678"
+                    className="h-12 flex-1 bg-background/50 border-border focus:border-accent rounded-lg"
+                  />
+                </div>
               </div>
               <div>
                 <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">

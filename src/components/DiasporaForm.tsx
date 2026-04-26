@@ -139,7 +139,50 @@ const DiasporaForm = () => {
             </div>
           </AnimatedSection>
 
-          {/* Right: form */}
+          {/* Right: form OR success */}
+          {isSuccess ? (
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="card-premium text-center flex flex-col items-center justify-center min-h-[460px]"
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.1 }}
+                className="w-20 h-20 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center mb-6"
+              >
+                <CheckCircle2 className="w-10 h-10 text-accent" />
+              </motion.div>
+              <h3 className="text-3xl font-display mb-3">
+                Thank you{submittedName ? `, ${submittedName.split(" ")[0]}` : ""}.
+              </h3>
+              <p className="text-muted-foreground max-w-sm mb-8 leading-relaxed">
+                You're now part of the Patriotic Nigeria Network diaspora community.
+                A member of our team will reach out within 3–5 business days to
+                discuss next steps.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 w-full max-w-sm">
+                <Button
+                  onClick={() => {
+                    setIsSuccess(false);
+                    setSubmittedName("");
+                  }}
+                  variant="outline"
+                  className="flex-1 h-12 rounded-lg"
+                >
+                  Submit another response
+                </Button>
+                <Button
+                  asChild
+                  className="flex-1 h-12 btn-primary rounded-lg"
+                >
+                  <a href="/impact-stories">Explore impact stories</a>
+                </Button>
+              </div>
+            </motion.div>
+          ) : (
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 24 }}

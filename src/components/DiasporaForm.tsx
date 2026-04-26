@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Send, Globe } from "lucide-react";
+import { Send, Globe, CheckCircle2 } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 
 const API_URL = "https://patrioticng.org/backend";
@@ -27,9 +27,20 @@ const interestOptions = [
   "Other",
 ];
 
+// E.164: optional +, 8–15 digits total. Allow spaces/dashes/parentheses in input, normalize before validation.
+const phoneRegex = /^\+?[1-9]\d{7,14}$/;
+
 const diasporaSchema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),
   email: z.string().trim().email("Invalid email address").max(255),
+  phone: z
+    .string()
+    .trim()
+    .min(1, "Phone number is required")
+    .transform((v) => v.replace(/[\s\-()]/g, ""))
+    .refine((v) => phoneRegex.test(v), {
+      message: "Enter a valid international phone number (e.g. +44 20 1234 5678)",
+    }),
   country: z.string().trim().min(2, "Country is required").max(100),
   profession: z.string().trim().max(150).optional().or(z.literal("")),
   interest: z.string().min(1, "Please select an area of interest"),
@@ -40,6 +51,8 @@ const DiasporaForm = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [interest, setInterest] = useState<string>("");
+  const [submittedName, setSubmittedName] = useState<string>("");
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -47,6 +60,7 @@ const DiasporaForm = () => {
     const payload = {
       name: (fd.get("name") as string) ?? "",
       email: (fd.get("email") as string) ?? "",
+      phone: (fd.get("phone") as string) ?? "",
       country: (fd.get("country") as string) ?? "",
       profession: (fd.get("profession") as string) ?? "",
       interest,
@@ -73,7 +87,7 @@ const DiasporaForm = () => {
           name: parsed.data.name,
           email: parsed.data.email,
           subject: `[Diaspora Gateway] ${parsed.data.interest}`,
-          message: `Country: ${parsed.data.country}\nProfession: ${
+          message: `Phone: ${parsed.data.phone}\nCountry: ${parsed.data.country}\nProfession: ${
             parsed.data.profession || "—"
           }\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`,
         }),
@@ -82,14 +96,12 @@ const DiasporaForm = () => {
       const data = await response.json();
       if (!data.success) throw new Error(data.message || "Failed to send");
 
-      toast({
-        title: "Welcome to the Gateway",
-        description: "We've received your details and will be in touch soon.",
-      });
+      setSubmittedName(parsed.data.name);
+      setIsSuccess(true);
       (e.target as HTMLFormElement).reset();
       setInterest("");
     } catch (error) {
-      const body = `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nCountry: ${parsed.data.country}\nProfession: ${parsed.data.profession || "—"}\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`;
+      const body = `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nPhone: ${parsed.data.phone}\nCountry: ${parsed.data.country}\nProfession: ${parsed.data.profession || "—"}\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`;
       const mailto = `mailto:diaspora@patrioticng.org?subject=${encodeURIComponent(
         `[Diaspora Gateway] ${parsed.data.interest}`
       )}&body=${encodeURIComponent(body)}`;
@@ -127,7 +139,50 @@ const DiasporaForm = () => {
             </div>
           </AnimatedSection>
 
-          {/* Right: form */}
+          {/* Right: form OR success */}
+          {isSuccess ? (
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="card-premium text-center flex flex-col items-center justify-center min-h-[460px]"
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.1 }}
+                className="w-20 h-20 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center mb-6"
+              >
+                <CheckCircle2 className="w-10 h-10 text-accent" />
+              </motion.div>
+              <h3 className="text-3xl font-display mb-3">
+                Thank you{submittedName ? `, ${submittedName.split(" ")[0]}` : ""}.
+              </h3>
+              <p className="text-muted-foreground max-w-sm mb-8 leading-relaxed">
+                You're now part of the Patriotic Nigeria Network diaspora community.
+                A member of our team will reach out within 3–5 business days to
+                discuss next steps.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 w-full max-w-sm">
+                <Button
+                  onClick={() => {
+                    setIsSuccess(false);
+                    setSubmittedName("");
+                  }}
+                  variant="outline"
+                  className="flex-1 h-12 rounded-lg"
+                >
+                  Submit another response
+                </Button>
+                <Button
+                  asChild
+                  className="flex-1 h-12 btn-primary rounded-lg"
+                >
+                  <a href="/impact-stories">Explore impact stories</a>
+                </Button>
+              </div>
+            </motion.div>
+          ) : (
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 24 }}
@@ -167,6 +222,22 @@ const DiasporaForm = () => {
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
+                  Phone (international)
+                </label>
+                <Input
+                  type="tel"
+                  name="phone"
+                  required
+                  inputMode="tel"
+                  autoComplete="tel"
+                  maxLength={20}
+                  pattern="^\+?[0-9\s\-()]{8,20}$"
+                  placeholder="+44 20 1234 5678"
+                  className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
                   Country of residence
                 </label>
                 <Input
@@ -177,17 +248,18 @@ const DiasporaForm = () => {
                   className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
                 />
               </div>
-              <div>
-                <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
-                  Profession <span className="lowercase opacity-60">(optional)</span>
-                </label>
-                <Input
-                  name="profession"
-                  maxLength={150}
-                  placeholder="e.g. Software Engineer"
-                  className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
-                />
-              </div>
+            </div>
+
+            <div>
+              <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
+                Profession <span className="lowercase opacity-60">(optional)</span>
+              </label>
+              <Input
+                name="profession"
+                maxLength={150}
+                placeholder="e.g. Software Engineer"
+                className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
+              />
             </div>
 
             <div>
@@ -235,6 +307,7 @@ const DiasporaForm = () => {
               with relevant opportunities.
             </p>
           </motion.form>
+          )}
         </div>
       </div>
     </section>

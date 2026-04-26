@@ -27,19 +27,43 @@ const interestOptions = [
   "Other",
 ];
 
-// E.164: optional +, 8–15 digits total. Allow spaces/dashes/parentheses in input, normalize before validation.
-const phoneRegex = /^\+?[1-9]\d{7,14}$/;
+// Common dial codes — alphabetised by country name. "+" prefix omitted in value for clean concatenation.
+const dialCodes: { country: string; code: string; flag: string }[] = [
+  { country: "Australia", code: "61", flag: "🇦🇺" },
+  { country: "Brazil", code: "55", flag: "🇧🇷" },
+  { country: "Canada", code: "1", flag: "🇨🇦" },
+  { country: "China", code: "86", flag: "🇨🇳" },
+  { country: "France", code: "33", flag: "🇫🇷" },
+  { country: "Germany", code: "49", flag: "🇩🇪" },
+  { country: "Ghana", code: "233", flag: "🇬🇭" },
+  { country: "India", code: "91", flag: "🇮🇳" },
+  { country: "Ireland", code: "353", flag: "🇮🇪" },
+  { country: "Italy", code: "39", flag: "🇮🇹" },
+  { country: "Japan", code: "81", flag: "🇯🇵" },
+  { country: "Kenya", code: "254", flag: "🇰🇪" },
+  { country: "Netherlands", code: "31", flag: "🇳🇱" },
+  { country: "Nigeria", code: "234", flag: "🇳🇬" },
+  { country: "Saudi Arabia", code: "966", flag: "🇸🇦" },
+  { country: "South Africa", code: "27", flag: "🇿🇦" },
+  { country: "Spain", code: "34", flag: "🇪🇸" },
+  { country: "UAE", code: "971", flag: "🇦🇪" },
+  { country: "United Kingdom", code: "44", flag: "🇬🇧" },
+  { country: "United States", code: "1", flag: "🇺🇸" },
+];
+
+// Local phone digits only (no leading 0). 6–14 digits to keep total within E.164's 15-digit limit.
+const localPhoneRegex = /^[1-9]\d{5,13}$/;
 
 const diasporaSchema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(100),
   email: z.string().trim().email("Invalid email address").max(255),
+  dialCode: z.string().min(1, "Select a country code"),
   phone: z
     .string()
     .trim()
-    .min(1, "Phone number is required")
-    .transform((v) => v.replace(/[\s\-()]/g, ""))
-    .refine((v) => phoneRegex.test(v), {
-      message: "Enter a valid international phone number (e.g. +44 20 1234 5678)",
+    .transform((v) => v.replace(/\D/g, "").replace(/^0+/, ""))
+    .refine((v) => localPhoneRegex.test(v), {
+      message: "Enter a valid phone number (digits only, no leading 0)",
     }),
   country: z.string().trim().min(2, "Country is required").max(100),
   profession: z.string().trim().max(150).optional().or(z.literal("")),
@@ -51,6 +75,7 @@ const DiasporaForm = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [interest, setInterest] = useState<string>("");
+  const [dialCode, setDialCode] = useState<string>("234"); // Nigeria default
   const [submittedName, setSubmittedName] = useState<string>("");
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -60,6 +85,7 @@ const DiasporaForm = () => {
     const payload = {
       name: (fd.get("name") as string) ?? "",
       email: (fd.get("email") as string) ?? "",
+      dialCode,
       phone: (fd.get("phone") as string) ?? "",
       country: (fd.get("country") as string) ?? "",
       profession: (fd.get("profession") as string) ?? "",
@@ -77,6 +103,8 @@ const DiasporaForm = () => {
       return;
     }
 
+    const fullPhone = `+${parsed.data.dialCode}${parsed.data.phone}`;
+
     setIsSubmitting(true);
     try {
       // TODO: replace with dedicated /diaspora endpoint when backend ready
@@ -87,7 +115,7 @@ const DiasporaForm = () => {
           name: parsed.data.name,
           email: parsed.data.email,
           subject: `[Diaspora Gateway] ${parsed.data.interest}`,
-          message: `Phone: ${parsed.data.phone}\nCountry: ${parsed.data.country}\nProfession: ${
+          message: `Phone: ${fullPhone}\nCountry: ${parsed.data.country}\nProfession: ${
             parsed.data.profession || "—"
           }\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`,
         }),
@@ -100,8 +128,9 @@ const DiasporaForm = () => {
       setIsSuccess(true);
       (e.target as HTMLFormElement).reset();
       setInterest("");
+      setDialCode("234");
     } catch (error) {
-      const body = `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nPhone: ${parsed.data.phone}\nCountry: ${parsed.data.country}\nProfession: ${parsed.data.profession || "—"}\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`;
+      const body = `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nPhone: ${fullPhone}\nCountry: ${parsed.data.country}\nProfession: ${parsed.data.profession || "—"}\nInterest: ${parsed.data.interest}\n\n${parsed.data.message}`;
       const mailto = `mailto:diaspora@patrioticng.org?subject=${encodeURIComponent(
         `[Diaspora Gateway] ${parsed.data.interest}`
       )}&body=${encodeURIComponent(body)}`;
@@ -222,19 +251,37 @@ const DiasporaForm = () => {
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">
-                  Phone (international)
+                  Phone number
                 </label>
-                <Input
-                  type="tel"
-                  name="phone"
-                  required
-                  inputMode="tel"
-                  autoComplete="tel"
-                  maxLength={20}
-                  pattern="^\+?[0-9\s\-()]{8,20}$"
-                  placeholder="+44 20 1234 5678"
-                  className="h-12 bg-background/50 border-border focus:border-accent rounded-lg"
-                />
+                <div className="flex gap-2">
+                  <Select value={dialCode} onValueChange={setDialCode}>
+                    <SelectTrigger className="h-12 w-[130px] shrink-0 bg-background/50 border-border focus:border-accent rounded-lg">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-72">
+                      {dialCodes.map((d) => (
+                        <SelectItem key={`${d.country}-${d.code}`} value={d.code}>
+                          <span className="mr-2">{d.flag}</span>
+                          +{d.code}
+                          <span className="text-muted-foreground ml-2 text-xs">
+                            {d.country}
+                          </span>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Input
+                    type="tel"
+                    name="phone"
+                    required
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    maxLength={15}
+                    pattern="[0-9]{6,14}"
+                    placeholder="8012345678"
+                    className="h-12 flex-1 bg-background/50 border-border focus:border-accent rounded-lg"
+                  />
+                </div>
               </div>
               <div>
                 <label className="text-xs text-muted-foreground mb-1.5 block tracking-wide uppercase">

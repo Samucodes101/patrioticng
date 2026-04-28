@@ -15,6 +15,8 @@ import BlogAdmin from "./pages/BlogAdmin";
 import ImpactStories from "./pages/ImpactStories";
 import DiasporaGateway from "./pages/DiasporaGateway";
 import AdminImpactStories from "./pages/AdminImpactStories";
+import StoryDetail from "./pages/StoryDetail";
+
 
 const queryClient = new QueryClient();
 
@@ -35,6 +37,7 @@ const App = () => (
           <Route path="/diaspora-gateway" element={<DiasporaGateway />} />
           <Route path="/admin/blog" element={<BlogAdmin />} />
           <Route path="/admin/impact-stories" element={<AdminImpactStories />} />
+          <Route path="/story/:id" element={<StoryDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <WhatsAppButton />

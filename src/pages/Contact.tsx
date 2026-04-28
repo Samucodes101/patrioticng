@@ -11,39 +11,59 @@ import { Mail, MapPin, Facebook, Instagram, Linkedin, Send } from "lucide-react"
 import XIcon from "@/components/icons/XIcon";
 import AnimatedSection from "@/components/AnimatedSection";
 
+const API_URL = import.meta.env.VITE_API_URL || "https://patrioticng.org/backend";
+
+interface ContactFormData {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}
+
 const Contact = () => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const API_URL = "https://patrioticng.org/backend";
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    
     const formData = new FormData(e.currentTarget);
-    const name = formData.get("name") as string;
-    const email = formData.get("email") as string;
-    const subject = formData.get("subject") as string;
-    const message = formData.get("message") as string;
+    const data: ContactFormData = {
+      name: formData.get("name") as string,
+      email: formData.get("email") as string,
+      subject: formData.get("subject") as string,
+      message: formData.get("message") as string,
+    };
 
     try {
       const response = await fetch(`${API_URL}/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), subject: subject.trim(), message: message.trim() }),
+        body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error(`Server error: ${response.status}`);
-      const data = await response.json();
-      if (data.success) {
-        toast({ title: "Message sent!", description: data.message || "We'll get back to you soon." });
+      
+      const result = await response.json();
+      
+      if (result.success) {
+        toast({ 
+          title: "Message sent!", 
+          description: result.message || "We'll get back to you soon." 
+        });
         (e.target as HTMLFormElement).reset();
       } else {
-        throw new Error(data.message || 'Failed to send');
+        throw new Error(result.message || 'Failed to send');
       }
     } catch (error) {
-      const mailtoLink = `mailto:info@patrioticng.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
-      toast({ title: "Opening email client", description: "Redirecting to your email app." });
+      // Fallback to mailto
+      const mailtoLink = `mailto:info@patrioticng.org?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(
+        `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`
+      )}`;
+      toast({ 
+        title: "Opening email client", 
+        description: "Redirecting to your email app." 
+      });
       window.open(mailtoLink, '_blank');
     } finally {
       setIsSubmitting(false);
@@ -51,12 +71,12 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: Mail, label: "Email", value: "info@patrioticng.org", href: "mailto:info@patrioticng.org", color: "" },
-    { icon: MapPin, label: "Location", value: "Abuja, Nigeria", href: "#", color: "" },
-    { icon: Facebook, label: "Facebook", value: "@ngpatriot", href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr", color: "" },
-    { icon: XIcon, label: "X", value: "@pnnconnect", href: "https://x.com/pnnconnect", color: "" },
-    { icon: Instagram, label: "Instagram", value: "@ngpatriot", href: "https://www.instagram.com/ngpatriot", color: ""},
-    { icon: Linkedin, label: "LinkedIn", value: "PNN", href: "https://www.linkedin.com/company/patriotic-nigerian-network/", color: "" },
+    { icon: Mail, label: "Email", value: "info@patrioticng.org", href: "mailto:info@patrioticng.org" },
+    { icon: MapPin, label: "Location", value: "Abuja, Nigeria", href: "#" },
+    { icon: Facebook, label: "Facebook", value: "@ngpatriot", href: "https://www.facebook.com/share/17k9YxidGC/?mibextid=wwXIfr" },
+    { icon: XIcon, label: "X", value: "@pnnconnect", href: "https://x.com/pnnconnect" },
+    { icon: Instagram, label: "Instagram", value: "@ngpatriot", href: "https://www.instagram.com/ngpatriot" },
+    { icon: Linkedin, label: "LinkedIn", value: "PNN", href: "https://www.linkedin.com/company/patriotic-nigerian-network/" },
   ];
 
   return (
@@ -65,7 +85,6 @@ const Contact = () => {
 
       <section className="pt-32 pb-20 px-6">
         <div className="container mx-auto max-w-6xl">
-          {/* Header */}
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
             <motion.div
               ref={ref}
@@ -112,9 +131,7 @@ const Contact = () => {
             </motion.div>
           </div>
 
-          {/* Contact Grid */}
           <div className="grid lg:grid-cols-2 gap-16">
-            {/* Info */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -143,8 +160,8 @@ const Contact = () => {
                       transition={{ delay: index * 0.08 }}
                       className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300 group"
                     >
-                      <div className={`w-10 h-10 ${item.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
-                        <Icon className="w-5 h-5 text-white" />
+                      <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 bg-primary/10`}>
+                        <Icon className="w-5 h-5 text-primary" />
                       </div>
                       <div>
                         <div className="text-xs text-muted-foreground">{item.label}</div>
@@ -156,7 +173,6 @@ const Contact = () => {
               </div>
             </motion.div>
 
-            {/* Form */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}

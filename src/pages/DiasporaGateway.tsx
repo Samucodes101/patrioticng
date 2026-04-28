@@ -1,59 +1,86 @@
+// src/pages/DiasporaGateway.jsx
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+import { Send, Globe, CheckCircle2, ArrowRight } from "lucide-react";
+import AnimatedSection from "@/components/AnimatedSection";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import {
-  Globe,
-  Home,
-  Briefcase,
-  GraduationCap,
-  TrendingUp,
-  Users,
-  ArrowRight,
-  Building2,
-  Landmark,
-  CheckCircle2,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import AnimatedSection from "@/components/AnimatedSection";
-import DiasporaForm from "@/components/DiasporaForm";
+
+const API_URL = import.meta.env.VITE_API_URL || "https://patrioticng.org/backend";
+
+const interestOptions = [
+  "Diaspora Mortgage Scheme",
+  "Trust-Based Investment",
+  "Knowledge Transfer & Mentorship",
+  "Business Development",
+  "Infrastructure Projects",
+  "Civic Participation",
+  "Other",
+];
+
+const dialCodes = [
+  { country: "Nigeria", code: "234", flag: "🇳🇬" },
+  { country: "United States", code: "1", flag: "🇺🇸" },
+  { country: "United Kingdom", code: "44", flag: "🇬🇧" },
+  { country: "Canada", code: "1", flag: "🇨🇦" },
+  { country: "Australia", code: "61", flag: "🇦🇺" },
+  { country: "Germany", code: "49", flag: "🇩🇪" },
+  { country: "France", code: "33", flag: "🇫🇷" },
+  { country: "Italy", code: "39", flag: "🇮🇹" },
+  { country: "Spain", code: "34", flag: "🇪🇸" },
+  { country: "Netherlands", code: "31", flag: "🇳🇱" },
+  { country: "UAE", code: "971", flag: "🇦🇪" },
+  { country: "Saudi Arabia", code: "966", flag: "🇸🇦" },
+  { country: "South Africa", code: "27", flag: "🇿🇦" },
+  { country: "Kenya", code: "254", flag: "🇰🇪" },
+  { country: "Ghana", code: "233", flag: "🇬🇭" },
+  { country: "India", code: "91", flag: "🇮🇳" },
+  { country: "China", code: "86", flag: "🇨🇳" },
+  { country: "Japan", code: "81", flag: "🇯🇵" },
+  { country: "Brazil", code: "55", flag: "🇧🇷" },
+];
 
 const opportunities = [
   {
     title: "Diaspora Mortgage Scheme",
-    description:
-      "Access homeownership opportunities in Nigeria with tailored mortgage plans designed for Nigerians abroad.",
+    description: "Access homeownership opportunities in Nigeria with tailored mortgage plans designed for Nigerians abroad.",
     image: "/one.jpg",
   },
   {
     title: "Trust-Based Investment",
-    description:
-      "Invest in verified Nigerian ventures through a transparent, trust-driven platform.",
+    description: "Invest in verified Nigerian ventures through a transparent, trust-driven platform.",
     image: "/two.jpg",
   },
   {
     title: "Knowledge Transfer",
-    description:
-      "Facilitate mentorship, professional networking, and skills exchange between diaspora and home-based Nigerians.",
+    description: "Facilitate mentorship, professional networking, and skills exchange between diaspora and home-based Nigerians.",
     image: "/three.jpg",
   },
   {
     title: "Business Development",
-    description:
-      "Launch or scale businesses in Nigeria with diaspora-focused support and market intelligence.",
+    description: "Launch or scale businesses in Nigeria with diaspora-focused support and market intelligence.",
     image: "/four.jpg",
   },
   {
     title: "Infrastructure Projects",
-    description:
-      "Participate in community infrastructure development and urban planning initiatives.",
+    description: "Participate in community infrastructure development and urban planning initiatives.",
     image: "/five.jpg",
   },
   {
     title: "Civic Participation",
-    description:
-      "Engage in governance advocacy and policy reform from wherever you are in the world.",
+    description: "Engage in governance advocacy and policy reform from wherever you are in the world.",
     image: "/six.jpg",
   },
 ];
@@ -64,42 +91,89 @@ const stats = [
   { value: "6", label: "Continents Reached" },
 ];
 
-const testimonials = [
-  {
-    name: "Adaeze Okonkwo",
-    country: "United Kingdom",
-    quote: "This platform helped me invest back home with confidence.",
-  },
-  {
-    name: "Emeka Nwachukwu",
-    country: "United States",
-    quote: "I finally own a home in Lagos — from Houston.",
-  },
-  {
-    name: "Chisom Eze",
-    country: "Canada",
-    quote: "Mentoring young Nigerians through this network changed my life.",
-  },
-];
-
 const DiasporaGateway = () => {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [interest, setInterest] = useState("");
+  const [dialCode, setDialCode] = useState("234");
+  const [submittedName, setSubmittedName] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    
+    const phoneNumber = formData.get("phone")?.toString().trim();
+    const fullPhone = phoneNumber.startsWith("0") ? phoneNumber.slice(1) : phoneNumber;
+    
+    const payload = {
+      name: formData.get("name")?.toString().trim(),
+      email: formData.get("email")?.toString().trim(),
+      phone: `+${dialCode}${fullPhone}`,
+      country: formData.get("country")?.toString().trim(),
+      profession: formData.get("profession")?.toString().trim() || undefined,
+      interest,
+      message: formData.get("message")?.toString().trim(),
+    };
+
+    if (!payload.name || !payload.email || !payload.phone || !payload.country || !interest || !payload.message) {
+      toast({
+        title: "Missing fields",
+        description: "Please fill in all required fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(`${API_URL}/diaspora`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      
+      const data = await response.json();
+      
+      if (!response.ok) throw new Error(data.message || `Server error: ${response.status}`);
+      
+      if (data.success) {
+        setSubmittedName(payload.name);
+        setIsSuccess(true);
+        toast({ 
+          title: "Application submitted!", 
+          description: "A diaspora team member will reach out within 3-5 business days.",
+        });
+        e.target.reset();
+        setInterest("");
+        setDialCode("234");
+      } else {
+        throw new Error(data.message || "Failed to submit");
+      }
+    } catch (error) {
+      // Fallback to email client
+      const mailBody = `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone}\nCountry: ${payload.country}\nProfession: ${payload.profession || "—"}\nInterest: ${interest}\n\nMessage:\n${payload.message}`;
+      const mailto = `mailto:info@patrioticng.org?subject=${encodeURIComponent(`[Diaspora Gateway] ${interest}`)}&body=${encodeURIComponent(mailBody)}`;
+      toast({
+        title: "Opening email client",
+        description: "We'll send your message via email instead.",
+      });
+      window.open(mailto, "_blank");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* ── Hero (UNTOUCHED) ── */}
+      {/* Hero Section */}
       <section className="pt-32 pb-20 px-6 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/8 via-transparent to-primary/5 pointer-events-none" />
-          <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-        </div>
         <div className="container mx-auto max-w-6xl relative z-10">
           <motion.div
-            ref={ref}
             initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
@@ -107,72 +181,36 @@ const DiasporaGateway = () => {
               Diaspora Gateway
             </span>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-display leading-[0.95] mb-6">
-              <motion.span
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 1.2, delay: 0.3 }}
-                className="block"
-              >
-                Connecting
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 1.2, delay: 0.7 }}
-                className="text-gradient-gold block"
-              >
-                Nigerians Abroad
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 1.2, delay: 1.1 }}
-                className="block text-3xl md:text-5xl text-muted-foreground/80"
-              >
+              <span className="block">Connecting</span>
+              <span className="text-gradient-gold block">Nigerians Abroad</span>
+              <span className="block text-3xl md:text-5xl text-muted-foreground/80">
                 to Opportunities at Home
-              </motion.span>
+              </span>
             </h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 1.5 }}
-              className="text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8"
-            >
+            <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8">
               Nigeria's story is global. We connect Nigerians abroad to
               opportunities, investments, and initiatives shaping the future.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1, delay: 1.8 }}
-            >
-              <a href="#diaspora-form">
-                <Button className="btn-primary px-10 h-14 text-base rounded-xl font-medium group">
-                  Join the Gateway
-                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </a>
-            </motion.div>
+            </p>
+            <a href="#diaspora-form">
+              <Button className="btn-primary px-10 h-14 text-base rounded-xl font-medium group">
+                Join the Gateway
+                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </a>
           </motion.div>
         </div>
       </section>
 
-      {/* ── Stats (Enhanced with wide image placeholder) ── */}
+      {/* Stats Section */}
       <section className="py-16 px-6 bg-section-dark">
         <div className="container mx-auto max-w-5xl">
-          {/* Wide rectangular image placeholder above stats */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="w-full aspect-[21/7] rounded-2xl bg-muted border border-border flex items-center justify-center text-sm text-muted-foreground mb-12 overflow-hidden"
+            className="w-full aspect-[21/7] rounded-2xl bg-muted border border-border flex items-center justify-center mb-12 overflow-hidden"
           >
-                          <img
-                src="/dia.png"
-                alt="Diaspora Impact"
-                className="w-full rounded-2xl object-cover border border-border"
-              />
+            <img src="/dia.png" alt="Diaspora Impact" className="w-full rounded-2xl object-cover" />
           </motion.div>
 
           <div className="grid grid-cols-3 gap-8">
@@ -197,7 +235,7 @@ const DiasporaGateway = () => {
         </div>
       </section>
 
-      {/* ── Opportunities Grid (Cards with image placeholders) ── */}
+      {/* Opportunities Grid */}
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-6xl">
           <AnimatedSection className="text-center mb-16">
@@ -208,195 +246,151 @@ const DiasporaGateway = () => {
               Your Gateway to
               <span className="text-gradient-green block">Nigeria's Future</span>
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Whether you want to invest, mentor, build, or advocate — there's a
-              place for you.
-            </p>
           </AnimatedSection>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {opportunities.map((opp, index) => {
-                return (
-                <motion.div
-                  key={opp.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="card-premium group flex flex-col"
-                >
-                  {/* Image placeholder at top of card */}
-<div className="w-full h-56 rounded-2xl overflow-hidden mb-5">
-  <img
-    src={opp.image}
-    alt={opp.title}
-    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-  />
-</div>
-
-                  <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors flex-shrink-0">
-                  </div>
-                  <h3 className="text-lg font-display font-semibold mb-3 group-hover:text-accent transition-colors">
-                    {opp.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {opp.description}
-                  </p>
-                </motion.div>
-              );
-            })}
+            {opportunities.map((opp, index) => (
+              <motion.div
+                key={opp.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="card-premium group flex flex-col"
+              >
+                <div className="w-full h-56 rounded-2xl overflow-hidden mb-5">
+                  <img
+                    src={opp.image}
+                    alt={opp.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <h3 className="text-lg font-display font-semibold mb-3 group-hover:text-accent transition-colors">
+                  {opp.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {opp.description}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ── Human Story Section (NEW) ── */}
-      <section className="py-24 px-6 bg-section-dark">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left: Large rectangular image placeholder */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <div className="w-full aspect-[21/9] rounded-2xl bg-muted border border-border flex items-center justify-center text-sm text-muted-foreground overflow-hidden">
-                <img
-                  src="/people.jpg"
-                  alt="Diaspora Story"
-                  className="w-full rounded-2xl object-cover border border-border"
-                />
-              </div>
-            </motion.div>
-
-            {/* Right: Content */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="flex flex-col justify-center"
-            >
-              <span className="text-accent text-sm font-semibold tracking-wider uppercase mb-4 block">
-                Real People, Real Impact
-              </span>
-              <h2 className="text-3xl md:text-4xl font-display mb-5 leading-tight">
-                Every Contribution
-                <span className="text-gradient-gold block">
-                  Builds a Nation
-                </span>
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-6 text-base">
-                Behind every remittance, investment, and mentorship is a
-                Nigerian who chose to give back. Our platform bridges the
-                emotional distance between home and abroad, turning personal
-                success into national progress — one connection at a time.
-              </p>
-
-              <ul className="space-y-3 mb-8">
-                {/* <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-muted-foreground leading-relaxed">
-                    Over 2,000 Nigerians have secured mortgages and investments
-                    through our verified network since launch.
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-                  <span className="text-sm text-muted-foreground leading-relaxed">
-                    Diaspora mentors have trained 15,000+ young professionals
-                    across Lagos, Abuja, and Port Harcourt.
-                  </span>
-                </li> */}
-              </ul>
-
-              <Link to="/impact-stories">
-                <Button className="btn-primary px-8 h-12 rounded-xl font-medium group w-fit">
-                  Explore Impact Stories
-                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Testimonial Strip — ONLY section with circular photos ── */}
-    
-
-      {/* ── CTA (Enhanced visual richness) ── */}
-      <section className="py-24 px-6 bg-gradient-to-br from-accent/10 via-background to-primary/5 relative overflow-hidden">
-        {/* Abstract background image blocks — no circular portraits */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl" />
-        </div>
-
-        <div className="container mx-auto max-w-5xl relative z-10">
-          {/* Background decorative image row */}
-          <div className="grid grid-cols-3 gap-4 mb-14 opacity-40">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0 }}
-              className="aspect-[3/2] rounded-2xl bg-muted border border-border flex items-center justify-center text-xs text-muted-foreground"
-            >
-              Community Image
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="aspect-[3/2] rounded-2xl bg-muted border border-border flex items-center justify-center text-xs text-muted-foreground"
-            >
-              People at Work Image
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="aspect-[3/2] rounded-2xl bg-muted border border-border flex items-center justify-center text-xs text-muted-foreground"
-            >
-              Future Nigeria Image
-            </motion.div>
-          </div>
-
-          {/* CTA content */}
-          <div className="text-center">
+      {/* Diaspora Form */}
+      <section id="diaspora-form" className="py-24 px-6 bg-section-dark scroll-mt-24">
+        <div className="container mx-auto max-w-5xl">
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
             <AnimatedSection>
-              <Globe className="w-12 h-12 text-accent mx-auto mb-6" />
-              <h2 className="text-4xl md:text-5xl font-display mb-6">
-                Nigeria Needs
-                <span className="text-gradient-gold block">Your Expertise</span>
+              <span className="text-accent text-sm font-semibold tracking-wider uppercase mb-4 block">
+                Join the Gateway
+              </span>
+              <h2 className="text-4xl md:text-5xl font-display leading-tight mb-5">
+                Tell Us About
+                <span className="text-gradient-gold block">Your Journey</span>
               </h2>
-              <p className="text-muted-foreground text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
-                Convert 'Brain Drain' into 'Brain Circulation.' Your skills,
-                networks, and experience can drive national progress.
+              <p className="text-muted-foreground text-base leading-relaxed mb-6">
+                Whether you're investing, mentoring, building, or returning home —
+                share where you are and what you'd like to contribute.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#diaspora-form">
-                  <Button className="btn-primary px-8 h-12 rounded-xl font-medium group">
-                    Get Connected
-                    <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </a>
-                <Link to="/impact-stories">
-                  <Button
-                    variant="outline"
-                    className="btn-outline-gold px-8 h-12 rounded-xl font-medium"
-                  >
-                    See Impact Stories
-                  </Button>
-                </Link>
+              <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                <Globe className="w-5 h-5 text-accent" />
+                <span>Connecting Nigerians across 6 continents</span>
               </div>
             </AnimatedSection>
+
+            {isSuccess ? (
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="card-premium text-center py-12"
+              >
+                <CheckCircle2 className="w-16 h-16 text-accent mx-auto mb-4" />
+                <h3 className="text-2xl font-display mb-2">Thank You, {submittedName.split(' ')[0]}!</h3>
+                <p className="text-muted-foreground mb-6">
+                  A diaspora team member will reach out within 3-5 business days.
+                </p>
+                <Button onClick={() => setIsSuccess(false)} variant="outline">
+                  Submit Another Response
+                </Button>
+              </motion.div>
+            ) : (
+              <motion.form
+                onSubmit={handleSubmit}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="card-premium space-y-4"
+              >
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs text-muted-foreground mb-1.5 block">Full name *</label>
+                    <Input name="name" required maxLength={100} className="h-12" />
+                  </div>
+                  <div>
+                    <label className="text-xs text-muted-foreground mb-1.5 block">Email *</label>
+                    <Input type="email" name="email" required maxLength={255} className="h-12" />
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs text-muted-foreground mb-1.5 block">Phone *</label>
+                    <div className="flex gap-2">
+                      <Select value={dialCode} onValueChange={setDialCode}>
+                        <SelectTrigger className="h-12 w-[130px] shrink-0">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {dialCodes.map((d) => (
+                            <SelectItem key={`${d.country}-${d.code}`} value={d.code}>
+                              <span className="mr-2">{d.flag}</span> +{d.code}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <Input type="tel" name="phone" required className="h-12 flex-1" />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-xs text-muted-foreground mb-1.5 block">Country *</label>
+                    <Input name="country" required maxLength={100} className="h-12" />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1.5 block">Profession</label>
+                  <Input name="profession" maxLength={150} className="h-12" />
+                </div>
+
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1.5 block">Area of interest *</label>
+                  <Select value={interest} onValueChange={setInterest} required>
+                    <SelectTrigger className="h-12">
+                      <SelectValue placeholder="Select an opportunity area" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {interestOptions.map((opt) => (
+                        <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1.5 block">Your message *</label>
+                  <Textarea name="message" required rows={5} maxLength={1500} />
+                </div>
+
+                <Button type="submit" disabled={isSubmitting} className="w-full h-12 btn-primary">
+                  {isSubmitting ? "Submitting..." : "Join the Gateway"}
+                  <Send className="ml-2 w-4 h-4" />
+                </Button>
+              </motion.form>
+            )}
           </div>
         </div>
       </section>
-
-      <DiasporaForm />
 
       <Footer />
     </div>

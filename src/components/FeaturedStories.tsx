@@ -1,29 +1,61 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 import { Link } from "react-router-dom";
 
+const API_URL = import.meta.env.VITE_API_URL || "https://patrioticng.org/backend";
+
+interface Story {
+  id: string;
+  title: string;
+  category: string;
+  thumbnail: string;
+  duration?: string;
+  youtubeId?: string;
+}
+
 const FeaturedStories = () => {
-  const stories = [
-    {
-      title: "Rebuilding Communities",
-      category: "Infrastructure",
-      thumbnail: "/advocacy1.jpg",
-      duration: "12:34",
-    },
-    {
-      title: "Voices from the Diaspora",
-      category: "Diaspora Engagement",
-      thumbnail: "/advocacy1.jpg",
-      duration: "8:22",
-    },
-    {
-      title: "Education for All",
-      category: "Student Loan Program",
-      thumbnail: "/advocacy1.jpg",
-      duration: "15:10",
-    },
-  ];
+  const [stories, setStories] = useState<Story[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchFeaturedStories = async () => {
+      try {
+        const res = await fetch(`${API_URL}/stories?featured=true&limit=3`);
+        const data = await res.json();
+        if (data.success) {
+          setStories(data.data || []);
+        }
+      } catch (err) {
+        console.error("Failed to fetch featured stories:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchFeaturedStories();
+  }, []);
+
+  const handleVideoClick = (e: React.MouseEvent, youtubeId?: string) => {
+    if (youtubeId) {
+      e.preventDefault();
+      window.open(`https://www.youtube.com/watch?v=${youtubeId}`, '_blank');
+    }
+  };
+
+  if (loading) {
+    return (
+      <section className="py-28 bg-section-dark relative overflow-hidden">
+        <div className="container mx-auto px-6 text-center">
+          <p className="text-muted-foreground">Loading featured stories...</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (stories.length === 0) {
+    return null; // No featured stories to show
+  }
 
   return (
     <section className="py-28 bg-section-dark relative overflow-hidden">
@@ -45,12 +77,13 @@ const FeaturedStories = () => {
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {stories.map((story, index) => (
             <motion.div
-              key={story.title}
+              key={story.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
               className="group cursor-pointer"
+              onClick={(e) => handleVideoClick(e, story.youtubeId)}
             >
               <div className="relative rounded-xl overflow-hidden aspect-video mb-4">
                 <img
@@ -63,9 +96,11 @@ const FeaturedStories = () => {
                     <Play className="w-6 h-6 text-primary-foreground ml-0.5" />
                   </div>
                 </div>
-                <div className="absolute bottom-3 right-3 px-2 py-1 bg-black/70 rounded text-xs text-white/90 font-medium">
-                  {story.duration}
-                </div>
+                {story.duration && (
+                  <div className="absolute bottom-3 right-3 px-2 py-1 bg-black/70 rounded text-xs text-white/90 font-medium">
+                    {story.duration}
+                  </div>
+                )}
               </div>
               <span className="text-primary text-xs font-semibold tracking-wider uppercase">
                 {story.category}

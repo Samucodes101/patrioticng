@@ -486,14 +486,14 @@ const AdminImpactStories = () => {
                 )}
                 <Input placeholder="Duration (e.g., 24:15)" value={formDuration} onChange={e => setFormDuration(e.target.value)} />
                 <Input placeholder="Location" value={formLocation} onChange={e => setFormLocation(e.target.value)} />
-                <textarea placeholder="Description" rows={3} value={formDescription} onChange={e => setFormDescription(e.target.value)} className="w-full border rounded p-2" />
+                <textarea placeholder="Description" rows={3} value={formDescription} onChange={e => setFormDescription(e.target.value)} className="w-full text-black border rounded p-2" />
               </TabsContent>
 
               <TabsContent value="article" className="space-y-2">
                 <Input placeholder="Read time (e.g., 6 min read)" value={formReadTime} onChange={e => setFormReadTime(e.target.value)} />
                 <Input placeholder="Author" value={formAuthor} onChange={e => setFormAuthor(e.target.value)} />
                 <Input placeholder="Date (e.g., Apr 12, 2025)" value={formDate} onChange={e => setFormDate(e.target.value)} />
-                <textarea placeholder="Excerpt" rows={3} value={formExcerpt} onChange={e => setFormExcerpt(e.target.value)} className="w-full border rounded p-2" />
+                <textarea placeholder="Excerpt" rows={3} value={formExcerpt} onChange={e => setFormExcerpt(e.target.value)} className="w-full border text-black rounded p-2" />
               </TabsContent>
 
               <Button onClick={handleSubmit}>Save</Button>

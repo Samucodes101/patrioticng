@@ -151,7 +151,6 @@ const DiasporaGateway = () => {
         throw new Error(data.message || "Failed to submit");
       }
     } catch (error) {
-      // Fallback to email client
       const mailBody = `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone}\nCountry: ${payload.country}\nProfession: ${payload.profession || "—"}\nInterest: ${interest}\n\nMessage:\n${payload.message}`;
       const mailto = `mailto:info@patrioticng.org?subject=${encodeURIComponent(`[Diaspora Gateway] ${interest}`)}&body=${encodeURIComponent(mailBody)}`;
       toast({
@@ -322,6 +321,7 @@ const DiasporaGateway = () => {
                 viewport={{ once: true }}
                 className="card-premium space-y-4"
               >
+                {/* Row 1: Name + Email */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="text-xs text-muted-foreground mb-1.5 block">Full name *</label>
@@ -333,29 +333,30 @@ const DiasporaGateway = () => {
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs text-muted-foreground mb-1.5 block">Phone *</label>
-                    <div className="flex gap-2">
-                      <Select value={dialCode} onValueChange={setDialCode}>
-                        <SelectTrigger className="h-12 w-[130px] shrink-0">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {dialCodes.map((d) => (
-                            <SelectItem key={`${d.country}-${d.code}`} value={d.code}>
-                              <span className="mr-2">{d.flag}</span> +{d.code}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <Input type="tel" name="phone" required className="h-12 flex-1" />
-                    </div>
+                {/* Row 2: Phone — full width */}
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1.5 block">Phone *</label>
+                  <div className="flex gap-2">
+                    <Select value={dialCode} onValueChange={setDialCode}>
+                      <SelectTrigger className="h-12 w-[130px] shrink-0">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {dialCodes.map((d) => (
+                          <SelectItem key={`${d.country}-${d.code}`} value={d.code}>
+                            <span className="mr-2">{d.flag}</span> +{d.code}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <Input type="tel" name="phone" required className="h-12 flex-1" />
                   </div>
-                  <div>
-                    <label className="text-xs text-muted-foreground mb-1.5 block">Country *</label>
-                    <Input name="country" required maxLength={100} className="h-12" />
-                  </div>
+                </div>
+
+                {/* Row 3: Country — full width */}
+                <div>
+                  <label className="text-xs text-muted-foreground mb-1.5 block">Country *</label>
+                  <Input name="country" required maxLength={100} className="h-12" />
                 </div>
 
                 <div>

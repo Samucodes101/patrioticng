@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
-import { LayoutDashboard, Film, FileText, PlusCircle, Settings, Search, Pencil, Trash2, Star, Upload, Youtube } from "lucide-react";
+import { LayoutDashboard, Film, FileText, PlusCircle, Settings, Search, Pencil, Trash2, Star, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +14,8 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import CloudinaryUpload from "@/components/CloudinaryUpload";
+import type { CloudinaryImageMetadata } from "@/types/cloudinary";
 
 const API_URL = import.meta.env.VITE_API_URL || "https://patrioticng.org/backend";
 const STORY_CATEGORIES = ["Documentary Episodes", "Diaspora", "Education", "Infrastructure", "Short Stories", "Interviews", "Events"];
@@ -65,7 +67,7 @@ const AdminImpactStories = () => {
   const [formAuthor, setFormAuthor] = useState("");
   const [formDate, setFormDate] = useState("");
   const [formExcerpt, setFormExcerpt] = useState("");
-  const [uploading, setUploading] = useState(false);
+  const [formThumbnailMeta, setFormThumbnailMeta] = useState<CloudinaryImageMetadata | null>(null);
   const [resolvingYoutube, setResolvingYoutube] = useState(false);
 
   useEffect(() => {
@@ -121,30 +123,6 @@ const AdminImpactStories = () => {
     }
   };
 
-  const handleUploadImage = async (file: File) => {
-    setUploading(true);
-    const formData = new FormData();
-    formData.append("image", file);
-    try {
-      const res = await fetch(`${API_URL}/admin/upload`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData,
-      });
-      const data = await res.json();
-      if (data.success) {
-        setFormThumbnail(data.data.url);
-        toast.success(data.data.fallback ? "Saved locally" : "Uploaded to Cloudinary");
-      } else {
-        throw new Error(data.message || "Upload failed");
-      }
-    } catch (err: any) {
-      toast.error(err.message);
-    } finally {
-      setUploading(false);
-    }
-  };
-
   const handleResolveYoutube = async () => {
     if (!formYoutubeUrl) return toast.error("Enter YouTube URL");
     setResolvingYoutube(true);
@@ -169,7 +147,7 @@ const AdminImpactStories = () => {
 
   const handleSubmit = async () => {
     if (!formTitle.trim() || !formThumbnail.trim()) return toast.error("Title and thumbnail required");
-    
+
     const storyData: any = {
       type: formType,
       title: formTitle.trim(),
@@ -177,19 +155,23 @@ const AdminImpactStories = () => {
       thumbnail: formThumbnail,
       featured: formFeatured,
     };
-    
+
     if (formType === "video") {
       if (formDuration) storyData.duration = formDuration;
       if (formLocation) storyData.location = formLocation;
       if (formDescription) storyData.description = formDescription;
-      if (formYoutubeId) storyData.youtubeId = formYoutubeId;  // NEW: include youtubeId
+      if (formYoutubeId) storyData.youtubeId = formYoutubeId;
     } else {
       if (formReadTime) storyData.readTime = formReadTime;
       if (formAuthor) storyData.author = formAuthor;
       if (formDate) storyData.date = formDate;
       if (formExcerpt) storyData.excerpt = formExcerpt;
     }
-    
+
+    if (formThumbnailMeta) {
+      storyData.thumbnailMeta = formThumbnailMeta;
+    }
+
     try {
       if (editing) {
         await apiCall(`/admin/stories/${editing.id}`, { method: "PUT", body: JSON.stringify(storyData) });
@@ -213,11 +195,7 @@ const AdminImpactStories = () => {
     setFormTitle("");
     setFormCategory(STORY_CATEGORIES[0]);
     setFormThumbnail("");
-    setFormFeatured(false);
-    setFormDuration("");
-    setFormLocation("");
-    setFormDescription("");
-    setFormYoutubeUrl("");
+        setFormThumbnailMeta(null);
     setFormYoutubeId("");   // reset youtubeId
     setFormReadTime("");
     setFormAuthor("");
@@ -410,6 +388,7 @@ const AdminImpactStories = () => {
                               setFormTitle(s.title);
                               setFormCategory(s.category);
                               setFormThumbnail(s.thumbnail);
+                              setFormThumbnailMeta(null);
                               setFormFeatured(s.featured);
                               if (s.type === "video") {
                                 setFormDuration(s.duration || "");
@@ -443,14 +422,15 @@ const AdminImpactStories = () => {
 
       {/* Create/Edit Dialog */}
       <Dialog open={formOpen} onOpenChange={setFormOpen}>
-        <DialogContent>
+        <DialogContent className="flex flex-col max-h-screen">
           <DialogHeader><DialogTitle>{editing ? "Edit" : "Create"} Story</DialogTitle></DialogHeader>
-          <Tabs value={formType} onValueChange={(v) => setFormType(v as "video" | "article")}>
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="video">Video</TabsTrigger>
-              <TabsTrigger value="article">Article</TabsTrigger>
-            </TabsList>
-            <div className="space-y-4 mt-4">
+          <div className="overflow-y-auto flex-1 pr-4">
+            <Tabs value={formType} onValueChange={(v) => setFormType(v as "video" | "article")}>
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="video">Video</TabsTrigger>
+                <TabsTrigger value="article">Article</TabsTrigger>
+              </TabsList>
+              <div className="space-y-4 mt-4">
               <Input placeholder="Title" value={formTitle} onChange={e => setFormTitle(e.target.value)} />
               <Select value={formCategory} onValueChange={setFormCategory}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
@@ -459,14 +439,31 @@ const AdminImpactStories = () => {
                 </SelectContent>
               </Select>
 
-              <div className="flex gap-2">
-                <Input placeholder="Thumbnail URL" value={formThumbnail} onChange={e => setFormThumbnail(e.target.value)} className="flex-1" />
-                <label className="cursor-pointer">
-                  <input type="file" accept="image/*" className="hidden" onChange={e => e.target.files?.[0] && handleUploadImage(e.target.files[0])} />
-                  <Button type="button" variant="outline" disabled={uploading}>
-                    <Upload className="h-4 w-4 mr-1" /> {uploading ? "..." : "Upload"}
-                  </Button>
-                </label>
+              <div className="space-y-4">
+                <Input
+                  placeholder="Thumbnail URL"
+                  value={formThumbnail}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setFormThumbnail(value);
+                    if (value !== formThumbnailMeta?.secure_url) {
+                      setFormThumbnailMeta(null);
+                    }
+                  }}
+                />
+                <CloudinaryUpload
+                  imageUrl={formThumbnail}
+                  value={formThumbnailMeta}
+                  onUploadComplete={(metadata) => {
+                    setFormThumbnail(metadata.secure_url);
+                    setFormThumbnailMeta(metadata);
+                    toast.success("Image uploaded to Cloudinary");
+                  }}
+                  onRemove={() => {
+                    setFormThumbnail("");
+                    setFormThumbnailMeta(null);
+                  }}
+                />
               </div>
 
               <div className="flex items-center gap-2">
@@ -495,10 +492,10 @@ const AdminImpactStories = () => {
                 <Input placeholder="Date (e.g., Apr 12, 2025)" value={formDate} onChange={e => setFormDate(e.target.value)} />
                 <textarea placeholder="Excerpt" rows={3} value={formExcerpt} onChange={e => setFormExcerpt(e.target.value)} className="w-full border text-black rounded p-2" />
               </TabsContent>
-
-              <Button onClick={handleSubmit}>Save</Button>
             </div>
-          </Tabs>
+            </Tabs>
+          </div>
+          <Button onClick={handleSubmit} className="mt-4 w-full">Save</Button>
         </DialogContent>
       </Dialog>
 

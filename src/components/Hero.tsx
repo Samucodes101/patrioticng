@@ -109,16 +109,16 @@ const Hero = () => {
             transition={{ duration: 1.2, delay: 2.6 }}
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Link to="/about">
+            <Link to="/diaspora-gateway/apply">
               <Button
                 size="lg"
                 className="btn-primary px-10 h-14 text-base rounded-xl font-medium group"
               >
-                Explore Impact
+                Connect
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
-            <Link to="/blog">
+            <Link to="/impact-stories">
               <Button
                 size="lg"
                 variant="outline"

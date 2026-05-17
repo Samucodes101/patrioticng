@@ -11,9 +11,9 @@ import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 import WhatsAppButton from "./components/WhatsAppButton";
 import ScrollToTop from "./components/ScrollToTop";
-import BlogAdmin from "./pages/BlogAdmin";
 import ImpactStories from "./pages/ImpactStories";
 import DiasporaGateway from "./pages/DiasporaGateway";
+import DiasporaGatewayApply from "./pages/DiasporaGatewayApply";
 import AdminImpactStories from "./pages/AdminImpactStories";
 import StoryDetail from "./pages/StoryDetail";
 
@@ -35,7 +35,7 @@ const App = () => (
           <Route path="/blog/:id" element={<BlogPost />} />
           <Route path="/impact-stories" element={<ImpactStories />} />
           <Route path="/diaspora-gateway" element={<DiasporaGateway />} />
-          <Route path="/admin/blog" element={<BlogAdmin />} />
+          <Route path="/diaspora-gateway/apply" element={<DiasporaGatewayApply />} />
           <Route path="/admin/impact-stories" element={<AdminImpactStories />} />
           <Route path="/story/:id" element={<StoryDetail />} />
           <Route path="*" element={<NotFound />} />

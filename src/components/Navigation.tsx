@@ -89,7 +89,7 @@ const Navigation = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Link to="/contact">
+            <Link to="/diaspora-gateway/apply">
               <Button className="relative overflow-hidden bg-primary hover:bg-primary/90 text-primary-foreground px-7 py-2.5 rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 group">
                 <span className="relative z-10 flex items-center gap-2 text-sm">
                   Join the Network

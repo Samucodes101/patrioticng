@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
-import { LayoutDashboard, Film, FileText, PlusCircle, Settings, Search, Pencil, Trash2, Star, Youtube } from "lucide-react";
+import { LayoutDashboard, Film, FileText, PlusCircle, Settings, Search, Pencil, Trash2, Star, Youtube, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -69,10 +69,45 @@ const AdminImpactStories = () => {
   const [formExcerpt, setFormExcerpt] = useState("");
   const [formThumbnailMeta, setFormThumbnailMeta] = useState<CloudinaryImageMetadata | null>(null);
   const [resolvingYoutube, setResolvingYoutube] = useState(false);
+  // Submissions state
+  const [submissions, setSubmissions] = useState<any[]>([]);
+  const [submissionsLoading, setSubmissionsLoading] = useState(false);
 
   useEffect(() => {
     if (token) loadStories();
+    // also load submissions when admin visits that view
   }, [token]);
+
+  useEffect(() => {
+    if (view === "submissions" && token) loadSubmissions();
+  }, [view, token]);
+
+  const loadSubmissions = async () => {
+    setSubmissionsLoading(true);
+    try {
+      const data = await apiCall(`/admin/submissions/pending`);
+      if (data.success) {
+        const subs = Array.isArray(data.data) ? data.data : [];
+        setSubmissions(subs);
+      } else {
+        toast.error(data.message || "Failed to load submissions");
+      }
+    } catch (err) {
+      toast.error("Failed to load submissions");
+    } finally {
+      setSubmissionsLoading(false);
+    }
+  };
+
+  const retrySubmission = async (id: string) => {
+    try {
+      await apiCall(`/admin/submissions/retry/diaspora/${id}`, { method: "POST" });
+      toast.success("Retry email triggered");
+      await loadSubmissions();
+    } catch (err) {
+      toast.error("Retry failed");
+    }
+  };
 
   const loadStories = async () => {
     setLoading(true);
@@ -285,6 +320,7 @@ const AdminImpactStories = () => {
             {[
               { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
               { id: "stories", label: "All Stories", icon: Film },
+              { id: "submissions", label: "Submissions", icon: Mail },
               { id: "create", label: "Create Story", icon: PlusCircle }
             ].map(item => {
               const Icon = item.icon;
@@ -414,6 +450,39 @@ const AdminImpactStories = () => {
                     )}
                   </TableBody>
                 </Table>
+              </>
+            )}
+
+            {view === "submissions" && (
+              <>
+                <Card className="p-4 mb-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-medium">Pending Submissions</h3>
+                    <Button onClick={loadSubmissions} disabled={submissionsLoading}>{submissionsLoading ? "Refreshing..." : "Refresh"}</Button>
+                  </div>
+                </Card>
+                <Card>
+                  {submissionsLoading ? (
+                    <div className="p-6 text-center">Loading...</div>
+                  ) : !Array.isArray(submissions) || submissions.length === 0 ? (
+                    <div className="p-6 text-center">No pending submissions</div>
+                  ) : (
+                    <div className="p-4 space-y-3">
+                      {submissions.map((s: any) => (
+                        <div key={s.id} className="border rounded p-3 bg-background flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                          <div className="flex-1">
+                            <p className="font-medium">{s.name} <span className="text-sm text-muted-foreground">— {s.email}</span></p>
+                            <p className="text-sm text-muted-foreground">{s.phone} • {s.country} • {s.profession || '—'}</p>
+                            <p className="mt-2 text-sm">{s.message.slice(0, 300)}{s.message.length > 300 ? '…' : ''}</p>
+                          </div>
+                          <div className="flex-shrink-0 flex items-center gap-2">
+                            <Button onClick={() => retrySubmission(s.id)} size="sm">Retry Email</Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </Card>
               </>
             )}
           </div>

@@ -57,17 +57,29 @@ const DiasporaForm = () => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     
-    const phoneLocal = (formData.get("phone") as string).replace(/\D/g, "").replace(/^0+/, "");
-    const fullPhone = `+${dialCode}${phoneLocal}`;
-    
+    const name = (formData.get("name") as string).trim();
+    const email = (formData.get("email") as string).trim();
+    const phoneRaw = (formData.get("phone") as string).replace(/\D/g, "").replace(/^0+/, "");
+    const fullPhone = `+${dialCode}${phoneRaw}`;
+    const country = (formData.get("country") as string).trim();
+    const profession = (formData.get("profession") as string).trim() || undefined;
+    const message = (formData.get("message") as string).trim();
+
+    if (name.length < 2 || name.length > 100) return toast.error("Name must be 2-100 characters.");
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) return toast.error("Enter a valid email address.");
+    if (phoneRaw.length < 5 || phoneRaw.length > 20) return toast.error("Phone must be 5-20 digits.");
+    if (country.length < 2 || country.length > 100) return toast.error("Country must be 2-100 characters.");
+    if (!interest) return toast.error("Please select an area of interest.");
+    if (message.length < 5 || message.length > 5000) return toast.error("Message must be 5-5000 characters.");
+
     const data: DiasporaFormData = {
-      name: formData.get("name") as string,
-      email: formData.get("email") as string,
+      name,
+      email,
       phone: fullPhone,
-      country: formData.get("country") as string,
-      profession: formData.get("profession") as string || undefined,
+      country,
+      profession,
       interest,
-      message: formData.get("message") as string,
+      message,
     };
 
     setIsSubmitting(true);
@@ -77,19 +89,18 @@ const DiasporaForm = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      
+
       const result = await response.json();
-      
-      if (!result.success) throw new Error(result.message || "Failed to submit");
+      if (!response.ok) throw new Error(result.message || "Submission failed");
 
       setSubmittedName(data.name);
       setIsSuccess(true);
       (e.target as HTMLFormElement).reset();
       setInterest("");
       setDialCode("234");
-      
-      toast({ title: "Success!", description: "Your application has been submitted." });
-    } catch (error) {
+
+      toast({ title: "Success!", description: result.message || "Your application has been submitted." });
+    } catch (error: any) {
       const body = `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\nCountry: ${data.country}\nProfession: ${data.profession || "—"}\nInterest: ${data.interest}\n\n${data.message}`;
       const mailto = `mailto:info@patrioticng.org?subject=${encodeURIComponent(`[Diaspora Gateway] ${data.interest}`)}&body=${encodeURIComponent(body)}`;
       toast({ title: "Opening email client", description: "We'll send your message via email instead." });

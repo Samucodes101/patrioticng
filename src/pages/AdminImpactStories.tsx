@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
-import { LayoutDashboard, Film, FileText, PlusCircle, Settings, Search, Pencil, Trash2, Star, Youtube, Mail } from "lucide-react";
+import { LayoutDashboard, Film, FileText, PlusCircle, Settings, Search, Pencil, Trash2, Star, Youtube, Mail, Download } from "lucide-react";
+import * as XLSX from "xlsx";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -456,9 +457,38 @@ const AdminImpactStories = () => {
             {view === "submissions" && (
               <>
                 <Card className="p-4 mb-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-4 flex-wrap">
                     <h3 className="text-lg font-medium">Pending Submissions</h3>
-                    <Button onClick={loadSubmissions} disabled={submissionsLoading}>{submissionsLoading ? "Refreshing..." : "Refresh"}</Button>
+                    <div className="flex gap-2">
+                      <Button onClick={loadSubmissions} disabled={submissionsLoading}>{submissionsLoading ? "Refreshing..." : "Refresh"}</Button>
+                      <Button onClick={() => {
+                        // Excel export logic
+                        if (!Array.isArray(submissions) || submissions.length === 0) return toast.error("No submissions to export");
+                        const headers = [
+                          "Full Name", "Email", "Phone", "Country", "Profession", "Age Bracket",
+                          "How are you most looking to give back?",
+                          "Tell us a little bit about yourself:",
+                          "What do you hope to get out of this network?",
+                          "Message"
+                        ];
+                        const rows = submissions.map((s: any) => ({
+                          "Full Name": s.name || "",
+                          "Email": s.email || "",
+                          "Phone": s.phone || "",
+                          "Country": s.country || "",
+                          "Profession": s.profession || "",
+                          "Age Bracket": s.ageBracket || "",
+                          "How are you most looking to give back?": Array.isArray(s.giveBack) ? s.giveBack.join("; ") : (s.giveBack || ""),
+                          "Tell us a little bit about yourself:": Array.isArray(s.about) ? s.about.join("; ") : (s.about || ""),
+                          "What do you hope to get out of this network?": Array.isArray(s.hopes) ? s.hopes.join("; ") : (s.hopes || ""),
+                          "Message": s.message || ""
+                        }));
+                        const ws = XLSX.utils.json_to_sheet(rows, { header: headers });
+                        const wb = XLSX.utils.book_new();
+                        XLSX.utils.book_append_sheet(wb, ws, "Submissions");
+                        XLSX.writeFile(wb, "diaspora_submissions.xlsx");
+                      }} variant="outline" size="sm" title="Download as Excel"><Download className="w-4 h-4 mr-1" /> Excel</Button>
+                    </div>
                   </div>
                 </Card>
                 <Card>
@@ -470,10 +500,13 @@ const AdminImpactStories = () => {
                     <div className="p-4 space-y-3">
                       {submissions.map((s: any) => (
                         <div key={s.id} className="border rounded p-3 bg-background flex flex-col md:flex-row md:items-start md:justify-between gap-3">
-                          <div className="flex-1">
+                          <div className="flex-1 space-y-1">
                             <p className="font-medium">{s.name} <span className="text-sm text-muted-foreground">— {s.email}</span></p>
-                            <p className="text-sm text-muted-foreground">{s.phone} • {s.country} • {s.profession || '—'}</p>
-                            <p className="mt-2 text-sm">{s.message.slice(0, 300)}{s.message.length > 300 ? '…' : ''}</p>
+                            <p className="text-sm text-muted-foreground">{s.phone} • {s.country} • {s.profession || '—'} • <span className="text-xs">Age: {s.ageBracket || '—'}</span></p>
+                            <p className="text-xs mt-1"><strong>Give Back:</strong> {Array.isArray(s.giveBack) ? s.giveBack.join(", ") : (s.giveBack || "—")}</p>
+                            <p className="text-xs"><strong>About:</strong> {Array.isArray(s.about) ? s.about.join(", ") : (s.about || "—")}</p>
+                            <p className="text-xs"><strong>Hopes:</strong> {Array.isArray(s.hopes) ? s.hopes.join(", ") : (s.hopes || "—")}</p>
+                            <p className="text-xs"><strong>Message:</strong> {s.message ? s.message.slice(0, 300) : "—"}{s.message && s.message.length > 300 ? '…' : ''}</p>
                           </div>
                           <div className="flex-shrink-0 flex items-center gap-2">
                             <Button onClick={() => retrySubmission(s.id)} size="sm">Retry Email</Button>

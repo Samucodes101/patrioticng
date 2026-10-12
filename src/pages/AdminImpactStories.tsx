@@ -1,9 +1,11 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
-import { LayoutDashboard, Film, FileText, PlusCircle, Settings, Search, Pencil, Trash2, Star, Youtube, Mail, Download } from "lucide-react";
+import { LayoutDashboard, Film, FileText, PlusCircle, Settings, Search, Pencil, Trash2, Star, Youtube, Mail, Download, Maximize2, Minimize2 } from "lucide-react";
 import * as XLSX from "xlsx";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import RichTextEditor from "@/components/RichTextEditor";
+import { uploadImageToCloudinary } from "@/lib/cloudinary";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Card } from "@/components/ui/card";
@@ -36,7 +38,45 @@ interface Story {
   author?: string;
   date?: string;
   excerpt?: string;
+  body?: string;
 }
+
+const FULLSCREEN_PREF_KEY = "admin_article_fullscreen";
+const DRAFT_KEY_PREFIX = "admin_story_draft_";
+
+// Unsaved form contents, autosaved to this browser so a closed tab or dialog doesn't lose work
+interface StoryDraft {
+  savedAt: number;
+  fields: {
+    type: "video" | "article";
+    title: string;
+    category: string;
+    thumbnail: string;
+    featured: boolean;
+    duration: string;
+    location: string;
+    description: string;
+    youtubeId: string;
+    readTime: string;
+    author: string;
+    date: string;
+    excerpt: string;
+    body: string;
+  };
+}
+
+const readDraft = (key: string): StoryDraft | null => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as StoryDraft) : null;
+  } catch {
+    return null;
+  }
+};
+
+const removeDraft = (key: string) => {
+  try { localStorage.removeItem(key); } catch { /* storage unavailable */ }
+};
 
 const AdminImpactStories = () => {
   const [stories, setStories] = useState<Story[]>([]);
@@ -53,6 +93,19 @@ const AdminImpactStories = () => {
   const [confirmBulk, setConfirmBulk] = useState(false);
   const [token, setToken] = useState(localStorage.getItem("admin_token") || "");
 
+  // Fullscreen state — persisted preference
+  const [articleFullscreen, setArticleFullscreen] = useState<boolean>(
+    () => localStorage.getItem(FULLSCREEN_PREF_KEY) === "true"
+  );
+
+  const toggleArticleFullscreen = () => {
+    setArticleFullscreen(prev => {
+      const next = !prev;
+      localStorage.setItem(FULLSCREEN_PREF_KEY, String(next));
+      return next;
+    });
+  };
+
   // Form state
   const [formType, setFormType] = useState<"video" | "article">("video");
   const [formTitle, setFormTitle] = useState("");
@@ -62,21 +115,20 @@ const AdminImpactStories = () => {
   const [formDuration, setFormDuration] = useState("");
   const [formLocation, setFormLocation] = useState("");
   const [formDescription, setFormDescription] = useState("");
+  const [formBody, setFormBody] = useState("");
   const [formYoutubeUrl, setFormYoutubeUrl] = useState("");
-  const [formYoutubeId, setFormYoutubeId] = useState(""); // NEW
+  const [formYoutubeId, setFormYoutubeId] = useState("");
   const [formReadTime, setFormReadTime] = useState("");
   const [formAuthor, setFormAuthor] = useState("");
   const [formDate, setFormDate] = useState("");
   const [formExcerpt, setFormExcerpt] = useState("");
   const [formThumbnailMeta, setFormThumbnailMeta] = useState<CloudinaryImageMetadata | null>(null);
   const [resolvingYoutube, setResolvingYoutube] = useState(false);
-  // Submissions state
   const [submissions, setSubmissions] = useState<any[]>([]);
   const [submissionsLoading, setSubmissionsLoading] = useState(false);
 
   useEffect(() => {
     if (token) loadStories();
-    // also load submissions when admin visits that view
   }, [token]);
 
   useEffect(() => {
@@ -168,10 +220,7 @@ const AdminImpactStories = () => {
         setFormTitle(data.data.title);
         if (data.data.thumbnail) setFormThumbnail(data.data.thumbnail);
         if (data.data.duration) setFormDuration(data.data.duration);
-        // NEW: Save youtubeId if returned
-        if (data.data.youtubeId) {
-          setFormYoutubeId(data.data.youtubeId);
-        }
+        if (data.data.youtubeId) setFormYoutubeId(data.data.youtubeId);
         toast.success(data.data.fallback ? "Metadata from fallback" : "Metadata from API");
       }
     } catch (err) {
@@ -202,6 +251,7 @@ const AdminImpactStories = () => {
       if (formAuthor) storyData.author = formAuthor;
       if (formDate) storyData.date = formDate;
       if (formExcerpt) storyData.excerpt = formExcerpt;
+      if (formBody) storyData.body = formBody;
     }
 
     if (formThumbnailMeta) {
@@ -216,6 +266,7 @@ const AdminImpactStories = () => {
         await apiCall("/admin/stories", { method: "POST", body: JSON.stringify(storyData) });
         toast.success("Story created");
       }
+      removeDraft(draftKey);
       setFormOpen(false);
       setEditing(null);
       resetForm();
@@ -231,12 +282,14 @@ const AdminImpactStories = () => {
     setFormTitle("");
     setFormCategory(STORY_CATEGORIES[0]);
     setFormThumbnail("");
-        setFormThumbnailMeta(null);
-    setFormYoutubeId("");   // reset youtubeId
+    setFormThumbnailMeta(null);
+    setFormYoutubeId("");
     setFormReadTime("");
     setFormAuthor("");
     setFormDate("");
     setFormExcerpt("");
+    setFormDescription("");
+    setFormBody("");
   };
 
   const handleDelete = async (id: string) => {
@@ -288,6 +341,87 @@ const AdminImpactStories = () => {
     articles: stories.filter(s => s.type === "article").length,
     featured: stories.filter(s => s.featured).length,
   }), [stories]);
+
+  // Whether to use fullscreen mode for the dialog (only applies when on article tab)
+  const isFullscreen = formType === "article" && articleFullscreen;
+
+  // ── Draft autosave ──
+  const draftKey = `${DRAFT_KEY_PREFIX}${editing?.id ?? "new"}`;
+  const [pendingDraft, setPendingDraft] = useState<StoryDraft | null>(null);
+  const [draftSavedAt, setDraftSavedAt] = useState<number | null>(null);
+
+  const formFields: StoryDraft["fields"] = useMemo(() => ({
+    type: formType,
+    title: formTitle,
+    category: formCategory,
+    thumbnail: formThumbnail,
+    featured: formFeatured,
+    duration: formDuration,
+    location: formLocation,
+    description: formDescription,
+    youtubeId: formYoutubeId,
+    readTime: formReadTime,
+    author: formAuthor,
+    date: formDate,
+    excerpt: formExcerpt,
+    body: formBody,
+  }), [formType, formTitle, formCategory, formThumbnail, formFeatured, formDuration, formLocation,
+    formDescription, formYoutubeId, formReadTime, formAuthor, formDate, formExcerpt, formBody]);
+
+  // When the form opens, offer to restore a draft that differs from what's loaded
+  useEffect(() => {
+    if (!formOpen) {
+      setPendingDraft(null);
+      setDraftSavedAt(null);
+      return;
+    }
+    const draft = readDraft(draftKey);
+    if (draft && JSON.stringify(draft.fields) !== JSON.stringify(formFields)) {
+      setPendingDraft(draft);
+    }
+  }, [formOpen, draftKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Autosave a second after the last change (paused until a found draft is restored or discarded)
+  useEffect(() => {
+    if (!formOpen || pendingDraft) return;
+    const { title, excerpt, body, description } = formFields;
+    if (!title.trim() && !excerpt.trim() && !body.trim() && !description.trim()) return;
+    const timer = window.setTimeout(() => {
+      const savedAt = Date.now();
+      try {
+        localStorage.setItem(draftKey, JSON.stringify({ savedAt, fields: formFields } satisfies StoryDraft));
+        setDraftSavedAt(savedAt);
+      } catch { /* storage full or unavailable */ }
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [formOpen, pendingDraft, draftKey, formFields]);
+
+  const restoreDraft = () => {
+    if (!pendingDraft) return;
+    const f = pendingDraft.fields;
+    setFormType(f.type);
+    setFormTitle(f.title);
+    setFormCategory(f.category);
+    setFormThumbnail(f.thumbnail);
+    setFormThumbnailMeta(null);
+    setFormFeatured(f.featured);
+    setFormDuration(f.duration);
+    setFormLocation(f.location);
+    setFormDescription(f.description);
+    setFormYoutubeId(f.youtubeId);
+    setFormReadTime(f.readTime);
+    setFormAuthor(f.author);
+    setFormDate(f.date);
+    setFormExcerpt(f.excerpt);
+    setFormBody(f.body);
+    setPendingDraft(null);
+    toast.success("Draft restored");
+  };
+
+  const discardDraft = () => {
+    removeDraft(draftKey);
+    setPendingDraft(null);
+  };
 
   // Login screen
   if (!token) {
@@ -437,6 +571,7 @@ const AdminImpactStories = () => {
                                 setFormAuthor(s.author || "");
                                 setFormDate(s.date || "");
                                 setFormExcerpt(s.excerpt || "");
+                                setFormBody((s as any).body || "");
                               }
                               setFormOpen(true);
                             }}>
@@ -462,7 +597,6 @@ const AdminImpactStories = () => {
                     <div className="flex gap-2">
                       <Button onClick={loadSubmissions} disabled={submissionsLoading}>{submissionsLoading ? "Refreshing..." : "Refresh"}</Button>
                       <Button onClick={() => {
-                        // Excel export logic
                         if (!Array.isArray(submissions) || submissions.length === 0) return toast.error("No submissions to export");
                         const headers = [
                           "Full Name", "Email", "Phone", "Country", "Profession", "Age Bracket",
@@ -524,8 +658,52 @@ const AdminImpactStories = () => {
 
       {/* Create/Edit Dialog */}
       <Dialog open={formOpen} onOpenChange={setFormOpen}>
-        <DialogContent className="flex flex-col max-h-screen">
-          <DialogHeader><DialogTitle>{editing ? "Edit" : "Create"} Story</DialogTitle></DialogHeader>
+        <DialogContent
+          className={cn(
+            "flex flex-col transition-all duration-200",
+            isFullscreen
+              ? "!max-w-none !w-screen !h-screen !rounded-none !inset-0 !translate-x-0 !translate-y-0 !top-0 !left-0 fixed"
+              : "max-h-screen"
+          )}
+        >
+          <DialogHeader>
+            <div className="flex items-center justify-between gap-2">
+              <DialogTitle>{editing ? "Edit" : "Create"} Story</DialogTitle>
+              {/* Fullscreen toggle — always visible, labelled for clarity */}
+              <button
+                type="button"
+                onClick={toggleArticleFullscreen}
+                title={articleFullscreen ? "Exit fullscreen (default)" : "Fullscreen article editor (set as default)"}
+                className={cn(
+                  "flex items-center gap-1.5 text-xs px-2 py-1 rounded border transition-colors",
+                  articleFullscreen
+                    ? "border-primary text-primary bg-primary/10"
+                    : "border-border text-muted-foreground hover:text-black hover:border-black"
+                )}
+              >
+                {articleFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+                {articleFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              </button>
+            </div>
+            {formType === "article" && (
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {articleFullscreen ? "Fullscreen is your default — click to change" : "Fullscreen is off by default — click to enable & save preference"}
+              </p>
+            )}
+          </DialogHeader>
+
+          {pendingDraft && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              <span>
+                You have unsaved changes from {new Date(pendingDraft.savedAt).toLocaleString()}.
+              </span>
+              <div className="flex gap-2">
+                <Button size="sm" variant="outline" onClick={discardDraft}>Discard</Button>
+                <Button size="sm" onClick={restoreDraft}>Restore draft</Button>
+              </div>
+            </div>
+          )}
+
           <div className="overflow-y-auto flex-1 pr-4">
             <Tabs value={formType} onValueChange={(v) => setFormType(v as "video" | "article")}>
               <TabsList className="grid w-full grid-cols-2">
@@ -533,71 +711,137 @@ const AdminImpactStories = () => {
                 <TabsTrigger value="article">Article</TabsTrigger>
               </TabsList>
               <div className="space-y-4 mt-4">
-              <Input placeholder="Title" value={formTitle} onChange={e => setFormTitle(e.target.value)} />
-              <Select value={formCategory} onValueChange={setFormCategory}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {STORY_CATEGORIES.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                </SelectContent>
-              </Select>
-
-              <div className="space-y-4">
                 <Input
-                  placeholder="Thumbnail URL"
-                  value={formThumbnail}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    setFormThumbnail(value);
-                    if (value !== formThumbnailMeta?.secure_url) {
+                  placeholder="Title"
+                  value={formTitle}
+                  onChange={e => setFormTitle(e.target.value)}
+                  className=""
+                />
+                <Select value={formCategory} onValueChange={setFormCategory}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {STORY_CATEGORIES.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+
+                <div className="space-y-4">
+                  <Input
+                    placeholder="Thumbnail URL"
+                    value={formThumbnail}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setFormThumbnail(value);
+                      if (value !== formThumbnailMeta?.secure_url) {
+                        setFormThumbnailMeta(null);
+                      }
+                    }}
+                    className=""
+                  />
+                  <CloudinaryUpload
+                    imageUrl={formThumbnail}
+                    value={formThumbnailMeta}
+                    onUploadComplete={(metadata) => {
+                      setFormThumbnail(metadata.secure_url);
+                      setFormThumbnailMeta(metadata);
+                      toast.success("Image uploaded to Cloudinary");
+                    }}
+                    onRemove={() => {
+                      setFormThumbnail("");
                       setFormThumbnailMeta(null);
-                    }
-                  }}
-                />
-                <CloudinaryUpload
-                  imageUrl={formThumbnail}
-                  value={formThumbnailMeta}
-                  onUploadComplete={(metadata) => {
-                    setFormThumbnail(metadata.secure_url);
-                    setFormThumbnailMeta(metadata);
-                    toast.success("Image uploaded to Cloudinary");
-                  }}
-                  onRemove={() => {
-                    setFormThumbnail("");
-                    setFormThumbnailMeta(null);
-                  }}
-                />
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Switch checked={formFeatured} onCheckedChange={setFormFeatured} />
-                <span>Featured</span>
-              </div>
-
-              <TabsContent value="video" className="space-y-2">
-                <div className="flex gap-2">
-                  <Input placeholder="YouTube URL" value={formYoutubeUrl} onChange={e => setFormYoutubeUrl(e.target.value)} />
-                  <Button onClick={handleResolveYoutube} disabled={resolvingYoutube}>
-                    <Youtube className="h-4 w-4 mr-1" /> Fetch
-                  </Button>
+                    }}
+                  />
                 </div>
-                {formYoutubeId && (
-                  <p className="text-xs text-green-600">YouTube ID: {formYoutubeId}</p>
-                )}
-                <Input placeholder="Duration (e.g., 24:15)" value={formDuration} onChange={e => setFormDuration(e.target.value)} />
-                <Input placeholder="Location" value={formLocation} onChange={e => setFormLocation(e.target.value)} />
-                <textarea placeholder="Description" rows={3} value={formDescription} onChange={e => setFormDescription(e.target.value)} className="w-full text-black border rounded p-2" />
-              </TabsContent>
 
-              <TabsContent value="article" className="space-y-2">
-                <Input placeholder="Read time (e.g., 6 min read)" value={formReadTime} onChange={e => setFormReadTime(e.target.value)} />
-                <Input placeholder="Author" value={formAuthor} onChange={e => setFormAuthor(e.target.value)} />
-                <Input placeholder="Date (e.g., Apr 12, 2025)" value={formDate} onChange={e => setFormDate(e.target.value)} />
-                <textarea placeholder="Excerpt" rows={3} value={formExcerpt} onChange={e => setFormExcerpt(e.target.value)} className="w-full border text-black rounded p-2" />
-              </TabsContent>
-            </div>
+                <div className="flex items-center gap-2">
+                  <Switch checked={formFeatured} onCheckedChange={setFormFeatured} />
+                  <span>Featured</span>
+                </div>
+
+                <TabsContent value="video" className="space-y-2">
+                  <div className="flex gap-2">
+                    <Input
+                      placeholder="YouTube URL"
+                      value={formYoutubeUrl}
+                      onChange={e => setFormYoutubeUrl(e.target.value)}
+                      className=""
+                    />
+                    <Button onClick={handleResolveYoutube} disabled={resolvingYoutube}>
+                      <Youtube className="h-4 w-4 mr-1" /> Fetch
+                    </Button>
+                  </div>
+                  {formYoutubeId && (
+                    <p className="text-xs text-green-600">YouTube ID: {formYoutubeId}</p>
+                  )}
+                  <Input
+                    placeholder="Duration (e.g., 24:15)"
+                    value={formDuration}
+                    onChange={e => setFormDuration(e.target.value)}
+                    className=""
+                  />
+                  <Input
+                    placeholder="Location"
+                    value={formLocation}
+                    onChange={e => setFormLocation(e.target.value)}
+                    className=""
+                  />
+                  <textarea
+                    placeholder="Description"
+                    rows={3}
+                    value={formDescription}
+                    onChange={e => setFormDescription(e.target.value)}
+                    className="w-full text-black border rounded p-2 placeholder:text-gray-400"
+                  />
+                </TabsContent>
+
+                <TabsContent value="article" className="space-y-2">
+                  <Input
+                    placeholder="Read time (e.g., 6 min read)"
+                    value={formReadTime}
+                    onChange={e => setFormReadTime(e.target.value)}
+                    className=""
+                  />
+                  <Input
+                    placeholder="Author"
+                    value={formAuthor}
+                    onChange={e => setFormAuthor(e.target.value)}
+                    className=""
+                  />
+                  <Input
+                    placeholder="Date (e.g., Apr 12, 2025)"
+                    value={formDate}
+                    onChange={e => setFormDate(e.target.value)}
+                    className=""
+                  />
+                  <textarea
+                    placeholder="Excerpt"
+                    rows={3}
+                    value={formExcerpt}
+                    onChange={e => setFormExcerpt(e.target.value)}
+                    className="w-full border text-black rounded p-2 placeholder:text-gray-400"
+                  />
+                  <div>
+                    <label className="text-xs text-black mb-1.5 block font-medium">Article Content</label>
+                    <RichTextEditor
+                      value={formBody}
+                      onChange={setFormBody}
+                      onImageUpload={async (file) => {
+                        const meta = await uploadImageToCloudinary(file);
+                        return meta.secure_url;
+                      }}
+                    />
+                  </div>
+                </TabsContent>
+              </div>
             </Tabs>
           </div>
-          <Button onClick={handleSubmit} className="mt-4 w-full">Save</Button>
+          <div className="mt-4 space-y-1.5">
+            <Button onClick={handleSubmit} className="w-full">Save</Button>
+            {draftSavedAt && (
+              <p className="text-center text-xs text-muted-foreground">
+                Draft autosaved in this browser at {new Date(draftSavedAt).toLocaleTimeString()}
+              </p>
+            )}
+          </div>
         </DialogContent>
       </Dialog>
 

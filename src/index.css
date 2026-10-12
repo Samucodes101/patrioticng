@@ -213,6 +213,124 @@
   .nav-link-active::after {
     @apply w-full;
   }
+
+  /* ── Article body ─────────────────────────────────────────────────────────
+     Shared by the admin RichTextEditor and the public StoryDetail page so the
+     editor shows what readers will see. Used alongside Tailwind's `prose`. */
+  .article-body {
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .article-body h2,
+  .article-body h3,
+  .article-body h4 {
+    @apply tracking-tight;
+  }
+
+  /* Contain floated images */
+  .article-body::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+
+  .article-body figure {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .article-body figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0.75rem;
+  }
+
+  .article-body figcaption {
+    @apply font-sans;
+    margin-top: 0.75em;
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* Wrap-around images only float where there's room; on phones they stack */
+  @media (min-width: 768px) {
+    .article-body figure[data-layout='float-left'] {
+      float: left;
+      max-width: 60%;
+      margin: 0.35em 1.75em 1em 0;
+    }
+
+    .article-body figure[data-layout='float-right'] {
+      float: right;
+      max-width: 60%;
+      margin: 0.35em 0 1em 1.75em;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .article-body figure[data-layout^='float'] {
+      width: 100% !important;
+    }
+  }
+
+  /* Public page only: wide and full-width images break out of the text column.
+     The parent should clip horizontal overflow (100vw includes the scrollbar). */
+  .article-body--breakout figure[data-layout='wide'],
+  .article-body--breakout figure[data-layout='full'] {
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .article-body--breakout figure[data-layout='wide'] {
+    width: min(64rem, calc(100vw - 2rem));
+  }
+
+  .article-body--breakout figure[data-layout='full'] {
+    width: 100vw;
+  }
+
+  .article-body--breakout figure[data-layout='full'] img {
+    border-radius: 0;
+  }
+
+  /* Stories saved before the <figure> markup: bare <img data-align data-float> */
+  .article-body > img {
+    display: block;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+
+  .article-body > img[data-align='center'] { margin-left: auto; margin-right: auto; }
+  .article-body > img[data-align='left'] { margin-left: 0; margin-right: auto; }
+  .article-body > img[data-align='right'] { margin-left: auto; margin-right: 0; }
+
+  @media (min-width: 768px) {
+    .article-body > img[data-float='left'] {
+      float: left;
+      max-width: 60% !important;
+      margin: 0.35em 1.75em 1em 0;
+    }
+
+    .article-body > img[data-float='right'] {
+      float: right;
+      max-width: 60% !important;
+      margin: 0.35em 0 1em 1.75em;
+    }
+  }
+
+  /* Editor placeholder */
+  .article-body p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: #9ca3af;
+  }
 }
 
 @layer utilities {

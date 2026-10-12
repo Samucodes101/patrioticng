@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import DOMPurify from "dompurify";
 import { useParams, useNavigate } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -66,7 +67,7 @@ const StoryDetail = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      <article className="pt-28 pb-24">
+      <article className="pt-28 pb-24 overflow-x-clip">
 
         {/* ── Hero image — full-bleed with overlay ── */}
         <motion.div
@@ -85,8 +86,8 @@ const StoryDetail = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
         </motion.div>
 
-        {/* ── Content column ── */}
-        <div className="container mx-auto max-w-5xl px-6">
+        {/* ── Content column — kept to a comfortable reading width (~70 characters a line) ── */}
+        <div className="mx-auto max-w-3xl px-6">
 
           {/* Back button */}
           <motion.button
@@ -204,39 +205,35 @@ const StoryDetail = () => {
                 </div>
               </div>
             ) : (
-              <div className="space-y-6">
-                {/* First paragraph as pull-quote, rest as body */}
-                {(() => {
-                  const paras = (story.excerpt || "").split(/\n+/).filter(Boolean);
-                  const [first, ...rest] = paras;
-                  return (
-                    <>
-                      {first && (
-                        <blockquote className="relative pl-6 border-l-4 border-primary py-1">
-                          <p
-                            className="text-lg md:text-xl leading-relaxed font-medium text-foreground/70 italic"
-                            style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
-                          >
-                            {first}
-                          </p>
-                        </blockquote>
-                      )}
-                      {rest.length > 0 && (
-                        <div className="space-y-5 mt-6">
-                          {rest.map((para: string, i: number) => (
-                            <p
-                              key={i}
-                              className="text-base md:text-lg leading-[1.9] text-foreground/80"
-                              style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
-                            >
-                              {para}
-                            </p>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  );
-                })()}
+              <div className="space-y-8">
+                {/* ── Excerpt — always shown as intro blockquote ── */}
+                {story.excerpt && (
+                  <blockquote className="relative pl-6 border-l-4 border-primary py-1">
+                    <p
+                      className="text-lg md:text-xl leading-relaxed font-medium text-foreground/70 italic"
+                      style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
+                    >
+                      {story.excerpt}
+                    </p>
+                  </blockquote>
+                )}
+
+                {/* ── Body / full article content ── */}
+                {(story.content || story.body) && (
+                  <>
+                    <div
+                      className="article-body article-body--breakout prose prose-lg prose-invert max-w-none
+                        prose-p:leading-[1.85] prose-p:text-foreground/85
+                        prose-a:text-primary prose-a:underline-offset-2
+                        prose-blockquote:border-primary prose-blockquote:text-foreground/75"
+                      dangerouslySetInnerHTML={{
+                        __html: DOMPurify.sanitize(story.content || story.body, {
+                          ADD_ATTR: ['target'],
+                        }),
+                      }}
+                    />
+                  </>
+                )}
               </div>
             )}
           </motion.div>

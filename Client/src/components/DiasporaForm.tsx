@@ -137,6 +137,8 @@ function Divider() {
 
 const DiasporaForm = () => {
   const { toast } = useToast();
+  const showError = (description: string) =>
+    toast({ variant: "destructive", title: "Please check the form", description });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [ageBracket, setAgeBracket] = useState("");
   const [giveBack, setGiveBack] = useState<string[]>([]);
@@ -165,15 +167,15 @@ const DiasporaForm = () => {
     const profession = (formData.get("profession") as string).trim() || undefined;
     const message = (formData.get("message") as string).trim();
 
-    if (name.length < 2 || name.length > 100) return toast.error("Name must be 2–100 characters.");
-    if (!email || !/^\S+@\S+\.\S+$/.test(email)) return toast.error("Enter a valid email address.");
-    if (phoneRaw.length < 5 || phoneRaw.length > 20) return toast.error("Phone must be 5–20 digits.");
-    if (country.length < 2 || country.length > 100) return toast.error("Country must be 2–100 characters.");
-    if (!ageBracket) return toast.error("Please select your age bracket.");
-    if (giveBack.length === 0) return toast.error("Select at least one way you want to give back.");
-    if (about.length === 0) return toast.error("Select at least one about-yourself option.");
-    if (hopes.length === 0) return toast.error("Select at least one hope for the network.");
-    if (message.length < 5 || message.length > 5000) return toast.error("Message must be 5–5000 characters.");
+    if (name.length < 2 || name.length > 100) return showError("Name must be 2–100 characters.");
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) return showError("Enter a valid email address.");
+    if (phoneRaw.length < 5 || phoneRaw.length > 20) return showError("Phone must be 5–20 digits.");
+    if (country.length < 2 || country.length > 100) return showError("Country must be 2–100 characters.");
+    if (!ageBracket) return showError("Please select your age bracket.");
+    if (giveBack.length === 0) return showError("Select at least one way you want to give back.");
+    if (about.length === 0) return showError("Select at least one about-yourself option.");
+    if (hopes.length === 0) return showError("Select at least one hope for the network.");
+    if (message.length < 5 || message.length > 5000) return showError("Message must be 5–5000 characters.");
 
     const data: DiasporaFormData = {
       name,

@@ -138,7 +138,7 @@ const AdminImpactStories = () => {
   const loadSubmissions = async () => {
     setSubmissionsLoading(true);
     try {
-      const data = await apiCall(`/admin/submissions/pending`);
+      const data = await apiCall(`/admin/submissions/diaspora`);
       if (data.success) {
         const subs = Array.isArray(data.data) ? data.data : [];
         setSubmissions(subs);
@@ -154,8 +154,9 @@ const AdminImpactStories = () => {
 
   const retrySubmission = async (id: string) => {
     try {
-      await apiCall(`/admin/submissions/retry/diaspora/${id}`, { method: "POST" });
-      toast.success("Retry email triggered");
+      const data = await apiCall(`/admin/submissions/retry/diaspora/${id}`, { method: "POST" });
+      if (data.success) toast.success("Email sent");
+      else toast.error(data.message || "Failed to send email");
       await loadSubmissions();
     } catch (err) {
       toast.error("Retry failed");
@@ -593,7 +594,7 @@ const AdminImpactStories = () => {
               <>
                 <Card className="p-4 mb-4">
                   <div className="flex items-center justify-between gap-4 flex-wrap">
-                    <h3 className="text-lg font-medium">Pending Submissions</h3>
+                    <h3 className="text-lg font-medium">Diaspora Submissions</h3>
                     <div className="flex gap-2">
                       <Button onClick={loadSubmissions} disabled={submissionsLoading}>{submissionsLoading ? "Refreshing..." : "Refresh"}</Button>
                       <Button onClick={() => {
@@ -629,7 +630,7 @@ const AdminImpactStories = () => {
                   {submissionsLoading ? (
                     <div className="p-6 text-center">Loading...</div>
                   ) : !Array.isArray(submissions) || submissions.length === 0 ? (
-                    <div className="p-6 text-center">No pending submissions</div>
+                    <div className="p-6 text-center">No submissions yet</div>
                   ) : (
                     <div className="p-4 space-y-3">
                       {submissions.map((s: any) => (
@@ -643,7 +644,11 @@ const AdminImpactStories = () => {
                             <p className="text-xs"><strong>Message:</strong> {s.message ? s.message.slice(0, 300) : "—"}{s.message && s.message.length > 300 ? '…' : ''}</p>
                           </div>
                           <div className="flex-shrink-0 flex items-center gap-2">
-                            <Button onClick={() => retrySubmission(s.id)} size="sm">Retry Email</Button>
+                            {s.emailSent ? (
+                              <span className="text-xs text-muted-foreground">Email sent</span>
+                            ) : (
+                              <Button onClick={() => retrySubmission(s.id)} size="sm">Retry Email</Button>
+                            )}
                           </div>
                         </div>
                       ))}

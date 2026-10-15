@@ -7,6 +7,8 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import AnimatedSection from "./AnimatedSection";
 
+const API_URL = import.meta.env.VITE_API_URL || "https://patrioticng.org/backend";
+
 const Newsletter = () => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -20,7 +22,7 @@ const Newsletter = () => {
     try {
       setLoading(true);
 
-      const response = await fetch("/newsletter/subscribe", {
+      const response = await fetch(`${API_URL}/newsletter/subscribe`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { LayoutDashboard, Film, FileText, PlusCircle, Settings, Search, Pencil, Trash2, Star, Youtube, Mail, Download, Maximize2, Minimize2 } from "lucide-react";
-import * as XLSX from "xlsx";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import RichTextEditor from "@/components/RichTextEditor";
@@ -43,6 +42,12 @@ interface Story {
 
 const FULLSCREEN_PREF_KEY = "admin_article_fullscreen";
 const DRAFT_KEY_PREFIX = "admin_story_draft_";
+
+const toCsvCell = (value: unknown) => {
+  const text = value == null ? "" : String(value);
+  const safeText = /^[\s]*[=+\-@]/.test(text) ? `'${text}` : text;
+  return `"${safeText.replace(/"/g, '""')}"`;
+};
 
 // Unsaved form contents, autosaved to this browser so a closed tab or dialog doesn't lose work
 interface StoryDraft {
@@ -606,23 +611,31 @@ const AdminImpactStories = () => {
                           "What do you hope to get out of this network?",
                           "Message"
                         ];
-                        const rows = submissions.map((s: any) => ({
-                          "Full Name": s.name || "",
-                          "Email": s.email || "",
-                          "Phone": s.phone || "",
-                          "Country": s.country || "",
-                          "Profession": s.profession || "",
-                          "Age Bracket": s.ageBracket || "",
-                          "How are you most looking to give back?": Array.isArray(s.giveBack) ? s.giveBack.join("; ") : (s.giveBack || ""),
-                          "Tell us a little bit about yourself:": Array.isArray(s.about) ? s.about.join("; ") : (s.about || ""),
-                          "What do you hope to get out of this network?": Array.isArray(s.hopes) ? s.hopes.join("; ") : (s.hopes || ""),
-                          "Message": s.message || ""
-                        }));
-                        const ws = XLSX.utils.json_to_sheet(rows, { header: headers });
-                        const wb = XLSX.utils.book_new();
-                        XLSX.utils.book_append_sheet(wb, ws, "Submissions");
-                        XLSX.writeFile(wb, "diaspora_submissions.xlsx");
-                      }} variant="outline" size="sm" title="Download as Excel"><Download className="w-4 h-4 mr-1" /> Excel</Button>
+                        const rows = submissions.map((s) => [
+                            s.name || "",
+                            s.email || "",
+                            s.phone || "",
+                            s.country || "",
+                            s.profession || "",
+                            s.ageBracket || "",
+                            Array.isArray(s.giveBack) ? s.giveBack.join("; ") : (s.giveBack || ""),
+                            Array.isArray(s.about) ? s.about.join("; ") : (s.about || ""),
+                            Array.isArray(s.hopes) ? s.hopes.join("; ") : (s.hopes || ""),
+                            s.message || "",
+                          ]);
+                        const csv = [headers, ...rows]
+                          .map((row) => row.map(toCsvCell).join(","))
+                          .join("\r\n");
+                        const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8;" });
+                        const objectUrl = URL.createObjectURL(blob);
+                        const link = document.createElement("a");
+                        link.href = objectUrl;
+                        link.download = "diaspora_submissions.csv";
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
+                        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+                      }} variant="outline" size="sm" title="Download as CSV"><Download className="w-4 h-4 mr-1" /> CSV</Button>
                     </div>
                   </div>
                 </Card>
